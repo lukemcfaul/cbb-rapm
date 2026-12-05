@@ -1,0 +1,56 @@
+name: Build and deploy site
+
+# push to main          -> deploy site/ as committed
+# daily (in season) / manual run -> pull last night's ESPN data for the current
+#   season, refit both leagues, rebuild that season's data files, deploy.
+#   Nothing is committed back; the repo keeps the last snapshot you pushed.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 11 * 11,12,1,2,3,4 *"   # 03:17 Pacific, November through April
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: github.event_name != 'push'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Refresh current season
+        if: github.event_name != 'push'
+        run: |
+          pip install -r requirements.txt
+          SEASON=$(python -c "import datetime as d; t=d.date.today(); print(t.year + (1 if t.month >= 8 else 0))")
+          echo "Season $SEASON"
+          python run.py --league wbb --season "$SEASON" --refresh
+          python run.py --league mbb --season "$SEASON" --refresh
+          python build_site.py --season "$SEASON"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+      - id: deployment
+        uses: actions/deploy-pages@v4

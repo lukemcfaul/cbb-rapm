@@ -1,0 +1,33 @@
+{
+  "n_games": 1801,
+  "mean_mae_minutes": 0.3597852337799542,
+  "median_mae_minutes": 0.30277777777777776,
+  "p95_mae_minutes": 0.6917063492063491,
+  "threshold": 1.5,
+  "n_excluded": 11,
+  "excluded_game_ids": [
+    401920748,
+    401920924,
+    401922030,
+    401922056,
+    401923402,
+    401924949,
+    401925718,
+    401925862,
+    401928808,
+    401928828,
+    401929365
+  ],
+  "qa_counts": {
+    "toggle_errors": 1103,
+    "forced_on": 1856,
+    "overfull": 2023,
+    "bad_starters": 2,
+    "no_subs": 0
+  },
+  "included_games": 1790,
+  "included_date_range": [
+    "2026-11-01",
+    "2026-12-03"
+  ]
+}

@@ -1,0 +1,62 @@
+"""Prior-informed RAPM: ridge shrinks toward last season's rating instead of zero.
+
+Early in a season a plain ridge fit has a month of stints to work with, so almost
+everyone sits near 0. Shrinking toward a prior is the standard fix: subtract the
+prior's predicted value from every row, fit ridge on the residual, and add the
+prior back. Players with no prior (freshmen, players new to D1) shrink toward 0
+exactly as before; returning players start from DECAY x last season's rating and
+move away from it as this season's evidence accumulates.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+# Weight on last season's rating as the prior mean. Chosen by the hold-out
+# backtest in hoops.backtest (see the About page for the numbers).
+DECAY = 1.0
+
+
+def prior_vectors(col_of: dict[int, int], non_d1_col: int, prev: pd.DataFrame,
+                  decay: float = DECAY) -> dict[str, np.ndarray]:
+    n = non_d1_col + 1
+    out = {k: np.zeros(n) for k in ("rapm_margin", "orapm", "drapm")}
+    prev = prev.set_index("athlete_id")
+    for a, c in col_of.items():
+        if a in prev.index:
+            row = prev.loc[a]
+            for k in out:
+                v = float(row[k])
+                out[k][c] = decay * v if np.isfinite(v) else 0.0
+    return out
+
+
+def fit_prior_models(rapm_mod, stints, col_of, non_d1_col, prev: pd.DataFrame,
+                     lam_margin=None, lam_od=None, decay: float = DECAY, verbose=True) -> dict:
+    """Same output shape as rapm.fit_models (ridge), but shrunk toward `prev`."""
+    pv = prior_vectors(col_of, non_d1_col, prev, decay)
+    n = non_d1_col + 1
+
+    Xm, ym, wm, gm = rapm_mod.build_margin_system(stints, col_of, non_d1_col)
+    Xo, yo, wo, go = rapm_mod.build_od_system(stints, col_of, non_d1_col)
+    bm = pv["rapm_margin"]
+    # O/D design: [O block | D block (points allowed) | home]; drapm is negated D
+    bo = np.concatenate([pv["orapm"], -pv["drapm"], [0.0]])
+    ym_r = ym - Xm @ bm
+    yo_r = yo - Xo @ bo
+
+    cv = {}
+    if lam_margin is None:
+        lam_margin, cv["margin"] = rapm_mod.cv_lambda(Xm, ym_r, wm, gm)
+    if lam_od is None:
+        lam_od, cv["od"] = rapm_mod.cv_lambda(Xo, yo_r, wo, go)
+    if verbose:
+        print(f"  prior fit: lambda (margin) = {lam_margin}, lambda (O/D) = {lam_od}")
+    mm = rapm_mod._fit(Xm, ym_r, wm, lam_margin)
+    om = rapm_mod._fit(Xo, yo_r, wo, lam_od)
+    coefs = rapm_mod._package_coefs(mm, om, n, lam_margin, lam_od, Xm.shape[0], cv)
+    coefs["rapm_margin"] = coefs["rapm_margin"] + bm
+    coefs["orapm"] = coefs["orapm"] + pv["orapm"]
+    coefs["drapm"] = coefs["drapm"] + pv["drapm"]
+    coefs["prior_decay"] = decay
+    return coefs

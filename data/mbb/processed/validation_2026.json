@@ -1,0 +1,3099 @@
+{
+  "lineups": {
+    "n_games": 6275,
+    "mean_mae_minutes": 0.3655086864075313,
+    "median_mae_minutes": 0.28431372549019585,
+    "p95_mae_minutes": 0.7437921727395411,
+    "threshold": 1.5,
+    "n_excluded": 80,
+    "excluded_game_ids": [
+      401806480,
+      401808952,
+      401811113,
+      401811115,
+      401813259,
+      401813273,
+      401817204,
+      401819921,
+      401820615,
+      401822165,
+      401823003,
+      401823037,
+      401823340,
+      401823368,
+      401823373,
+      401823407,
+      401823467,
+      401823512,
+      401823553,
+      401823864,
+      401823866,
+      401823872,
+      401824022,
+      401824037,
+      401824061,
+      401824068,
+      401824072,
+      401825185,
+      401825576,
+      401825583,
+      401826041,
+      401826052,
+      401826731,
+      401826760,
+      401826773,
+      401826803,
+      401826811,
+      401826829,
+      401826865,
+      401826870,
+      401826937,
+      401826991,
+      401826997,
+      401827016,
+      401827044,
+      401827045,
+      401827171,
+      401827209,
+      401827212,
+      401827521,
+      401827527,
+      401828288,
+      401828332,
+      401828469,
+      401828478,
+      401828495,
+      401828496,
+      401828513,
+      401828543,
+      401828691,
+      401829042,
+      401829044,
+      401829051,
+      401829341,
+      401829384,
+      401829411,
+      401829460,
+      401829486,
+      401829492,
+      401829502,
+      401829686,
+      401830113,
+      401830127,
+      401830241,
+      401830627,
+      401830628,
+      401830655,
+      401831242,
+      401831277,
+      401837346
+    ],
+    "qa_counts": {
+      "toggle_errors": 3120,
+      "forced_on": 5584,
+      "overfull": 6055,
+      "bad_starters": 9,
+      "no_subs": 0
+    },
+    "included_games": 6195,
+    "included_date_range": [
+      "2025-11-03",
+      "2026-04-06"
+    ]
+  },
+  "model": {
+    "hca_margin": 5.031503948913364,
+    "hca_od": 5.191542346984271,
+    "intercept_od": 105.29725713014982,
+    "lam_margin": 1000.0,
+    "lam_od": 1000.0,
+    "n_stints": 220423
+  },
+  "non_d1": {
+    "ridge": {
+      "orapm": -5.724059631285917,
+      "drapm": -4.619538583077909,
+      "hca_od": 5.191542346984271,
+      "intercept_od": 105.29725713014982
+    },
+    "lasso": {
+      "orapm": -5.466736897679511,
+      "drapm": -4.045114892255223,
+      "hca_od": 6.967227318366125,
+      "intercept_od": 105.18254567851439
+    },
+    "enet": {
+      "orapm": -5.437878181338958,
+      "drapm": -3.827250476789048,
+      "hca_od": 7.454423743347798,
+      "intercept_od": 105.57071180166643
+    }
+  },
+  "cv_scores": {
+    "margin": {
+      "250.0": 84417.66236561957,
+      "500.0": 84276.78470645554,
+      "1000.0": 84269.71783420412,
+      "2000.0": 84376.82165693602,
+      "4000.0": 84553.07736347159,
+      "8000.0": 84751.32698120069
+    },
+    "od": {
+      "250.0": 29615.615033735063,
+      "500.0": 29529.77714531376,
+      "1000.0": 29495.60021670492,
+      "2000.0": 29506.532671721547,
+      "4000.0": 29547.656376944433,
+      "8000.0": 29604.666402758463
+    }
+  },
+  "team_sanity": {
+    "n_teams": 365,
+    "pearson_rapm_vs_net_margin": 0.8690481776398004,
+    "pearson_rapm_vs_win_pct": 0.8273216948189136,
+    "spearman_rapm_vs_net_margin": 0.8497342261611261,
+    "passed": true,
+    "teams": [
+      {
+        "team_id": 150,
+        "team_name": "Duke",
+        "team_rapm": 7.2229174047373945,
+        "net_margin": 18.0,
+        "win_pct": 0.9210526315789473,
+        "games": 38
+      },
+      {
+        "team_id": 130,
+        "team_name": "Michigan",
+        "team_rapm": 7.16385649039154,
+        "net_margin": 17.825,
+        "win_pct": 0.925,
+        "games": 40
+      },
+      {
+        "team_id": 12,
+        "team_name": "Arizona",
+        "team_rapm": 6.714742963437055,
+        "net_margin": 16.76923076923077,
+        "win_pct": 0.9230769230769231,
+        "games": 39
+      },
+      {
+        "team_id": 57,
+        "team_name": "Florida",
+        "team_rapm": 6.296940697453997,
+        "net_margin": 15.6,
+        "win_pct": 0.7714285714285715,
+        "games": 35
+      },
+      {
+        "team_id": 356,
+        "team_name": "Illinois",
+        "team_rapm": 6.067837906659545,
+        "net_margin": 14.45945945945946,
+        "win_pct": 0.7567567567567568,
+        "games": 37
+      },
+      {
+        "team_id": 66,
+        "team_name": "Iowa State",
+        "team_rapm": 6.025856175499471,
+        "net_margin": 16.35135135135135,
+        "win_pct": 0.7837837837837838,
+        "games": 37
+      },
+      {
+        "team_id": 248,
+        "team_name": "Houston",
+        "team_rapm": 5.768856263108334,
+        "net_margin": 14.54054054054054,
+        "win_pct": 0.8108108108108109,
+        "games": 37
+      },
+      {
+        "team_id": 2509,
+        "team_name": "Purdue",
+        "team_rapm": 5.654943314745143,
+        "net_margin": 11.102564102564102,
+        "win_pct": 0.7692307692307693,
+        "games": 39
+      },
+      {
+        "team_id": 2250,
+        "team_name": "Gonzaga",
+        "team_rapm": 5.517266275847852,
+        "net_margin": 18.114285714285714,
+        "win_pct": 0.8857142857142857,
+        "games": 35
+      },
+      {
+        "team_id": 41,
+        "team_name": "UConn",
+        "team_rapm": 5.299744343246435,
+        "net_margin": 11.4,
+        "win_pct": 0.85,
+        "games": 40
+      },
+      {
+        "team_id": 127,
+        "team_name": "Michigan St",
+        "team_rapm": 5.1198916938588885,
+        "net_margin": 10.457142857142857,
+        "win_pct": 0.7714285714285715,
+        "games": 35
+      },
+      {
+        "team_id": 158,
+        "team_name": "Nebraska",
+        "team_rapm": 5.0991398092491504,
+        "net_margin": 10.82857142857143,
+        "win_pct": 0.8,
+        "games": 35
+      },
+      {
+        "team_id": 238,
+        "team_name": "Vanderbilt",
+        "team_rapm": 4.964933467687073,
+        "net_margin": 10.75,
+        "win_pct": 0.75,
+        "games": 36
+      },
+      {
+        "team_id": 2599,
+        "team_name": "St John's",
+        "team_rapm": 4.959827797834717,
+        "net_margin": 11.27027027027027,
+        "win_pct": 0.8108108108108109,
+        "games": 37
+      },
+      {
+        "team_id": 97,
+        "team_name": "Louisville",
+        "team_rapm": 4.787766048359281,
+        "net_margin": 11.742857142857142,
+        "win_pct": 0.6857142857142857,
+        "games": 35
+      },
+      {
+        "team_id": 258,
+        "team_name": "Virginia",
+        "team_rapm": 4.779439251153576,
+        "net_margin": 11.61111111111111,
+        "win_pct": 0.8333333333333334,
+        "games": 36
+      },
+      {
+        "team_id": 8,
+        "team_name": "Arkansas",
+        "team_rapm": 4.7617283521866804,
+        "net_margin": 9.162162162162161,
+        "win_pct": 0.7567567567567568,
+        "games": 37
+      },
+      {
+        "team_id": 2633,
+        "team_name": "Tennessee",
+        "team_rapm": 4.7461986875308835,
+        "net_margin": 9.27027027027027,
+        "win_pct": 0.6756756756756757,
+        "games": 37
+      },
+      {
+        "team_id": 333,
+        "team_name": "Alabama",
+        "team_rapm": 4.626434703617164,
+        "net_margin": 8.457142857142857,
+        "win_pct": 0.7142857142857143,
+        "games": 35
+      },
+      {
+        "team_id": 139,
+        "team_name": "Saint Louis",
+        "team_rapm": 4.5789325022826315,
+        "net_margin": 16.771428571428572,
+        "win_pct": 0.8285714285714286,
+        "games": 35
+      },
+      {
+        "team_id": 2294,
+        "team_name": "Iowa",
+        "team_rapm": 4.523669639844051,
+        "net_margin": 8.27027027027027,
+        "win_pct": 0.6486486486486487,
+        "games": 37
+      },
+      {
+        "team_id": 2608,
+        "team_name": "Saint Mary's",
+        "team_rapm": 4.516338463210236,
+        "net_margin": 12.818181818181818,
+        "win_pct": 0.8181818181818182,
+        "games": 33
+      },
+      {
+        "team_id": 2641,
+        "team_name": "Texas Tech",
+        "team_rapm": 4.500522664487902,
+        "net_margin": 7.176470588235294,
+        "win_pct": 0.6764705882352942,
+        "games": 34
+      },
+      {
+        "team_id": 2305,
+        "team_name": "Kansas",
+        "team_rapm": 4.393755119474063,
+        "net_margin": 6.057142857142857,
+        "win_pct": 0.6857142857142857,
+        "games": 35
+      },
+      {
+        "team_id": 328,
+        "team_name": "Utah State",
+        "team_rapm": 4.153739529090722,
+        "net_margin": 11.444444444444445,
+        "win_pct": 0.8055555555555556,
+        "games": 36
+      },
+      {
+        "team_id": 275,
+        "team_name": "Wisconsin",
+        "team_rapm": 4.144875053359096,
+        "net_margin": 6.857142857142857,
+        "win_pct": 0.6857142857142857,
+        "games": 35
+      },
+      {
+        "team_id": 252,
+        "team_name": "BYU",
+        "team_rapm": 4.126614731019337,
+        "net_margin": 8.114285714285714,
+        "win_pct": 0.6571428571428571,
+        "games": 35
+      },
+      {
+        "team_id": 2390,
+        "team_name": "Miami",
+        "team_rapm": 4.08573761444193,
+        "net_margin": 10.257142857142858,
+        "win_pct": 0.7428571428571429,
+        "games": 35
+      },
+      {
+        "team_id": 153,
+        "team_name": "North Carolina",
+        "team_rapm": 4.080362690002387,
+        "net_margin": 8.090909090909092,
+        "win_pct": 0.7272727272727273,
+        "games": 33
+      },
+      {
+        "team_id": 194,
+        "team_name": "Ohio State",
+        "team_rapm": 3.9485041113998456,
+        "net_margin": 6.735294117647059,
+        "win_pct": 0.6176470588235294,
+        "games": 34
+      },
+      {
+        "team_id": 96,
+        "team_name": "Kentucky",
+        "team_rapm": 3.8302826532308396,
+        "net_margin": 6.166666666666667,
+        "win_pct": 0.6111111111111112,
+        "games": 36
+      },
+      {
+        "team_id": 2567,
+        "team_name": "SMU",
+        "team_rapm": 3.706638463137193,
+        "net_margin": 6.117647058823529,
+        "win_pct": 0.5882352941176471,
+        "games": 34
+      },
+      {
+        "team_id": 84,
+        "team_name": "Indiana",
+        "team_rapm": 3.6712963811013255,
+        "net_margin": 6.0,
+        "win_pct": 0.5625,
+        "games": 32
+      },
+      {
+        "team_id": 228,
+        "team_name": "Clemson",
+        "team_rapm": 3.631551911955446,
+        "net_margin": 7.0285714285714285,
+        "win_pct": 0.6857142857142857,
+        "games": 35
+      },
+      {
+        "team_id": 61,
+        "team_name": "Georgia",
+        "team_rapm": 3.604794737520861,
+        "net_margin": 9.575757575757576,
+        "win_pct": 0.6666666666666666,
+        "games": 33
+      },
+      {
+        "team_id": 2628,
+        "team_name": "TCU",
+        "team_rapm": 3.5318412118984166,
+        "net_margin": 5.285714285714286,
+        "win_pct": 0.6571428571428571,
+        "games": 35
+      },
+      {
+        "team_id": 58,
+        "team_name": "South Florida",
+        "team_rapm": 3.523294605521159,
+        "net_margin": 11.735294117647058,
+        "win_pct": 0.7352941176470589,
+        "games": 34
+      },
+      {
+        "team_id": 26,
+        "team_name": "UCLA",
+        "team_rapm": 3.516390872821188,
+        "net_margin": 6.027777777777778,
+        "win_pct": 0.6666666666666666,
+        "games": 36
+      },
+      {
+        "team_id": 2,
+        "team_name": "Auburn",
+        "team_rapm": 3.481757024341248,
+        "net_margin": 4.2368421052631575,
+        "win_pct": 0.5789473684210527,
+        "games": 38
+      },
+      {
+        "team_id": 152,
+        "team_name": "NC State",
+        "team_rapm": 3.458821409796827,
+        "net_margin": 6.911764705882353,
+        "win_pct": 0.5882352941176471,
+        "games": 34
+      },
+      {
+        "team_id": 222,
+        "team_name": "Villanova",
+        "team_rapm": 3.4558124551737737,
+        "net_margin": 5.878787878787879,
+        "win_pct": 0.7272727272727273,
+        "games": 33
+      },
+      {
+        "team_id": 251,
+        "team_name": "Texas",
+        "team_rapm": 3.430711728006177,
+        "net_margin": 6.583333333333333,
+        "win_pct": 0.5833333333333334,
+        "games": 36
+      },
+      {
+        "team_id": 2670,
+        "team_name": "VCU",
+        "team_rapm": 3.4253229340477924,
+        "net_margin": 9.055555555555555,
+        "win_pct": 0.7777777777777778,
+        "games": 36
+      },
+      {
+        "team_id": 2377,
+        "team_name": "McNeese",
+        "team_rapm": 3.2958089710057723,
+        "net_margin": 12.882352941176471,
+        "win_pct": 0.8235294117647058,
+        "games": 34
+      },
+      {
+        "team_id": 167,
+        "team_name": "New Mexico",
+        "team_rapm": 3.190755682024185,
+        "net_margin": 10.27027027027027,
+        "win_pct": 0.7027027027027027,
+        "games": 37
+      },
+      {
+        "team_id": 202,
+        "team_name": "Tulsa",
+        "team_rapm": 3.188533692644897,
+        "net_margin": 11.421052631578947,
+        "win_pct": 0.7894736842105263,
+        "games": 38
+      },
+      {
+        "team_id": 2272,
+        "team_name": "High Point",
+        "team_rapm": 3.186446554789866,
+        "net_margin": 18.47222222222222,
+        "win_pct": 0.8611111111111112,
+        "games": 36
+      },
+      {
+        "team_id": 201,
+        "team_name": "Oklahoma",
+        "team_rapm": 3.1386138607253042,
+        "net_margin": 5.45945945945946,
+        "win_pct": 0.5675675675675675,
+        "games": 37
+      },
+      {
+        "team_id": 239,
+        "team_name": "Baylor",
+        "team_rapm": 3.1087225214180876,
+        "net_margin": 5.264705882352941,
+        "win_pct": 0.5,
+        "games": 34
+      },
+      {
+        "team_id": 2132,
+        "team_name": "Cincinnati",
+        "team_rapm": 3.1037499305579774,
+        "net_margin": 5.545454545454546,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 2541,
+        "team_name": "Santa Clara",
+        "team_rapm": 3.0793639591647053,
+        "net_margin": 9.971428571428572,
+        "win_pct": 0.7428571428571429,
+        "games": 35
+      },
+      {
+        "team_id": 245,
+        "team_name": "Texas A&M",
+        "team_rapm": 3.0260095589370906,
+        "net_margin": 7.147058823529412,
+        "win_pct": 0.6470588235294118,
+        "games": 34
+      },
+      {
+        "team_id": 2550,
+        "team_name": "Seton Hall",
+        "team_rapm": 2.8701846550946053,
+        "net_margin": 5.0,
+        "win_pct": 0.6363636363636364,
+        "games": 33
+      },
+      {
+        "team_id": 2006,
+        "team_name": "Akron",
+        "team_rapm": 2.8022637056742337,
+        "net_margin": 13.857142857142858,
+        "win_pct": 0.8285714285714286,
+        "games": 35
+      },
+      {
+        "team_id": 21,
+        "team_name": "San Diego St",
+        "team_rapm": 2.793337996195547,
+        "net_margin": 7.212121212121212,
+        "win_pct": 0.6666666666666666,
+        "games": 33
+      },
+      {
+        "team_id": 2460,
+        "team_name": "Northern Iowa",
+        "team_rapm": 2.743690697456853,
+        "net_margin": 7.694444444444445,
+        "win_pct": 0.6388888888888888,
+        "games": 36
+      },
+      {
+        "team_id": 2116,
+        "team_name": "UCF",
+        "team_rapm": 2.675501184537929,
+        "net_margin": 2.303030303030303,
+        "win_pct": 0.6363636363636364,
+        "games": 33
+      },
+      {
+        "team_id": 193,
+        "team_name": "Miami OH",
+        "team_rapm": 2.667303436444077,
+        "net_margin": 14.147058823529411,
+        "win_pct": 0.9411764705882353,
+        "games": 34
+      },
+      {
+        "team_id": 2724,
+        "team_name": "Wichita St",
+        "team_rapm": 2.6652100366563265,
+        "net_margin": 7.333333333333333,
+        "win_pct": 0.6666666666666666,
+        "games": 36
+      },
+      {
+        "team_id": 264,
+        "team_name": "Washington",
+        "team_rapm": 2.6429818127257394,
+        "net_margin": 3.484848484848485,
+        "win_pct": 0.48484848484848486,
+        "games": 33
+      },
+      {
+        "team_id": 259,
+        "team_name": "Virginia Tech",
+        "team_rapm": 2.63467175753837,
+        "net_margin": 3.90625,
+        "win_pct": 0.59375,
+        "games": 32
+      },
+      {
+        "team_id": 2168,
+        "team_name": "Dayton",
+        "team_rapm": 2.6163440464899965,
+        "net_margin": 4.837837837837838,
+        "win_pct": 0.6756756756756757,
+        "games": 37
+      },
+      {
+        "team_id": 43,
+        "team_name": "Yale",
+        "team_rapm": 2.596691905374562,
+        "net_margin": 10.419354838709678,
+        "win_pct": 0.7741935483870968,
+        "games": 31
+      },
+      {
+        "team_id": 277,
+        "team_name": "West Virginia",
+        "team_rapm": 2.589822929959258,
+        "net_margin": 4.885714285714286,
+        "win_pct": 0.6,
+        "games": 35
+      },
+      {
+        "team_id": 2057,
+        "team_name": "Belmont",
+        "team_rapm": 2.5380166593298803,
+        "net_margin": 10.53125,
+        "win_pct": 0.8125,
+        "games": 32
+      },
+      {
+        "team_id": 77,
+        "team_name": "Northwestern",
+        "team_rapm": 2.5366778745387006,
+        "net_margin": 1.1764705882352942,
+        "win_pct": 0.4411764705882353,
+        "games": 34
+      },
+      {
+        "team_id": 142,
+        "team_name": "Missouri",
+        "team_rapm": 2.521575129534759,
+        "net_margin": 3.757575757575758,
+        "win_pct": 0.6060606060606061,
+        "games": 33
+      },
+      {
+        "team_id": 154,
+        "team_name": "Wake Forest",
+        "team_rapm": 2.5076056739370327,
+        "net_margin": 1.8857142857142857,
+        "win_pct": 0.5142857142857142,
+        "games": 35
+      },
+      {
+        "team_id": 45,
+        "team_name": "G Washington",
+        "team_rapm": 2.4505479646320634,
+        "net_margin": 7.171428571428572,
+        "win_pct": 0.5428571428571428,
+        "games": 35
+      },
+      {
+        "team_id": 24,
+        "team_name": "Stanford",
+        "team_rapm": 2.4034053086421245,
+        "net_margin": 3.0303030303030303,
+        "win_pct": 0.6060606060606061,
+        "games": 33
+      },
+      {
+        "team_id": 52,
+        "team_name": "Florida St",
+        "team_rapm": 2.3862372685354236,
+        "net_margin": 2.4242424242424243,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 2253,
+        "team_name": "Grand Canyon",
+        "team_rapm": 2.339966568612287,
+        "net_margin": 6.96875,
+        "win_pct": 0.625,
+        "games": 32
+      },
+      {
+        "team_id": 2440,
+        "team_name": "Nevada",
+        "team_rapm": 2.3218530256167864,
+        "net_margin": 4.486486486486487,
+        "win_pct": 0.6486486486486487,
+        "games": 37
+      },
+      {
+        "team_id": 2275,
+        "team_name": "Hofstra",
+        "team_rapm": 2.241438908626262,
+        "net_margin": 8.714285714285714,
+        "win_pct": 0.6857142857142857,
+        "games": 35
+      },
+      {
+        "team_id": 2507,
+        "team_name": "Providence",
+        "team_rapm": 2.2287574180336356,
+        "net_margin": 1.303030303030303,
+        "win_pct": 0.45454545454545453,
+        "games": 33
+      },
+      {
+        "team_id": 99,
+        "team_name": "LSU",
+        "team_rapm": 2.165262371764707,
+        "net_margin": 2.9375,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 2617,
+        "team_name": "SF Austin",
+        "team_rapm": 2.1595938111424875,
+        "net_margin": 9.970588235294118,
+        "win_pct": 0.8235294117647058,
+        "games": 34
+      },
+      {
+        "team_id": 25,
+        "team_name": "California",
+        "team_rapm": 2.139644748301688,
+        "net_margin": 4.852941176470588,
+        "win_pct": 0.6470588235294118,
+        "games": 34
+      },
+      {
+        "team_id": 135,
+        "team_name": "Minnesota",
+        "team_rapm": 2.070433236886026,
+        "net_margin": 0.8787878787878788,
+        "win_pct": 0.45454545454545453,
+        "games": 33
+      },
+      {
+        "team_id": 9,
+        "team_name": "Arizona St",
+        "team_rapm": 2.0371633827141604,
+        "net_margin": -2.0,
+        "win_pct": 0.5151515151515151,
+        "games": 33
+      },
+      {
+        "team_id": 2287,
+        "team_name": "Illinois St",
+        "team_rapm": 2.007724079033747,
+        "net_margin": 6.166666666666667,
+        "win_pct": 0.6388888888888888,
+        "games": 36
+      },
+      {
+        "team_id": 3084,
+        "team_name": "Utah Valley",
+        "team_rapm": 2.0044187942054954,
+        "net_margin": 11.352941176470589,
+        "win_pct": 0.7352941176470589,
+        "games": 34
+      },
+      {
+        "team_id": 2086,
+        "team_name": "Butler",
+        "team_rapm": 1.989388952559997,
+        "net_margin": 1.84375,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 156,
+        "team_name": "Creighton",
+        "team_rapm": 1.933976611110161,
+        "net_margin": -0.029411764705882353,
+        "win_pct": 0.47058823529411764,
+        "games": 34
+      },
+      {
+        "team_id": 183,
+        "team_name": "Syracuse",
+        "team_rapm": 1.9162060471006073,
+        "net_margin": 0.75,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 46,
+        "team_name": "Georgetown",
+        "team_rapm": 1.905863324744702,
+        "net_margin": 0.7058823529411765,
+        "win_pct": 0.47058823529411764,
+        "games": 34
+      },
+      {
+        "team_id": 197,
+        "team_name": "Oklahoma St",
+        "team_rapm": 1.861265068112222,
+        "net_margin": 0.6571428571428571,
+        "win_pct": 0.5714285714285714,
+        "games": 35
+      },
+      {
+        "team_id": 145,
+        "team_name": "Ole Miss",
+        "team_rapm": 1.84295899036353,
+        "net_margin": -0.22857142857142856,
+        "win_pct": 0.42857142857142855,
+        "games": 35
+      },
+      {
+        "team_id": 30,
+        "team_name": "USC",
+        "team_rapm": 1.8142274201513604,
+        "net_margin": 0.65625,
+        "win_pct": 0.5625,
+        "games": 32
+      },
+      {
+        "team_id": 38,
+        "team_name": "Colorado",
+        "team_rapm": 1.8023147541079447,
+        "net_margin": 0.3939393939393939,
+        "win_pct": 0.5151515151515151,
+        "games": 33
+      },
+      {
+        "team_id": 2244,
+        "team_name": "George Mason",
+        "team_rapm": 1.7599835971298987,
+        "net_margin": 5.484848484848484,
+        "win_pct": 0.696969696969697,
+        "games": 33
+      },
+      {
+        "team_id": 292,
+        "team_name": "UT Rio Grande",
+        "team_rapm": 1.7251446332353333,
+        "net_margin": 6.424242424242424,
+        "win_pct": 0.5757575757575758,
+        "games": 33
+      },
+      {
+        "team_id": 68,
+        "team_name": "Boise St",
+        "team_rapm": 1.7217321195532718,
+        "net_margin": 4.71875,
+        "win_pct": 0.625,
+        "games": 32
+      },
+      {
+        "team_id": 2335,
+        "team_name": "Liberty",
+        "team_rapm": 1.7072351362873155,
+        "net_margin": 7.176470588235294,
+        "win_pct": 0.7647058823529411,
+        "games": 34
+      },
+      {
+        "team_id": 2856,
+        "team_name": "CA Baptist",
+        "team_rapm": 1.7030275243249744,
+        "net_margin": 5.0588235294117645,
+        "win_pct": 0.7352941176470589,
+        "games": 34
+      },
+      {
+        "team_id": 350,
+        "team_name": "UNC Wilmington",
+        "team_rapm": 1.652126209652893,
+        "net_margin": 8.264705882352942,
+        "win_pct": 0.7941176470588235,
+        "games": 34
+      },
+      {
+        "team_id": 36,
+        "team_name": "Colorado St",
+        "team_rapm": 1.644740527343391,
+        "net_margin": 4.647058823529412,
+        "win_pct": 0.6176470588235294,
+        "games": 34
+      },
+      {
+        "team_id": 93,
+        "team_name": "Murray St",
+        "team_rapm": 1.5445019461761078,
+        "net_margin": 2.878787878787879,
+        "win_pct": 0.6060606060606061,
+        "games": 33
+      },
+      {
+        "team_id": 269,
+        "team_name": "Marquette",
+        "team_rapm": 1.5062046568302292,
+        "net_margin": -0.625,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 2900,
+        "team_name": "St Thomas (MN)",
+        "team_rapm": 1.4873594890777344,
+        "net_margin": 10.205882352941176,
+        "win_pct": 0.7058823529411765,
+        "games": 34
+      },
+      {
+        "team_id": 2603,
+        "team_name": "Saint Joseph's",
+        "team_rapm": 1.4449708437829167,
+        "net_margin": 2.888888888888889,
+        "win_pct": 0.6666666666666666,
+        "games": 36
+      },
+      {
+        "team_id": 87,
+        "team_name": "Notre Dame",
+        "team_rapm": 1.4295207350654344,
+        "net_margin": -0.8709677419354839,
+        "win_pct": 0.41935483870967744,
+        "games": 31
+      },
+      {
+        "team_id": 2737,
+        "team_name": "Winthrop",
+        "team_rapm": 1.4095375589096597,
+        "net_margin": 8.176470588235293,
+        "win_pct": 0.6764705882352942,
+        "games": 34
+      },
+      {
+        "team_id": 300,
+        "team_name": "UC Irvine",
+        "team_rapm": 1.40512145059075,
+        "net_margin": 8.628571428571428,
+        "win_pct": 0.6571428571428571,
+        "games": 35
+      },
+      {
+        "team_id": 2561,
+        "team_name": "Siena",
+        "team_rapm": 1.3969771028158415,
+        "net_margin": 4.542857142857143,
+        "win_pct": 0.6571428571428571,
+        "games": 35
+      },
+      {
+        "team_id": 2193,
+        "team_name": "ETSU",
+        "team_rapm": 1.3862066154680885,
+        "net_margin": 8.294117647058824,
+        "win_pct": 0.6764705882352942,
+        "games": 34
+      },
+      {
+        "team_id": 2449,
+        "team_name": "N Dakota St",
+        "team_rapm": 1.3819954080739698,
+        "net_margin": 10.114285714285714,
+        "win_pct": 0.7714285714285715,
+        "games": 35
+      },
+      {
+        "team_id": 2534,
+        "team_name": "Sam Houston",
+        "team_rapm": 1.3705984672978138,
+        "net_margin": 7.147058823529412,
+        "win_pct": 0.6470588235294118,
+        "games": 34
+      },
+      {
+        "team_id": 5,
+        "team_name": "UAB",
+        "team_rapm": 1.3607245814053552,
+        "net_margin": 5.4375,
+        "win_pct": 0.625,
+        "games": 32
+      },
+      {
+        "team_id": 221,
+        "team_name": "Pitt",
+        "team_rapm": 1.3493120820988538,
+        "net_margin": -1.303030303030303,
+        "win_pct": 0.3939393939393939,
+        "games": 33
+      },
+      {
+        "team_id": 2750,
+        "team_name": "Wright St",
+        "team_rapm": 1.3478661159148642,
+        "net_margin": 6.828571428571428,
+        "win_pct": 0.6571428571428571,
+        "games": 35
+      },
+      {
+        "team_id": 2306,
+        "team_name": "Kansas St",
+        "team_rapm": 1.329277170420726,
+        "net_margin": -2.28125,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 179,
+        "team_name": "St Bonaventure",
+        "team_rapm": 1.3090548206653103,
+        "net_margin": 1.8823529411764706,
+        "win_pct": 0.5,
+        "games": 34
+      },
+      {
+        "team_id": 305,
+        "team_name": "DePaul",
+        "team_rapm": 1.2981368974115335,
+        "net_margin": 0.6875,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 2226,
+        "team_name": "FAU",
+        "team_rapm": 1.2912921998808715,
+        "net_margin": 4.333333333333333,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 279,
+        "team_name": "Pacific",
+        "team_rapm": 1.2884415693037896,
+        "net_margin": 3.878787878787879,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 2752,
+        "team_name": "Xavier",
+        "team_rapm": 1.286586004539282,
+        "net_margin": -2.272727272727273,
+        "win_pct": 0.45454545454545453,
+        "games": 33
+      },
+      {
+        "team_id": 2426,
+        "team_name": "Navy",
+        "team_rapm": 1.279709869792847,
+        "net_margin": 10.294117647058824,
+        "win_pct": 0.7647058823529411,
+        "games": 34
+      },
+      {
+        "team_id": 62,
+        "team_name": "Hawai'i",
+        "team_rapm": 1.270637990005778,
+        "net_margin": 9.030303030303031,
+        "win_pct": 0.7272727272727273,
+        "games": 33
+      },
+      {
+        "team_id": 2166,
+        "team_name": "Davidson",
+        "team_rapm": 1.2669316988160169,
+        "net_margin": 4.0588235294117645,
+        "win_pct": 0.5882352941176471,
+        "games": 34
+      },
+      {
+        "team_id": 71,
+        "team_name": "Bradley",
+        "team_rapm": 1.253305110584413,
+        "net_margin": 3.6470588235294117,
+        "win_pct": 0.6176470588235294,
+        "games": 34
+      },
+      {
+        "team_id": 2729,
+        "team_name": "William & Mary",
+        "team_rapm": 1.2513960166471898,
+        "net_margin": 5.40625,
+        "win_pct": 0.625,
+        "games": 32
+      },
+      {
+        "team_id": 2751,
+        "team_name": "Wyoming",
+        "team_rapm": 1.239423716376178,
+        "net_margin": 3.878787878787879,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 2579,
+        "team_name": "South Carolina",
+        "team_rapm": 1.2086190864792346,
+        "net_margin": -1.53125,
+        "win_pct": 0.40625,
+        "games": 32
+      },
+      {
+        "team_id": 79,
+        "team_name": "S Illinois",
+        "team_rapm": 1.1956114710250068,
+        "net_margin": 3.4375,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 189,
+        "team_name": "Bowling Green",
+        "team_rapm": 1.1941392723502244,
+        "net_margin": 9.75,
+        "win_pct": 0.5625,
+        "games": 32
+      },
+      {
+        "team_id": 2547,
+        "team_name": "Seattle U",
+        "team_rapm": 1.1865746631193683,
+        "net_margin": 4.885714285714286,
+        "win_pct": 0.6,
+        "games": 35
+      },
+      {
+        "team_id": 172,
+        "team_name": "Cornell",
+        "team_rapm": 1.172159988088016,
+        "net_margin": 5.071428571428571,
+        "win_pct": 0.5357142857142857,
+        "games": 28
+      },
+      {
+        "team_id": 82,
+        "team_name": "UIC",
+        "team_rapm": 1.1629840111203675,
+        "net_margin": 4.857142857142857,
+        "win_pct": 0.5428571428571428,
+        "games": 35
+      },
+      {
+        "team_id": 2653,
+        "team_name": "Troy",
+        "team_rapm": 1.1457650252257945,
+        "net_margin": 6.117647058823529,
+        "win_pct": 0.6470588235294118,
+        "games": 34
+      },
+      {
+        "team_id": 2539,
+        "team_name": "San Francisco",
+        "team_rapm": 1.1439534233352044,
+        "net_margin": 1.5151515151515151,
+        "win_pct": 0.5151515151515151,
+        "games": 33
+      },
+      {
+        "team_id": 108,
+        "team_name": "Harvard",
+        "team_rapm": 1.1299114504545664,
+        "net_margin": 3.3793103448275863,
+        "win_pct": 0.5862068965517241,
+        "games": 29
+      },
+      {
+        "team_id": 2649,
+        "team_name": "Toledo",
+        "team_rapm": 1.1257254201268383,
+        "net_margin": 4.470588235294118,
+        "win_pct": 0.5588235294117647,
+        "games": 34
+      },
+      {
+        "team_id": 2368,
+        "team_name": "Marist",
+        "team_rapm": 1.1092096554223236,
+        "net_margin": 5.838709677419355,
+        "win_pct": 0.6129032258064516,
+        "games": 31
+      },
+      {
+        "team_id": 227,
+        "team_name": "Rhode Island",
+        "team_rapm": 1.0983059257327084,
+        "net_margin": 1.6875,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 2439,
+        "team_name": "UNLV",
+        "team_rapm": 1.0303795915170446,
+        "net_margin": 0.5428571428571428,
+        "win_pct": 0.5142857142857142,
+        "games": 35
+      },
+      {
+        "team_id": 338,
+        "team_name": "Kennesaw St",
+        "team_rapm": 1.0016001443108233,
+        "net_margin": 6.828571428571428,
+        "win_pct": 0.6,
+        "games": 35
+      },
+      {
+        "team_id": 2378,
+        "team_name": "UMBC",
+        "team_rapm": 0.9940049959748164,
+        "net_margin": 8.848484848484848,
+        "win_pct": 0.7272727272727273,
+        "games": 33
+      },
+      {
+        "team_id": 2184,
+        "team_name": "Duquesne",
+        "team_rapm": 0.9918178605338647,
+        "net_margin": 3.121212121212121,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 147,
+        "team_name": "Montana St",
+        "team_rapm": 0.9812759780448708,
+        "net_margin": 6.5,
+        "win_pct": 0.5625,
+        "games": 32
+      },
+      {
+        "team_id": 2523,
+        "team_name": "Robert Morris",
+        "team_rapm": 0.9766636907916604,
+        "net_margin": 5.333333333333333,
+        "win_pct": 0.6666666666666666,
+        "games": 33
+      },
+      {
+        "team_id": 219,
+        "team_name": "Penn",
+        "team_rapm": 0.971290283113597,
+        "net_margin": 1.5333333333333334,
+        "win_pct": 0.6,
+        "games": 30
+      },
+      {
+        "team_id": 70,
+        "team_name": "Idaho",
+        "team_rapm": 0.961785325756216,
+        "net_margin": 5.055555555555555,
+        "win_pct": 0.5833333333333334,
+        "games": 36
+      },
+      {
+        "team_id": 47,
+        "team_name": "Howard",
+        "team_rapm": 0.9537705145410931,
+        "net_margin": 8.628571428571428,
+        "win_pct": 0.6857142857142857,
+        "games": 35
+      },
+      {
+        "team_id": 2382,
+        "team_name": "Mercer",
+        "team_rapm": 0.9453846289083339,
+        "net_margin": 7.1875,
+        "win_pct": 0.59375,
+        "games": 32
+      },
+      {
+        "team_id": 2483,
+        "team_name": "Oregon",
+        "team_rapm": 0.9084278704433699,
+        "net_margin": -3.09375,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 2771,
+        "team_name": "Merrimack",
+        "team_rapm": 0.8879391022377084,
+        "net_margin": 2.0588235294117645,
+        "win_pct": 0.6764705882352942,
+        "games": 34
+      },
+      {
+        "team_id": 2458,
+        "team_name": "N Colorado",
+        "team_rapm": 0.8805718587678366,
+        "net_margin": 5.96875,
+        "win_pct": 0.625,
+        "games": 32
+      },
+      {
+        "team_id": 2110,
+        "team_name": "C Arkansas",
+        "team_rapm": 0.856814640855333,
+        "net_margin": 6.117647058823529,
+        "win_pct": 0.6470588235294118,
+        "games": 34
+      },
+      {
+        "team_id": 344,
+        "team_name": "Mississippi St",
+        "team_rapm": 0.8526177135172507,
+        "net_margin": -4.1875,
+        "win_pct": 0.40625,
+        "games": 32
+      },
+      {
+        "team_id": 231,
+        "team_name": "Furman",
+        "team_rapm": 0.847831380501157,
+        "net_margin": 5.485714285714286,
+        "win_pct": 0.6285714285714286,
+        "games": 35
+      },
+      {
+        "team_id": 2405,
+        "team_name": "Monmouth",
+        "team_rapm": 0.8383579248206684,
+        "net_margin": 1.8235294117647058,
+        "win_pct": 0.5588235294117647,
+        "games": 34
+      },
+      {
+        "team_id": 28,
+        "team_name": "UC San Diego",
+        "team_rapm": 0.8302025791557137,
+        "net_margin": 5.382352941176471,
+        "win_pct": 0.6764705882352942,
+        "games": 34
+      },
+      {
+        "team_id": 2309,
+        "team_name": "Kent State",
+        "team_rapm": 0.8256358669683117,
+        "net_margin": 4.676470588235294,
+        "win_pct": 0.7058823529411765,
+        "games": 34
+      },
+      {
+        "team_id": 249,
+        "team_name": "North Texas",
+        "team_rapm": 0.8150121842726001,
+        "net_margin": 3.515151515151515,
+        "win_pct": 0.5757575757575758,
+        "games": 33
+      },
+      {
+        "team_id": 2046,
+        "team_name": "Austin Peay",
+        "team_rapm": 0.8066108437347598,
+        "net_margin": 8.419354838709678,
+        "win_pct": 0.7096774193548387,
+        "games": 31
+      },
+      {
+        "team_id": 254,
+        "team_name": "Utah",
+        "team_rapm": 0.79149625527148,
+        "net_margin": -4.75,
+        "win_pct": 0.3125,
+        "games": 32
+      },
+      {
+        "team_id": 2026,
+        "team_name": "App State",
+        "team_rapm": 0.7809203528092473,
+        "net_margin": 5.96875,
+        "win_pct": 0.59375,
+        "games": 32
+      },
+      {
+        "team_id": 257,
+        "team_name": "Richmond",
+        "team_rapm": 0.7638878459892087,
+        "net_margin": 2.78125,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 2032,
+        "team_name": "Arkansas St",
+        "team_rapm": 0.756275834144486,
+        "net_margin": 5.75,
+        "win_pct": 0.625,
+        "games": 32
+      },
+      {
+        "team_id": 2230,
+        "team_name": "Fordham",
+        "team_rapm": 0.7463543791791217,
+        "net_margin": 4.375,
+        "win_pct": 0.53125,
+        "games": 32
+      },
+      {
+        "team_id": 235,
+        "team_name": "Memphis",
+        "team_rapm": 0.728152034453022,
+        "net_margin": -1.46875,
+        "win_pct": 0.40625,
+        "games": 32
+      },
+      {
+        "team_id": 119,
+        "team_name": "Towson",
+        "team_rapm": 0.7231880470189158,
+        "net_margin": 3.1176470588235294,
+        "win_pct": 0.5588235294117647,
+        "games": 34
+      },
+      {
+        "team_id": 218,
+        "team_name": "Temple",
+        "team_rapm": 0.6894740663788764,
+        "net_margin": 3.1875,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 276,
+        "team_name": "Marshall",
+        "team_rapm": 0.666884402636323,
+        "net_margin": 3.09375,
+        "win_pct": 0.59375,
+        "games": 32
+      },
+      {
+        "team_id": 171,
+        "team_name": "Columbia",
+        "team_rapm": 0.6654095926952173,
+        "net_margin": 4.964285714285714,
+        "win_pct": 0.5714285714285714,
+        "games": 28
+      },
+      {
+        "team_id": 2674,
+        "team_name": "Valparaiso",
+        "team_rapm": 0.6338825924470378,
+        "net_margin": 0.5454545454545454,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 2502,
+        "team_name": "Portland St",
+        "team_rapm": 0.6316607546578017,
+        "net_margin": 6.354838709677419,
+        "win_pct": 0.6451612903225806,
+        "games": 31
+      },
+      {
+        "team_id": 94,
+        "team_name": "N Kentucky",
+        "team_rapm": 0.6303929416767786,
+        "net_margin": 5.676470588235294,
+        "win_pct": 0.5882352941176471,
+        "games": 34
+      },
+      {
+        "team_id": 2540,
+        "team_name": "Santa Barbara",
+        "team_rapm": 0.6081276218386314,
+        "net_margin": 4.84375,
+        "win_pct": 0.5625,
+        "games": 32
+      },
+      {
+        "team_id": 164,
+        "team_name": "Rutgers",
+        "team_rapm": 0.5688399397021887,
+        "net_margin": -4.794117647058823,
+        "win_pct": 0.4117647058823529,
+        "games": 34
+      },
+      {
+        "team_id": 6,
+        "team_name": "South Alabama",
+        "team_rapm": 0.561743204854068,
+        "net_margin": 4.303030303030303,
+        "win_pct": 0.6363636363636364,
+        "games": 33
+      },
+      {
+        "team_id": 103,
+        "team_name": "Boston College",
+        "team_rapm": 0.552615969583218,
+        "net_margin": -3.2580645161290325,
+        "win_pct": 0.3548387096774194,
+        "games": 31
+      },
+      {
+        "team_id": 2473,
+        "team_name": "Oakland",
+        "team_rapm": 0.5423411314778623,
+        "net_margin": 0.875,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 113,
+        "team_name": "UMass",
+        "team_rapm": 0.5349469210151809,
+        "net_margin": 2.606060606060606,
+        "win_pct": 0.5151515151515151,
+        "games": 33
+      },
+      {
+        "team_id": 357,
+        "team_name": "Texas A&M-CC",
+        "team_rapm": 0.5312415000489533,
+        "net_margin": 4.818181818181818,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 2097,
+        "team_name": "Campbell",
+        "team_rapm": 0.526746974604577,
+        "net_margin": 1.5294117647058822,
+        "win_pct": 0.47058823529411764,
+        "games": 34
+      },
+      {
+        "team_id": 265,
+        "team_name": "Washington St",
+        "team_rapm": 0.470494033644869,
+        "net_margin": -1.40625,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 2535,
+        "team_name": "Samford",
+        "team_rapm": 0.4689424353110371,
+        "net_margin": 3.625,
+        "win_pct": 0.5625,
+        "games": 32
+      },
+      {
+        "team_id": 250,
+        "team_name": "UT Arlington",
+        "team_rapm": 0.453582100977608,
+        "net_margin": 3.3125,
+        "win_pct": 0.5625,
+        "games": 32
+      },
+      {
+        "team_id": 288,
+        "team_name": "Lipscomb",
+        "team_rapm": 0.43795052819263963,
+        "net_margin": 3.9375,
+        "win_pct": 0.59375,
+        "games": 32
+      },
+      {
+        "team_id": 2514,
+        "team_name": "Quinnipiac",
+        "team_rapm": 0.43187475524177016,
+        "net_margin": 3.375,
+        "win_pct": 0.59375,
+        "games": 32
+      },
+      {
+        "team_id": 120,
+        "team_name": "Maryland",
+        "team_rapm": 0.42164284580365124,
+        "net_margin": -6.878787878787879,
+        "win_pct": 0.36363636363636365,
+        "games": 33
+      },
+      {
+        "team_id": 98,
+        "team_name": "Western KY",
+        "team_rapm": 0.4205390725261079,
+        "net_margin": 3.15625,
+        "win_pct": 0.5625,
+        "games": 32
+      },
+      {
+        "team_id": 2634,
+        "team_name": "Tennessee St",
+        "team_rapm": 0.4191235559168714,
+        "net_margin": 5.9393939393939394,
+        "win_pct": 0.696969696969697,
+        "games": 33
+      },
+      {
+        "team_id": 112358,
+        "team_name": "Long Island",
+        "team_rapm": 0.408533896437179,
+        "net_margin": 1.9142857142857144,
+        "win_pct": 0.6857142857142857,
+        "games": 35
+      },
+      {
+        "team_id": 213,
+        "team_name": "Penn State",
+        "team_rapm": 0.39259757845981935,
+        "net_margin": -5.65625,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 2393,
+        "team_name": "MTSU",
+        "team_rapm": 0.36283713096074477,
+        "net_margin": 2.65625,
+        "win_pct": 0.53125,
+        "games": 32
+      },
+      {
+        "team_id": 2630,
+        "team_name": "UT Martin",
+        "team_rapm": 0.3496510602326263,
+        "net_margin": 6.606060606060606,
+        "win_pct": 0.6666666666666666,
+        "games": 33
+      },
+      {
+        "team_id": 278,
+        "team_name": "Fresno St",
+        "team_rapm": 0.34683216120965193,
+        "net_margin": 0.03125,
+        "win_pct": 0.40625,
+        "games": 32
+      },
+      {
+        "team_id": 232,
+        "team_name": "Charleston",
+        "team_rapm": 0.3246205002089199,
+        "net_margin": 2.03125,
+        "win_pct": 0.65625,
+        "games": 32
+      },
+      {
+        "team_id": 2754,
+        "team_name": "Youngstown St",
+        "team_rapm": 0.30878200155790014,
+        "net_margin": 3.064516129032258,
+        "win_pct": 0.45161290322580644,
+        "games": 31
+      },
+      {
+        "team_id": 2692,
+        "team_name": "Weber St",
+        "team_rapm": 0.2803321684851012,
+        "net_margin": 3.875,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 2084,
+        "team_name": "Buffalo",
+        "team_rapm": 0.2747804786395222,
+        "net_margin": 1.84375,
+        "win_pct": 0.53125,
+        "games": 32
+      },
+      {
+        "team_id": 2229,
+        "team_name": "FIU",
+        "team_rapm": 0.2686653422057571,
+        "net_margin": 2.75,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 59,
+        "team_name": "Georgia Tech",
+        "team_rapm": 0.2648963691836104,
+        "net_margin": -3.6451612903225805,
+        "win_pct": 0.3548387096774194,
+        "games": 31
+      },
+      {
+        "team_id": 2351,
+        "team_name": "LMU",
+        "team_rapm": 0.22850606559600967,
+        "net_margin": 2.1875,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 2429,
+        "team_name": "Charlotte",
+        "team_rapm": 0.21762381267211678,
+        "net_margin": -1.1176470588235294,
+        "win_pct": 0.5,
+        "games": 34
+      },
+      {
+        "team_id": 2142,
+        "team_name": "Colgate",
+        "team_rapm": 0.2005585344766332,
+        "net_margin": 1.8181818181818181,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 166,
+        "team_name": "New Mexico St",
+        "team_rapm": 0.2003424594672604,
+        "net_margin": 3.125,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 2217,
+        "team_name": "Fairfield",
+        "team_rapm": 0.1805482003710753,
+        "net_margin": 2.823529411764706,
+        "win_pct": 0.6176470588235294,
+        "games": 34
+      },
+      {
+        "team_id": 2348,
+        "team_name": "Louisiana Tech",
+        "team_rapm": 0.15457449342195653,
+        "net_margin": 4.852941176470588,
+        "win_pct": 0.5882352941176471,
+        "games": 34
+      },
+      {
+        "team_id": 261,
+        "team_name": "Vermont",
+        "team_rapm": 0.1539108460239131,
+        "net_margin": 4.882352941176471,
+        "win_pct": 0.6470588235294118,
+        "games": 34
+      },
+      {
+        "team_id": 55,
+        "team_name": "Jax State",
+        "team_rapm": 0.14446081150802598,
+        "net_margin": 4.28125,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 3101,
+        "team_name": "Utah Tech",
+        "team_rapm": 0.13545430139930797,
+        "net_margin": 1.8823529411764706,
+        "win_pct": 0.5588235294117647,
+        "games": 34
+      },
+      {
+        "team_id": 2181,
+        "team_name": "Drake",
+        "team_rapm": 0.1289111415551372,
+        "net_margin": 0.23529411764705882,
+        "win_pct": 0.4117647058823529,
+        "games": 34
+      },
+      {
+        "team_id": 2511,
+        "team_name": "Queens",
+        "team_rapm": 0.11574628044618883,
+        "net_margin": 0.9428571428571428,
+        "win_pct": 0.6,
+        "games": 35
+      },
+      {
+        "team_id": 2572,
+        "team_name": "Southern Miss",
+        "team_rapm": 0.11378223426388795,
+        "net_margin": 0.8571428571428571,
+        "win_pct": 0.5428571428571428,
+        "games": 35
+      },
+      {
+        "team_id": 2239,
+        "team_name": "Fullerton",
+        "team_rapm": 0.07362500394169628,
+        "net_margin": 1.2941176470588236,
+        "win_pct": 0.5294117647058824,
+        "games": 34
+      },
+      {
+        "team_id": 2612,
+        "team_name": "Saint Peter's",
+        "team_rapm": 0.05109931923694376,
+        "net_margin": 2.413793103448276,
+        "win_pct": 0.5862068965517241,
+        "games": 29
+      },
+      {
+        "team_id": 302,
+        "team_name": "UC Davis",
+        "team_rapm": -0.011048940562938253,
+        "net_margin": 2.5454545454545454,
+        "win_pct": 0.5757575757575758,
+        "games": 33
+      },
+      {
+        "team_id": 2717,
+        "team_name": "W Carolina",
+        "team_rapm": -0.011513715503905389,
+        "net_margin": 1.1290322580645162,
+        "win_pct": 0.4838709677419355,
+        "games": 31
+      },
+      {
+        "team_id": 2571,
+        "team_name": "S Dakota St",
+        "team_rapm": -0.024879611066944713,
+        "net_margin": 2.5625,
+        "win_pct": 0.4375,
+        "games": 32
+      },
+      {
+        "team_id": 2443,
+        "team_name": "New Orleans",
+        "team_rapm": -0.04257428845711258,
+        "net_margin": -3.1515151515151514,
+        "win_pct": 0.45454545454545453,
+        "games": 33
+      },
+      {
+        "team_id": 2815,
+        "team_name": "Lindenwood",
+        "team_rapm": -0.044902344926965675,
+        "net_margin": 5.090909090909091,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 314,
+        "team_name": "Iona",
+        "team_rapm": -0.04592947619268318,
+        "net_margin": 0.71875,
+        "win_pct": 0.5625,
+        "games": 32
+      },
+      {
+        "team_id": 2182,
+        "team_name": "Drexel",
+        "team_rapm": -0.049950702282258376,
+        "net_margin": 0.7878787878787878,
+        "win_pct": 0.5151515151515151,
+        "games": 33
+      },
+      {
+        "team_id": 2546,
+        "team_name": "SE Missouri",
+        "team_rapm": -0.062149142124485066,
+        "net_margin": 3.909090909090909,
+        "win_pct": 0.6060606060606061,
+        "games": 33
+      },
+      {
+        "team_id": 204,
+        "team_name": "Oregon St",
+        "team_rapm": -0.07015088195750806,
+        "net_margin": -3.0303030303030303,
+        "win_pct": 0.5151515151515151,
+        "games": 33
+      },
+      {
+        "team_id": 2210,
+        "team_name": "Elon",
+        "team_rapm": -0.08431923808060886,
+        "net_margin": 0.25,
+        "win_pct": 0.4375,
+        "games": 32
+      },
+      {
+        "team_id": 2174,
+        "team_name": "Detroit Mercy",
+        "team_rapm": -0.08652074563559828,
+        "net_margin": -0.125,
+        "win_pct": 0.53125,
+        "games": 32
+      },
+      {
+        "team_id": 2623,
+        "team_name": "Missouri St",
+        "team_rapm": -0.09108817906835694,
+        "net_margin": 1.4411764705882353,
+        "win_pct": 0.47058823529411764,
+        "games": 34
+      },
+      {
+        "team_id": 2739,
+        "team_name": "Green Bay",
+        "team_rapm": -0.14198132405665367,
+        "net_margin": -0.030303030303030304,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 282,
+        "team_name": "Indiana St",
+        "team_rapm": -0.15627360338971516,
+        "net_margin": -0.90625,
+        "win_pct": 0.34375,
+        "games": 32
+      },
+      {
+        "team_id": 44,
+        "team_name": "American",
+        "team_rapm": -0.15735012841432405,
+        "net_margin": 3.25,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 2463,
+        "team_name": "CSU Northridge",
+        "team_rapm": -0.17192330442093284,
+        "net_margin": 1.588235294117647,
+        "win_pct": 0.5882352941176471,
+        "games": 34
+      },
+      {
+        "team_id": 290,
+        "team_name": "GA Southern",
+        "team_rapm": -0.21620777485694656,
+        "net_margin": 1.2162162162162162,
+        "win_pct": 0.5675675675675675,
+        "games": 37
+      },
+      {
+        "team_id": 256,
+        "team_name": "James Madison",
+        "team_rapm": -0.2365489167019141,
+        "net_margin": 0.696969696969697,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 149,
+        "team_name": "Montana",
+        "team_rapm": -0.24437987106602008,
+        "net_margin": 2.7058823529411766,
+        "win_pct": 0.5294117647058824,
+        "games": 34
+      },
+      {
+        "team_id": 2427,
+        "team_name": "UNC Asheville",
+        "team_rapm": -0.2763609686931121,
+        "net_margin": 0.46875,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 331,
+        "team_name": "E Washington",
+        "team_rapm": -0.28745048590900363,
+        "net_margin": -0.9090909090909091,
+        "win_pct": 0.42424242424242425,
+        "games": 33
+      },
+      {
+        "team_id": 2747,
+        "team_name": "Wofford",
+        "team_rapm": -0.30594711408392616,
+        "net_margin": 1.625,
+        "win_pct": 0.59375,
+        "games": 32
+      },
+      {
+        "team_id": 2565,
+        "team_name": "SIUE",
+        "team_rapm": -0.3192038226244784,
+        "net_margin": 6.28125,
+        "win_pct": 0.59375,
+        "games": 32
+      },
+      {
+        "team_id": 526,
+        "team_name": "FGCU",
+        "team_rapm": -0.33243091699038974,
+        "net_margin": 0.9705882352941176,
+        "win_pct": 0.47058823529411764,
+        "games": 34
+      },
+      {
+        "team_id": 2344,
+        "team_name": "Longwood",
+        "team_rapm": -0.3373665017390437,
+        "net_margin": 3.625,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 2515,
+        "team_name": "Radford",
+        "team_rapm": -0.3383350820894952,
+        "net_margin": 2.53125,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 2127,
+        "team_name": "Charleston So",
+        "team_rapm": -0.33956863839885426,
+        "net_margin": 3.34375,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 104,
+        "team_name": "Boston U",
+        "team_rapm": -0.3618317499840513,
+        "net_margin": 1.5294117647058822,
+        "win_pct": 0.5,
+        "games": 34
+      },
+      {
+        "team_id": 326,
+        "team_name": "Texas St",
+        "team_rapm": -0.3643137223535041,
+        "net_margin": 2.9375,
+        "win_pct": 0.59375,
+        "games": 32
+      },
+      {
+        "team_id": 2199,
+        "team_name": "E Michigan",
+        "team_rapm": -0.36706495848440385,
+        "net_margin": -2.838709677419355,
+        "win_pct": 0.3225806451612903,
+        "games": 31
+      },
+      {
+        "team_id": 2320,
+        "team_name": "Lamar",
+        "team_rapm": -0.3776701922502682,
+        "net_margin": 0.7741935483870968,
+        "win_pct": 0.3870967741935484,
+        "games": 31
+      },
+      {
+        "team_id": 2447,
+        "team_name": "Nicholls",
+        "team_rapm": -0.4234957688636526,
+        "net_margin": -2.515151515151515,
+        "win_pct": 0.42424242424242425,
+        "games": 33
+      },
+      {
+        "team_id": 2627,
+        "team_name": "Tarleton St",
+        "team_rapm": -0.443641728949923,
+        "net_margin": 1.125,
+        "win_pct": 0.4375,
+        "games": 32
+      },
+      {
+        "team_id": 2655,
+        "team_name": "Tulane",
+        "team_rapm": -0.44464859154887804,
+        "net_margin": -3.1515151515151514,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 324,
+        "team_name": "Coastal",
+        "team_rapm": -0.4538706433819221,
+        "net_margin": 0.71875,
+        "win_pct": 0.59375,
+        "games": 32
+      },
+      {
+        "team_id": 2619,
+        "team_name": "Stony Brook",
+        "team_rapm": -0.4555906571915238,
+        "net_margin": 0.5625,
+        "win_pct": 0.53125,
+        "games": 32
+      },
+      {
+        "team_id": 2385,
+        "team_name": "Mercyhurst",
+        "team_rapm": -0.48569104864620655,
+        "net_margin": 1.9705882352941178,
+        "win_pct": 0.5,
+        "games": 34
+      },
+      {
+        "team_id": 2506,
+        "team_name": "Presbyterian",
+        "team_rapm": -0.5429263905009523,
+        "net_margin": 0.18181818181818182,
+        "win_pct": 0.45454545454545453,
+        "games": 33
+      },
+      {
+        "team_id": 195,
+        "team_name": "Ohio",
+        "team_rapm": -0.5598725185271585,
+        "net_margin": -0.71875,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 163,
+        "team_name": "Princeton",
+        "team_rapm": -0.5844465509946899,
+        "net_margin": -3.3793103448275863,
+        "win_pct": 0.3103448275862069,
+        "games": 29
+      },
+      {
+        "team_id": 159,
+        "team_name": "Dartmouth",
+        "team_rapm": -0.6377146311339488,
+        "net_margin": -0.8888888888888888,
+        "win_pct": 0.4074074074074074,
+        "games": 27
+      },
+      {
+        "team_id": 270,
+        "team_name": "Milwaukee",
+        "team_rapm": -0.6385026263023996,
+        "net_margin": -3.375,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 242,
+        "team_name": "Rice",
+        "team_rapm": -0.6425592955187002,
+        "net_margin": -0.6451612903225806,
+        "win_pct": 0.41935483870967744,
+        "games": 31
+      },
+      {
+        "team_id": 2115,
+        "team_name": "C Connecticut",
+        "team_rapm": -0.668659293407959,
+        "net_margin": 2.933333333333333,
+        "win_pct": 0.6,
+        "games": 30
+      },
+      {
+        "team_id": 304,
+        "team_name": "Idaho St",
+        "team_rapm": -0.6762636587212195,
+        "net_margin": -1.6363636363636365,
+        "win_pct": 0.3939393939393939,
+        "games": 33
+      },
+      {
+        "team_id": 2870,
+        "team_name": "Purdue FW",
+        "team_rapm": -0.6766224241941788,
+        "net_margin": 1.0,
+        "win_pct": 0.53125,
+        "games": 32
+      },
+      {
+        "team_id": 2325,
+        "team_name": "La Salle",
+        "team_rapm": -0.6784490159276413,
+        "net_margin": -6.9375,
+        "win_pct": 0.28125,
+        "games": 32
+      },
+      {
+        "team_id": 295,
+        "team_name": "Old Dominion",
+        "team_rapm": -0.6921461051910144,
+        "net_margin": -1.696969696969697,
+        "win_pct": 0.36363636363636365,
+        "games": 33
+      },
+      {
+        "team_id": 301,
+        "team_name": "San Diego",
+        "team_rapm": -0.7213394614947638,
+        "net_margin": -3.393939393939394,
+        "win_pct": 0.36363636363636365,
+        "games": 33
+      },
+      {
+        "team_id": 2916,
+        "team_name": "Incarnate Word",
+        "team_rapm": -0.7430037657822277,
+        "net_margin": 0.5483870967741935,
+        "win_pct": 0.3870967741935484,
+        "games": 31
+      },
+      {
+        "team_id": 2413,
+        "team_name": "Morehead St",
+        "team_rapm": -0.7456961679096705,
+        "net_margin": 0.5454545454545454,
+        "win_pct": 0.6060606060606061,
+        "games": 33
+      },
+      {
+        "team_id": 2582,
+        "team_name": "Southern",
+        "team_rapm": -0.7602168956504382,
+        "net_margin": 1.6764705882352942,
+        "win_pct": 0.5,
+        "games": 34
+      },
+      {
+        "team_id": 2172,
+        "team_name": "Denver",
+        "team_rapm": -0.7623851313436179,
+        "net_margin": 0.0,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 236,
+        "team_name": "Chattanooga",
+        "team_rapm": -0.7661349260398629,
+        "net_margin": 1.4375,
+        "win_pct": 0.40625,
+        "games": 32
+      },
+      {
+        "team_id": 299,
+        "team_name": "Long Beach St",
+        "team_rapm": -0.8297143351199819,
+        "net_margin": -2.90625,
+        "win_pct": 0.3125,
+        "games": 32
+      },
+      {
+        "team_id": 225,
+        "team_name": "Brown",
+        "team_rapm": -0.8322877790223526,
+        "net_margin": 0.2962962962962963,
+        "win_pct": 0.3333333333333333,
+        "games": 27
+      },
+      {
+        "team_id": 2000,
+        "team_name": "Abilene Chrstn",
+        "team_rapm": -0.8340710403687728,
+        "net_margin": -2.0606060606060606,
+        "win_pct": 0.42424242424242425,
+        "games": 33
+      },
+      {
+        "team_id": 2065,
+        "team_name": "Bethune",
+        "team_rapm": -0.8452449029044242,
+        "net_margin": -1.5625,
+        "win_pct": 0.53125,
+        "games": 32
+      },
+      {
+        "team_id": 2261,
+        "team_name": "Hampton",
+        "team_rapm": -0.8508594534678905,
+        "net_margin": -0.84375,
+        "win_pct": 0.40625,
+        "games": 32
+      },
+      {
+        "team_id": 2529,
+        "team_name": "Sacred Heart",
+        "team_rapm": -0.8768276836623283,
+        "net_margin": -1.393939393939394,
+        "win_pct": 0.42424242424242425,
+        "games": 33
+      },
+      {
+        "team_id": 116,
+        "team_name": "Mount St Marys",
+        "team_rapm": -0.8836767382450464,
+        "net_margin": -2.0625,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 13,
+        "team_name": "Cal Poly",
+        "team_rapm": -0.9087640948271426,
+        "net_margin": -2.878787878787879,
+        "win_pct": 0.42424242424242425,
+        "games": 33
+      },
+      {
+        "team_id": 2501,
+        "team_name": "Portland",
+        "team_rapm": -0.945360017511138,
+        "net_margin": -4.088235294117647,
+        "win_pct": 0.4411764705882353,
+        "games": 34
+      },
+      {
+        "team_id": 253,
+        "team_name": "Southern Utah",
+        "team_rapm": -0.9947399327178618,
+        "net_margin": -3.1875,
+        "win_pct": 0.3125,
+        "games": 32
+      },
+      {
+        "team_id": 2448,
+        "team_name": "NC A&T",
+        "team_rapm": -1.0054890203578393,
+        "net_margin": -2.7666666666666666,
+        "win_pct": 0.36666666666666664,
+        "games": 30
+      },
+      {
+        "team_id": 155,
+        "team_name": "North Dakota",
+        "team_rapm": -1.0225435451491605,
+        "net_margin": -0.7142857142857143,
+        "win_pct": 0.5142857142857142,
+        "games": 35
+      },
+      {
+        "team_id": 2430,
+        "team_name": "UNC Greensboro",
+        "team_rapm": -1.0437695867970758,
+        "net_margin": -1.8529411764705883,
+        "win_pct": 0.4411764705882353,
+        "games": 34
+      },
+      {
+        "team_id": 23,
+        "team_name": "San Jos\u00e9 St",
+        "team_rapm": -1.0657259010693387,
+        "net_margin": -6.515151515151516,
+        "win_pct": 0.2727272727272727,
+        "games": 33
+      },
+      {
+        "team_id": 2329,
+        "team_name": "Lehigh",
+        "team_rapm": -1.0756847298748464,
+        "net_margin": -1.0571428571428572,
+        "win_pct": 0.5142857142857142,
+        "games": 35
+      },
+      {
+        "team_id": 2330,
+        "team_name": "Le Moyne",
+        "team_rapm": -1.0950872456197787,
+        "net_margin": -0.15625,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 2437,
+        "team_name": "Omaha",
+        "team_rapm": -1.1041582066616182,
+        "net_margin": -0.45454545454545453,
+        "win_pct": 0.48484848484848486,
+        "games": 33
+      },
+      {
+        "team_id": 294,
+        "team_name": "Jacksonville",
+        "team_rapm": -1.1237508811093786,
+        "net_margin": -0.3125,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 91,
+        "team_name": "Bellarmine",
+        "team_rapm": -1.1287504163255533,
+        "net_margin": -1.65625,
+        "win_pct": 0.40625,
+        "games": 32
+      },
+      {
+        "team_id": 111,
+        "team_name": "Northeastern",
+        "team_rapm": -1.1313970074382618,
+        "net_margin": -6.064516129032258,
+        "win_pct": 0.22580645161290322,
+        "games": 31
+      },
+      {
+        "team_id": 2466,
+        "team_name": "N'Western St",
+        "team_rapm": -1.1359604971443902,
+        "net_margin": -4.125,
+        "win_pct": 0.3125,
+        "games": 32
+      },
+      {
+        "team_id": 2755,
+        "team_name": "Grambling",
+        "team_rapm": -1.1607328406325306,
+        "net_margin": 0.21212121212121213,
+        "win_pct": 0.42424242424242425,
+        "games": 33
+      },
+      {
+        "team_id": 2908,
+        "team_name": "SC Upstate",
+        "team_rapm": -1.1617546118705704,
+        "net_margin": 0.59375,
+        "win_pct": 0.40625,
+        "games": 32
+      },
+      {
+        "team_id": 2545,
+        "team_name": "SE Louisiana",
+        "team_rapm": -1.1730212614313416,
+        "net_margin": -5.419354838709677,
+        "win_pct": 0.2903225806451613,
+        "games": 31
+      },
+      {
+        "team_id": 2492,
+        "team_name": "Pepperdine",
+        "team_rapm": -1.1752563420791495,
+        "net_margin": -7.3125,
+        "win_pct": 0.28125,
+        "games": 32
+      },
+      {
+        "team_id": 2198,
+        "team_name": "E Kentucky",
+        "team_rapm": -1.1863571230155607,
+        "net_margin": -1.59375,
+        "win_pct": 0.34375,
+        "games": 32
+      },
+      {
+        "team_id": 2638,
+        "team_name": "UTEP",
+        "team_rapm": -1.229497137893933,
+        "net_margin": -3.064516129032258,
+        "win_pct": 0.3548387096774194,
+        "games": 31
+      },
+      {
+        "team_id": 2837,
+        "team_name": "E Texas A&M",
+        "team_rapm": -1.2374103543786281,
+        "net_margin": -4.34375,
+        "win_pct": 0.34375,
+        "games": 32
+      },
+      {
+        "team_id": 399,
+        "team_name": "UAlbany",
+        "team_rapm": -1.2421436685973735,
+        "net_margin": -0.90625,
+        "win_pct": 0.34375,
+        "games": 32
+      },
+      {
+        "team_id": 151,
+        "team_name": "East Carolina",
+        "team_rapm": -1.2578445069964275,
+        "net_margin": -5.935483870967742,
+        "win_pct": 0.3548387096774194,
+        "games": 31
+      },
+      {
+        "team_id": 233,
+        "team_name": "South Dakota",
+        "team_rapm": -1.2600361111309748,
+        "net_margin": -0.59375,
+        "win_pct": 0.5,
+        "games": 32
+      },
+      {
+        "team_id": 2450,
+        "team_name": "Norfolk St",
+        "team_rapm": -1.2977419429136183,
+        "net_margin": 2.59375,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 2117,
+        "team_name": "C Michigan",
+        "team_rapm": -1.2994108614824254,
+        "net_margin": -3.5161290322580645,
+        "win_pct": 0.3225806451612903,
+        "games": 31
+      },
+      {
+        "team_id": 2504,
+        "team_name": "Prairie View",
+        "team_rapm": -1.3153151605960036,
+        "net_margin": 1.4054054054054055,
+        "win_pct": 0.5135135135135135,
+        "games": 37
+      },
+      {
+        "team_id": 2635,
+        "team_name": "Tennessee Tech",
+        "team_rapm": -1.3562993631331126,
+        "net_margin": -1.1612903225806452,
+        "win_pct": 0.41935483870967744,
+        "games": 31
+      },
+      {
+        "team_id": 2350,
+        "team_name": "Loyola Chicago",
+        "team_rapm": -1.3723517881445664,
+        "net_margin": -8.969696969696969,
+        "win_pct": 0.2727272727272727,
+        "games": 33
+      },
+      {
+        "team_id": 27,
+        "team_name": "UC Riverside",
+        "team_rapm": -1.3838733072671092,
+        "net_margin": -4.9375,
+        "win_pct": 0.3125,
+        "games": 32
+      },
+      {
+        "team_id": 2681,
+        "team_name": "Wagner",
+        "team_rapm": -1.443660755595503,
+        "net_margin": -0.3870967741935484,
+        "win_pct": 0.45161290322580644,
+        "games": 31
+      },
+      {
+        "team_id": 16,
+        "team_name": "Sacramento St",
+        "team_rapm": -1.456788312800503,
+        "net_margin": -4.32258064516129,
+        "win_pct": 0.3225806451612903,
+        "games": 31
+      },
+      {
+        "team_id": 2277,
+        "team_name": "Hou Christian",
+        "team_rapm": -1.4737974606590263,
+        "net_margin": -5.0625,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 2197,
+        "team_name": "E Illinois",
+        "team_rapm": -1.4868643900211453,
+        "net_margin": -3.242424242424242,
+        "win_pct": 0.3939393939393939,
+        "games": 33
+      },
+      {
+        "team_id": 2050,
+        "team_name": "Ball State",
+        "team_rapm": -1.5045321349073513,
+        "net_margin": -1.967741935483871,
+        "win_pct": 0.3870967741935484,
+        "games": 31
+      },
+      {
+        "team_id": 2247,
+        "team_name": "Georgia St",
+        "team_rapm": -1.521245775419633,
+        "net_margin": -4.3125,
+        "win_pct": 0.3125,
+        "games": 32
+      },
+      {
+        "team_id": 2349,
+        "team_name": "UMass Lowell",
+        "team_rapm": -1.566574641200833,
+        "net_margin": -1.4242424242424243,
+        "win_pct": 0.45454545454545453,
+        "games": 33
+      },
+      {
+        "team_id": 2698,
+        "team_name": "West Georgia",
+        "team_rapm": -1.6004309709639637,
+        "net_margin": -3.03125,
+        "win_pct": 0.46875,
+        "games": 32
+      },
+      {
+        "team_id": 2711,
+        "team_name": "W Michigan",
+        "team_rapm": -1.6717618234437823,
+        "net_margin": -4.709677419354839,
+        "win_pct": 0.3225806451612903,
+        "games": 31
+      },
+      {
+        "team_id": 56,
+        "team_name": "Stetson",
+        "team_rapm": -1.677591190247143,
+        "net_margin": -6.0606060606060606,
+        "win_pct": 0.36363636363636365,
+        "games": 33
+      },
+      {
+        "team_id": 2363,
+        "team_name": "Manhattan",
+        "team_rapm": -1.701196840189348,
+        "net_margin": -4.90625,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 284,
+        "team_name": "Stonehill",
+        "team_rapm": -1.7028370801656556,
+        "net_margin": -2.1818181818181817,
+        "win_pct": 0.36363636363636365,
+        "games": 33
+      },
+      {
+        "team_id": 2031,
+        "team_name": "Little Rock",
+        "team_rapm": -1.7443768244028228,
+        "net_margin": -3.59375,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 48,
+        "team_name": "Delaware",
+        "team_rapm": -1.756522834769768,
+        "net_margin": -6.290322580645161,
+        "win_pct": 0.3225806451612903,
+        "games": 31
+      },
+      {
+        "team_id": 2352,
+        "team_name": "Loyola MD",
+        "team_rapm": -1.7610489566397916,
+        "net_margin": -1.84375,
+        "win_pct": 0.375,
+        "games": 32
+      },
+      {
+        "team_id": 2441,
+        "team_name": "New Haven",
+        "team_rapm": -1.7840902632270237,
+        "net_margin": -1.3548387096774193,
+        "win_pct": 0.45161290322580644,
+        "games": 31
+      },
+      {
+        "team_id": 85,
+        "team_name": "IU Indy",
+        "team_rapm": -1.7868275441569326,
+        "net_margin": -4.75,
+        "win_pct": 0.21875,
+        "games": 32
+      },
+      {
+        "team_id": 2011,
+        "team_name": "Alabama St",
+        "team_rapm": -1.8021399437350136,
+        "net_margin": -4.125,
+        "win_pct": 0.3125,
+        "games": 32
+      },
+      {
+        "team_id": 198,
+        "team_name": "Oral Roberts",
+        "team_rapm": -1.8556765781608213,
+        "net_margin": -4.181818181818182,
+        "win_pct": 0.30303030303030304,
+        "games": 33
+      },
+      {
+        "team_id": 50,
+        "team_name": "Florida A&M",
+        "team_rapm": -1.88597768542887,
+        "net_margin": -4.161290322580645,
+        "win_pct": 0.4838709677419355,
+        "games": 31
+      },
+      {
+        "team_id": 107,
+        "team_name": "Holy Cross",
+        "team_rapm": -1.9132006675368431,
+        "net_margin": -5.0606060606060606,
+        "win_pct": 0.3333333333333333,
+        "games": 33
+      },
+      {
+        "team_id": 2029,
+        "team_name": "AR-Pine Bluff",
+        "team_rapm": -1.927422298597123,
+        "net_margin": -3.78125,
+        "win_pct": 0.40625,
+        "games": 32
+      },
+      {
+        "team_id": 161,
+        "team_name": "FDU",
+        "team_rapm": -1.9417627981391972,
+        "net_margin": -2.96875,
+        "win_pct": 0.34375,
+        "games": 32
+      },
+      {
+        "team_id": 322,
+        "team_name": "Lafayette",
+        "team_rapm": -1.9427187393282097,
+        "net_margin": -4.96875,
+        "win_pct": 0.34375,
+        "games": 32
+      },
+      {
+        "team_id": 311,
+        "team_name": "Maine",
+        "team_rapm": -1.9532494166056622,
+        "net_margin": -5.90625,
+        "win_pct": 0.25,
+        "games": 32
+      },
+      {
+        "team_id": 2640,
+        "team_name": "Texas Southern",
+        "team_rapm": -1.9591411066678006,
+        "net_margin": -2.933333333333333,
+        "win_pct": 0.4,
+        "games": 30
+      },
+      {
+        "team_id": 309,
+        "team_name": "Louisiana",
+        "team_rapm": -1.9603228669139983,
+        "net_margin": -7.0,
+        "win_pct": 0.3333333333333333,
+        "games": 33
+      },
+      {
+        "team_id": 2010,
+        "team_name": "Alabama A&M",
+        "team_rapm": -1.960594092432497,
+        "net_margin": -0.45454545454545453,
+        "win_pct": 0.5454545454545454,
+        "games": 33
+      },
+      {
+        "team_id": 2464,
+        "team_name": "N Arizona",
+        "team_rapm": -1.9722103044438104,
+        "net_margin": -5.09375,
+        "win_pct": 0.3125,
+        "games": 32
+      },
+      {
+        "team_id": 88,
+        "team_name": "So Indiana",
+        "team_rapm": -1.9756063791251794,
+        "net_margin": -4.966666666666667,
+        "win_pct": 0.23333333333333334,
+        "games": 30
+      },
+      {
+        "team_id": 325,
+        "team_name": "Cleveland St",
+        "team_rapm": -2.000554858810234,
+        "net_margin": -6.151515151515151,
+        "win_pct": 0.3333333333333333,
+        "games": 33
+      },
+      {
+        "team_id": 339,
+        "team_name": "Evansville",
+        "team_rapm": -2.074038952011916,
+        "net_margin": -9.5,
+        "win_pct": 0.21875,
+        "games": 32
+      },
+      {
+        "team_id": 2885,
+        "team_name": "NJIT",
+        "team_rapm": -2.1927783473808726,
+        "net_margin": -6.212121212121212,
+        "win_pct": 0.48484848484848486,
+        "games": 33
+      },
+      {
+        "team_id": 349,
+        "team_name": "Army",
+        "team_rapm": -2.2110740995727447,
+        "net_margin": -5.0625,
+        "win_pct": 0.34375,
+        "games": 32
+      },
+      {
+        "team_id": 160,
+        "team_name": "New Hampshire",
+        "team_rapm": -2.317961826133598,
+        "net_margin": -5.4,
+        "win_pct": 0.3,
+        "games": 30
+      },
+      {
+        "team_id": 2099,
+        "team_name": "Canisius",
+        "team_rapm": -2.3928968047775596,
+        "net_margin": -7.516129032258065,
+        "win_pct": 0.3225806451612903,
+        "games": 31
+      },
+      {
+        "team_id": 315,
+        "team_name": "Niagara",
+        "team_rapm": -2.4148124603737178,
+        "net_margin": -7.366666666666666,
+        "win_pct": 0.26666666666666666,
+        "games": 30
+      },
+      {
+        "team_id": 2083,
+        "team_name": "Bucknell",
+        "team_rapm": -2.4535970908036786,
+        "net_margin": -8.93939393939394,
+        "win_pct": 0.30303030303030304,
+        "games": 33
+      },
+      {
+        "team_id": 2454,
+        "team_name": "North Florida",
+        "team_rapm": -2.5190425844127415,
+        "net_margin": -8.5625,
+        "win_pct": 0.21875,
+        "games": 32
+      },
+      {
+        "team_id": 2428,
+        "team_name": "NC Central",
+        "team_rapm": -2.5555829796087117,
+        "net_margin": -3.625,
+        "win_pct": 0.4375,
+        "games": 32
+      },
+      {
+        "team_id": 2643,
+        "team_name": "The Citadel",
+        "team_rapm": -2.5732799905684542,
+        "net_margin": -7.151515151515151,
+        "win_pct": 0.3333333333333333,
+        "games": 33
+      },
+      {
+        "team_id": 2459,
+        "team_name": "N Illinois",
+        "team_rapm": -2.6767548570378956,
+        "net_margin": -8.266666666666667,
+        "win_pct": 0.3,
+        "games": 30
+      },
+      {
+        "team_id": 2130,
+        "team_name": "Chicago St",
+        "team_rapm": -2.6802192446236472,
+        "net_margin": -10.28125,
+        "win_pct": 0.21875,
+        "games": 32
+      },
+      {
+        "team_id": 2379,
+        "team_name": "MD Eastern",
+        "team_rapm": -2.6946288153597155,
+        "net_margin": -6.40625,
+        "win_pct": 0.28125,
+        "games": 32
+      },
+      {
+        "team_id": 2415,
+        "team_name": "Morgan St",
+        "team_rapm": -2.7992798882334182,
+        "net_margin": -2.966666666666667,
+        "win_pct": 0.4666666666666667,
+        "games": 30
+      },
+      {
+        "team_id": 2934,
+        "team_name": "Bakersfield",
+        "team_rapm": -2.8029570178284,
+        "net_margin": -9.0625,
+        "win_pct": 0.25,
+        "games": 32
+      },
+      {
+        "team_id": 2598,
+        "team_name": "Saint Francis",
+        "team_rapm": -2.8573750026727502,
+        "net_margin": -9.483870967741936,
+        "win_pct": 0.22580645161290322,
+        "games": 31
+      },
+      {
+        "team_id": 2803,
+        "team_name": "Bryant",
+        "team_rapm": -2.857800652508891,
+        "net_margin": -7.612903225806452,
+        "win_pct": 0.2903225806451613,
+        "games": 31
+      },
+      {
+        "team_id": 2453,
+        "team_name": "North Alabama",
+        "team_rapm": -2.89790907819869,
+        "net_margin": -8.2,
+        "win_pct": 0.3,
+        "games": 30
+      },
+      {
+        "team_id": 2636,
+        "team_name": "UTSA",
+        "team_rapm": -2.981531984537898,
+        "net_margin": -11.266666666666667,
+        "win_pct": 0.16666666666666666,
+        "games": 30
+      },
+      {
+        "team_id": 2678,
+        "team_name": "VMI",
+        "team_rapm": -3.056296896282656,
+        "net_margin": -8.03125,
+        "win_pct": 0.1875,
+        "games": 32
+      },
+      {
+        "team_id": 2520,
+        "team_name": "Rider",
+        "team_rapm": -3.274051050958086,
+        "net_margin": -12.551724137931034,
+        "win_pct": 0.13793103448275862,
+        "games": 29
+      },
+      {
+        "team_id": 2433,
+        "team_name": "UL Monroe",
+        "team_rapm": -3.2816406331013903,
+        "net_margin": -11.46875,
+        "win_pct": 0.125,
+        "games": 32
+      },
+      {
+        "team_id": 2016,
+        "team_name": "Alcorn St",
+        "team_rapm": -3.299117427146679,
+        "net_margin": -13.28125,
+        "win_pct": 0.28125,
+        "games": 32
+      },
+      {
+        "team_id": 2296,
+        "team_name": "Jackson St",
+        "team_rapm": -3.314901871851917,
+        "net_margin": -13.515151515151516,
+        "win_pct": 0.36363636363636365,
+        "games": 33
+      },
+      {
+        "team_id": 2569,
+        "team_name": "SC State",
+        "team_rapm": -3.4736583555992278,
+        "net_margin": -11.71875,
+        "win_pct": 0.3125,
+        "games": 32
+      },
+      {
+        "team_id": 2066,
+        "team_name": "Binghamton",
+        "team_rapm": -3.578820845432256,
+        "net_margin": -6.967741935483871,
+        "win_pct": 0.25806451612903225,
+        "games": 31
+      },
+      {
+        "team_id": 2005,
+        "team_name": "Air Force",
+        "team_rapm": -3.877657264581778,
+        "net_margin": -18.34375,
+        "win_pct": 0.09375,
+        "games": 32
+      },
+      {
+        "team_id": 2169,
+        "team_name": "Delaware St",
+        "team_rapm": -3.997518274869182,
+        "net_margin": -9.32258064516129,
+        "win_pct": 0.25806451612903225,
+        "games": 31
+      },
+      {
+        "team_id": 140,
+        "team_name": "Kansas City",
+        "team_rapm": -4.052708665070235,
+        "net_margin": -14.548387096774194,
+        "win_pct": 0.12903225806451613,
+        "games": 31
+      },
+      {
+        "team_id": 2154,
+        "team_name": "Coppin St",
+        "team_rapm": -4.160765808646053,
+        "net_margin": -14.870967741935484,
+        "win_pct": 0.22580645161290322,
+        "games": 31
+      },
+      {
+        "team_id": 2710,
+        "team_name": "W Illinois",
+        "team_rapm": -4.226123881199599,
+        "net_margin": -11.935483870967742,
+        "win_pct": 0.16129032258064516,
+        "games": 31
+      },
+      {
+        "team_id": 2241,
+        "team_name": "Gardner-Webb",
+        "team_rapm": -4.303057650981367,
+        "net_margin": -17.333333333333332,
+        "win_pct": 0.12121212121212122,
+        "games": 33
+      },
+      {
+        "team_id": 2400,
+        "team_name": "Miss Valley St",
+        "team_rapm": -5.530297455568246,
+        "net_margin": -18.757575757575758,
+        "win_pct": 0.09090909090909091,
+        "games": 33
+      }
+    ]
+  },
+  "model_comparison": {
+    "ridge": {
+      "corr_net_margin": 0.8690481776398004,
+      "corr_win_pct": 0.8273216948189136,
+      "nonzero_players": 5011,
+      "n_players": 5012
+    },
+    "lasso": {
+      "corr_net_margin": 0.8816303856548026,
+      "corr_win_pct": 0.8380269972786144,
+      "nonzero_players": 647,
+      "n_players": 5012
+    },
+    "enet": {
+      "corr_net_margin": 0.8635397072935158,
+      "corr_win_pct": 0.8171250725484599,
+      "nonzero_players": 1171,
+      "n_players": 5012
+    }
+  }
+}

@@ -1,0 +1,92 @@
+# Floor Time — college basketball RAPM and game projections
+
+Player impact ratings (RAPM) for every Division I **women's and men's** college
+basketball player, team ratings built from them, every game on the schedule, and
+score projections you can edit for injuries and minutes. One static site, hosted on
+GitHub Pages.
+
+This repo combines and replaces [`wbb-rapm`](https://github.com/lmcfaul/wbb-rapm) and
+[`mbb-rapm`](https://github.com/lmcfaul/mbb-rapm).
+
+## What's on the site
+
+| Page | What it does |
+|---|---|
+| Schedule | Any day's games. Finals show the score; upcoming games show the projected score and win probability. Filter by conference, team, or ranked teams. |
+| Game | Arena-style scoreboard with the projection. Both rotations are listed with season-average minutes: switch a player OUT for an injury or type minutes, and the score, margin, total and win probability update immediately. Finals show box-score minutes and what the model says with the minutes actually played. |
+| Teams | Every D1 team's rating (minute-weighted player RAPM), offense, defense, pace, and projected final record. |
+| Team | Rotation editor, full schedule with results and projections, best five-player lineups. |
+| Players | Leaderboard with four rating models, filters, CSV download, and a player card (rating breakdown, first-half vs second-half, season history). |
+| Lineups | Every 2- to 5-player group's on-court numbers. |
+| Transfers | 2025–26 women's transfer portal with ratings. |
+| About | Method, validation, and an out-of-sample backtest of the projections. |
+
+Injury and minute edits are saved in the browser (localStorage) per team and apply to
+every page: mark a star out on her team page and every remaining game, the team
+rating, and the projected record change.
+
+## The projection
+
+    minutes      season MPG of active players, scaled to 200 (cap 40); typed minutes are fixed
+    team O / D   Σ ORAPM·min/40,  Σ DRAPM·min/40
+    pts / 100    league level ± home edge/2 + O_own − D_opp
+    possessions  pace_home × pace_away / league pace
+    win prob     normal around the margin, SD from the backtest
+
+Early in a season the default ratings are **ridge with last season's rating as the
+prior** (shrink toward last year instead of toward 0). Backtest on 2026–27 games after
+Nov 22: average miss 10.9 pts (women) / 10.2 (men), winner picked 75% / 70%,
+calibration slope 1.01 for both. Details in [METHODOLOGY.md](METHODOLOGY.md) §16–17.
+
+## Seasons
+
+| League | Seasons | Notes |
+|---|---|---|
+| Women | 2025–26, 2026–27 | ESPN only has women's substitutions from Feb 2025 |
+| Men | 2025–26, 2026–27 | Earlier seasons can be added with `make season SEASON=2025` |
+
+Season numbers follow wehoop/hoopR: `2027` is 2026–27.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+
+make season SEASON=2027      # fetch + model both leagues, rebuild that season's site data
+make refresh SEASON=2027     # same, re-downloading last night's data first
+make site                    # rebuild site data for every season
+make serve                   # http://localhost:8000
+make test
+```
+
+Or step by step:
+
+```bash
+python run.py --league wbb --season 2027 --refresh   # fetch, lineups, stints, ridge/lasso/enet/prior
+python run.py --league mbb --season 2027 --refresh
+cd src && python -m hoops.backtest --league wbb --season 2027 --cutoff 2026-11-22 && cd ..
+python build_site.py --season 2027
+```
+
+Data comes straight from the sportsdataverse parquet releases (the files behind
+wehoop and hoopR), so no R install is needed.
+
+## Hosting
+
+`.github/workflows/site.yml` deploys `site/` to GitHub Pages on every push to `main`,
+and once a day from November through April it re-downloads the current season, refits
+both leagues, rebuilds that season's data, and redeploys (nothing is committed back).
+In the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
+
+## Layout
+
+```
+run.py                 one league-season: fetch → lineups → stints → RAPM (4 models) → validation
+build_site.py          export model outputs to site/data/
+src/wbbrapm, mbbrapm   per-league lineup reconstruction, stints, regression, validation
+src/hoops/             fetch (pure Python), prior-informed ridge, projections, backtest, site export
+site/                  the static site: index.html, assets/app.js, assets/app.css, data/
+data/<league>/raw      downloaded ESPN extracts (gitignored)
+data/<league>/processed  stints, ratings, phases, validation, backtest (committed)
+tests/                 fixture-game unit tests for both leagues
+```

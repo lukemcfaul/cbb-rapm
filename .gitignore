@@ -1,0 +1,7 @@
+# raw ESPN extracts are re-downloadable (python -m hoops.fetch); processed outputs are kept
+data/*/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+logs_*.txt

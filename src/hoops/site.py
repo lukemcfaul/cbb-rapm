@@ -47,7 +47,6 @@ MODEL_LABELS = {
 DECOMP = ["raw_off", "raw_def", "raw_net", "tm_off", "tm_def", "tm_net", "opp_off", "opp_def", "opp_net"]
 LINEUP_MIN_POSS = 50
 COMBO_MIN_POSS = {2: 100, 3: 75, 4: 50, 5: 50}
-MISSED_OUT_DEFAULT = 3  # team games missed in a row before a player defaults to "out"
 
 
 def _js(key: str, payload) -> str:
@@ -267,7 +266,7 @@ def export_teams(league, season, cfg, io, pbox, tbox, sched, stints, ratings, ou
                         for lu, *rest in _top_lineups(stints, tid, last_names)],
         })
     _write(outdir / "teams.js", f"{LEAGUES[league]}/{season}/teams",
-           {"teams": out, "lg_pace": round(lg_pace, 2), "missed_out": MISSED_OUT_DEFAULT})
+           {"teams": out, "lg_pace": round(lg_pace, 2)})
     return d1, lg_pace
 
 
@@ -394,7 +393,8 @@ def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir):
     proj_model = "prior" if "prior" in models else "ridge"
     sd = 12.0
     if bt:
-        key = "prior_1.0" if proj_model == "prior" and "prior_1.0" in bt["variants"] else "ridge"
+        from .prior import DECAY
+        key = f"prior_{DECAY[league]}" if proj_model == "prior" else "ridge"
         sd = bt["variants"].get(key, {}).get("resid_sd", sd)
     consts = {}
     for m, c in val.get("non_d1", {}).items():
@@ -405,7 +405,8 @@ def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir):
     payload = {
         "league": LEAGUES[league], "season": season, "label": season_label(season),
         "models": [{"key": m, "label": MODEL_LABELS[m]} for m in models],
-        "proj_model": proj_model, "consts": consts, "sd": round(sd, 2), "lg_pace": round(lg_pace, 2),
+        "proj_model": proj_model,
+        "prior_weight": __import__("hoops.prior", fromlist=["DECAY"]).DECAY[league] if "prior" in models else None, "consts": consts, "sd": round(sd, 2), "lg_pace": round(lg_pace, 2),
         "periods": 4 if league == "wbb" else 2,
         "validation": {
             "corr_margin": _r(val["team_sanity"]["pearson_rapm_vs_net_margin"], 3),

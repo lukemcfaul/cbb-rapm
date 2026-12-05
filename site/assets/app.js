@@ -53,7 +53,7 @@ async function context(l, s) {
   const G = sched.games.map(r => Object.fromEntries(sched.cols.map((c, i) => [c, r[i]])));
   G.forEach(g => { g.ld = localDay(g.date); });
   const C = { l, s, key, meta, P, byId, T, tById, G, others: sched.others, lgPace: teams.lg_pace,
-              missedOut: teams.missed_out, cache: new Map() };
+              cache: new Map() };
   P.forEach(p => { p.team = tById.get(p.team_id); });
   CTX[key] = C;
   return C;
@@ -122,9 +122,9 @@ function rotation(C, tid) {
   if (!t) return [];
   const a = getAdj(C, tid);
   return allocate(t.roster.map(([id, mpg, gp, missed]) => {
-    const defOut = missed >= C.missedOut;
-    const st = a.st[id] || (defOut ? 'out' : 'in');
-    return { id, p: C.byId.get(id), mpg, gp, missed, defOut, status: st,
+    // everyone starts IN at their season average; OUT only when the user says so
+    const st = a.st[id] || 'in';
+    return { id, p: C.byId.get(id), mpg, gp, missed, status: st,
              edited: id in a.st || id in a.min, locked: id in a.min ? a.min[id] : null };
   }));
 }
@@ -204,7 +204,7 @@ function parseHash() {
 function header() {
   const seasons = INDEX.seasons[R.l] || [];
   const hasTransfers = (INDEX.transfers[R.l] || []).includes(R.s);
-  const nav = [['games', 'Schedule'], ['teams', 'Teams'], ['players', 'Players'], ['lineups', 'Lineups'],
+  const nav = [['games', 'Schedule'], ['teams', 'Teams'], ['players', 'Players'], ['lineups', 'Lineups'], ['stanford', 'Stanford'],
     ...(hasTransfers ? [['transfers', 'Transfers']] : []), ['about', 'About']];
   const on = p => (R.page === p || (p === 'games' && R.page === 'game') || (p === 'teams' && R.page === 'team')) ? 'on' : '';
   $('#top').innerHTML = `
@@ -223,7 +223,7 @@ function header() {
     store.set('ft:league', l);
     const ss = INDEX.seasons[l];
     const s = ss.includes(R.s) ? R.s : ss[ss.length - 1];
-    const keep = ['games', 'teams', 'players', 'lineups', 'about'].includes(R.page) ? R.page : (R.page === 'game' ? 'games' : 'teams');
+    const keep = ['games', 'teams', 'players', 'lineups', 'stanford', 'about'].includes(R.page) ? R.page : (R.page === 'game' ? 'games' : 'teams');
     location.hash = `#/${l}/${s}/${keep}`;
   });
   $('#season-pick').onchange = e => {
@@ -507,7 +507,7 @@ function mountEditor(C, el, tid, onChange, opts = {}) {
         ${opts.compact ? '<th>RAPM</th>' : '<th>ORAPM</th><th>DRAPM</th><th>RAPM</th>'}</tr></thead>
       <tbody>${rot.map(r => {
         const p = r.p || { name: String(r.id) };
-        const note = r.missed ? `<span class="tag ${r.defOut ? 'out' : ''}" title="Team games since this player last played">missed ${r.missed}</span>` : '';
+        const note = r.missed ? `<span class="tag" title="Team games since this player last played">missed last ${r.missed}</span>` : '';
         return `<tr class="${r.status === 'out' ? 'out' : ''}">
           <td class="st"><button class="sw" role="switch" aria-checked="${r.status === 'in'}" data-sw="${r.id}" aria-label="${esc(p.name)} playing"></button></td>
           <td class="l"><a href="#" data-pid="${r.id}">${esc(p.name)}</a> <span class="muted small">${esc(p.pos || '')}</span>${note}</td>
@@ -520,13 +520,13 @@ function mountEditor(C, el, tid, onChange, opts = {}) {
         </tr>`;
       }).join('')}</tbody>
       <tfoot><tr><td></td><td class="l">Rotation total</td>${opts.compact ? '' : '<td></td><td></td>'}<td></td><td>${Math.round(S.total)}${Math.round(S.total) !== 200 ? ' <span class="tag out">≠ 200</span>' : ''}</td><td colspan="3"></td></tr></tfoot></table>
-      <div class="ed-f"><span>${edited ? `${edited} edit${edited > 1 ? 's' : ''} saved for ${esc(t.short)}` : 'Using season averages'}${C.missedOut ? `; players who missed the last ${C.missedOut}+ games start as OUT` : ''}</span>
+      <div class="ed-f"><span>${edited ? `${edited} edit${edited > 1 ? 's' : ''} saved for ${esc(t.short)}` : 'Using season averages for everyone'}</span>
         ${edited ? '<button class="btn" data-reset>Reset team</button>' : ''}</div></div>`;
     $$('[data-sw]', el).forEach(b => b.onclick = () => {
       const id = +b.dataset.sw, a2 = getAdj(C, tid);
       const r = rot.find(x => x.id === id);
       const next = r.status === 'in' ? 'out' : 'in';
-      if ((next === 'out') === r.defOut) delete a2.st[id]; else a2.st[id] = next;
+      if (next === 'in') delete a2.st[id]; else a2.st[id] = next;
       if (next === 'out') delete a2.min[id];
       setAdj(C, tid, a2); draw(); onChange();
     });
@@ -671,6 +671,14 @@ PAGES.team = async (C, main) => {
   const mount = () => mountEditor(C, $('#ted'), tid, drawSummary, { compact: false });
   $('#model-pick').onchange = e => { setProjModel(C, e.target.value); mount(); drawSummary(); };
   mount(); drawSummary();
+};
+
+/* Stanford gets its own tab: the team page, found by name in whichever league is showing */
+PAGES.stanford = async (C, main) => {
+  const t = C.T.find(x => /^Stanford\b/.test(x.name));
+  if (!t) { main.innerHTML = `<div class="empty">Stanford has no ratings for ${label(R.s)}.</div>`; return; }
+  R.id = t.id;
+  return PAGES.team(C, main);
 };
 
 /* ------------------------------------------------------------------ page: players */
@@ -837,8 +845,10 @@ PAGES.transfers = async (C, main) => {
 /* ------------------------------------------------------------------ page: about */
 PAGES.about = async (C, main) => {
   const v = C.meta.validation, bt = C.meta.backtest;
-  const btRows = bt ? Object.entries(bt.variants).map(([k, x]) => `<tr><td class="l">${k === 'ridge' ? 'This season only' : k.startsWith('prior') ? `Last-season prior × ${k.split('_')[1]}` : k}</td>
-    <td>${x.n_games}</td><td>${x.mae.toFixed(1)}</td><td>${x.rmse.toFixed(1)}</td><td>${pct(x.winner_acc)}</td><td>${x.slope.toFixed(2)}</td></tr>`).join('') : '';
+  const chosen = bt && C.meta.proj_model === 'prior' ? bt.best : 'ridge';
+  const btRows = bt ? Object.entries(bt.variants).sort((a, b) => (a[1].decay ?? 0) - (b[1].decay ?? 0)).map(([k, x]) => `<tr${k === chosen ? ' style="background:var(--ball-soft)"' : ''}>
+    <td class="l">${k === 'ridge' ? 'This season only (weight 0)' : `Last season × ${x.decay ?? k.split('_')[1]}`}${k === chosen ? ' <span class="tag edit">used</span>' : ''}</td>
+    <td>${x.n_games}</td><td>${x.mae.toFixed(2)}</td><td>${x.rmse.toFixed(2)}</td><td>${pct(x.winner_acc)}</td><td>${x.slope.toFixed(2)}</td></tr>`).join('') : '';
   main.innerHTML = `<div class="prose">
     <h1>How it works</h1>
     <p class="lede">Floor Time rates every D1 player by how the scoreboard moves while they're on the court, then turns those ratings into game projections.</p>
@@ -854,11 +864,11 @@ PAGES.about = async (C, main) => {
       <li>Possessions = home pace × away pace ÷ league pace. Score = points per 100 × possessions ÷ 100.</li>
       <li>Win probability treats the final margin as a bell curve around the projection, with a spread of ±${C.meta.sd.toFixed(1)} points taken from the backtest below.</li>
     </ol>
-    <p>Marking a player OUT gives their minutes to teammates in proportion to their averages. Typing minutes fixes that player's number and rebalances the rest. Players who missed their team's last ${C.missedOut} games start as OUT. Edits stay in your browser.</p>
+    <p>Marking a player OUT gives their minutes to teammates in proportion to their averages. Typing minutes fixes that player's number and rebalances the rest. Everyone starts IN; a “missed last N” tag flags players who haven't played in a while. Edits stay in your browser.</p>
     <h2>Does it work? ${LEAGUE_NAME[R.l]} ${label(R.s)}</h2>
-    ${bt ? `<p>Out-of-sample test: ratings refit on the ${bt.train_games} games before ${dayLong(bt.cutoff)}, then used to project every later D1-vs-D1 game with the players who actually dressed.</p>
-    <div class="tbl-wrap" style="max-width:760px"><table><thead><tr><th class="l">Ratings</th><th>Games</th><th>Margin error</th><th>RMSE</th><th>Picked winner</th><th>Calibration slope</th></tr></thead><tbody>${btRows}</tbody></table></div>
-    <p class="note">Margin error is the average miss in points. A calibration slope near 1 means projected spreads are the right size: 1.2 would mean real margins run 20% wider than projected.</p>` : '<p>No backtest for this season.</p>'}
+    ${bt ? `<p>Out-of-sample test: ratings refit on the ${bt.train_games} games before ${dayLong(bt.cutoff)}, then used to project every later D1-vs-D1 game with the players who actually dressed. Each row is a different weight on last season's rating as the starting point; the penalty is re-chosen by cross-validation for each. The site uses the weight with the smallest average miss.</p>
+    <div class="tbl-wrap" style="max-width:760px"><table><thead><tr><th class="l">Ratings</th><th>Games</th><th>Avg miss (pts)</th><th>RMSE</th><th>Picked winner</th><th>Calibration slope</th></tr></thead><tbody>${btRows}</tbody></table></div>
+    <p class="note">Avg miss is the mean absolute error of the projected margin. A calibration slope near 1 means projected spreads are the right size: 1.2 would mean real margins run 20% wider than projected.</p>` : '<p>No backtest for this season.</p>'}
     <h2>Pipeline checks, ${label(R.s)}</h2>
     <div class="stats" style="max-width:900px">
       <div><b>${v.corr_margin}</b><span>Team rating vs actual margin (correlation)</span></div>

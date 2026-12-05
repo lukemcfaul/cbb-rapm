@@ -16,13 +16,15 @@ This repo combines and replaces [`wbb-rapm`](https://github.com/lmcfaul/wbb-rapm
 | Game | Arena-style scoreboard with the projection. Both rotations are listed with season-average minutes: switch a player OUT for an injury or type minutes, and the score, margin, total and win probability update immediately. Finals show box-score minutes and what the model says with the minutes actually played. |
 | Teams | Every D1 team's rating (minute-weighted player RAPM), offense, defense, pace, and projected final record. |
 | Team | Rotation editor, full schedule with results and projections, best five-player lineups. |
+| Stanford | Stanford's team page, in whichever league is selected. |
 | Players | Leaderboard with four rating models, filters, CSV download, and a player card (rating breakdown, first-half vs second-half, season history). |
 | Lineups | Every 2- to 5-player group's on-court numbers. |
 | Transfers | 2025–26 women's transfer portal with ratings. |
 | About | Method, validation, and an out-of-sample backtest of the projections. |
 
-Injury and minute edits are saved in the browser (localStorage) per team and apply to
-every page: mark a star out on her team page and every remaining game, the team
+Everyone starts as playing at their season average (players who haven't played
+recently get a "missed last N" tag). Injury and minute edits are saved in the browser
+(localStorage) per team and apply to every page: mark a star out on her team page and every remaining game, the team
 rating, and the projected record change.
 
 ## The projection
@@ -34,9 +36,11 @@ rating, and the projected record change.
     win prob     normal around the margin, SD from the backtest
 
 Early in a season the default ratings are **ridge with last season's rating as the
-prior** (shrink toward last year instead of toward 0). Backtest on 2026–27 games after
-Nov 22: average miss 10.9 pts (women) / 10.2 (men), winner picked 75% / 70%,
-calibration slope 1.01 for both. Details in [METHODOLOGY.md](METHODOLOGY.md) §16–17.
+prior** (shrink toward last year instead of toward 0). The weight on last season was
+picked per league by backtest on 2026–27 games after Nov 22, trying 0 to 2.5:
+**1.75 for women** (average miss 10.6 pts, winner picked 77%) and **1.25 for men**
+(10.2 pts, 70%), versus 12.1 and 10.7 with this season's data alone. Details in
+[METHODOLOGY.md](METHODOLOGY.md) §16–17.
 
 ## Seasons
 

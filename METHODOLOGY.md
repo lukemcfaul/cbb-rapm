@@ -583,9 +583,11 @@ accumulates; freshmen and players new to D1 have a prior of 0, exactly as before
 This appears as "Ridge + last-season prior" and is the default for projections in
 any season that has a previous season to draw on.
 
-The prior weight was chosen by backtest (section 17): weights of 0, 0.5, 0.7 and 1.0
-were tried, and the full previous rating (1.0) gave the smallest errors in both
-leagues.
+The prior weight is chosen per league by backtest (section 17): weights from 0 to 2.5
+were tried, with the ridge penalty re-chosen by cross-validation for each, and the
+weight with the smallest average miss is used: **1.75 for women, 1.25 for men**.
+Weights above 1 make sense because last season's ratings are themselves ridge
+estimates, already pulled toward 0; scaling them up undoes part of that shrinkage.
 
 ## 17. Game projections
 
@@ -596,7 +598,7 @@ leagues.
    minutes. Active players' averages are scaled so the team totals 200, with a 40
    minute cap (water-filling: anyone who would exceed 40 is set to 40 and the rest is
    re-spread). Minutes typed on the site are held fixed and the others rebalance
-   around them. Players who missed their team's last 3 games start as out.
+   around them. Every player starts as playing; only the user marks someone out.
 2. **Team strength.** Offense O = Σ ORAPM·min/40, defense D = Σ DRAPM·min/40, which is
    exactly the expected value of the regression's five-player sums over the game.
 3. **Scoring level.** Points per 100 = L ± HCA/2 + O_own − D_opp, where L and HCA come
@@ -610,14 +612,24 @@ leagues.
 
 **Backtest** (`src/hoops/backtest.py`): refit on games before a cutoff, project every
 later D1-vs-D1 game using pre-cutoff average minutes for the players who dressed,
-compare with the real margin. Results for 2026–27 (cutoff Nov 22, 2026):
+compare with the real margin. Results for 2026–27 (cutoff Nov 22, 2026; avg miss is
+mean absolute error of the margin, in points):
 
-| League | Ratings | Games | Avg miss (pts) | Picked winner | Slope |
-|---|---|---|---|---|---|
-| Women | this season only | 560 | 12.1 | 71% | 1.06 |
-| Women | + last-season prior | 560 | 10.9 | 75% | 1.01 |
-| Men | this season only | 534 | 10.7 | 68% | 1.04 |
-| Men | + last-season prior | 534 | 10.2 | 70% | 1.01 |
+| Prior weight | Women: avg miss | Women: winner | Men: avg miss | Men: winner |
+|---|---|---|---|---|
+| 0 (this season only) | 12.08 | 71% | 10.67 | 68% |
+| 0.25 | 11.72 | 73% | 10.50 | 69% |
+| 0.5 | 11.87 | 71% | 10.38 | 68% |
+| 0.75 | 11.46 | 73% | 10.28 | 68% |
+| 1.0 | 11.14 | 74% | 10.22 | 70% |
+| 1.25 | 10.89 | 77% | **10.19** | 70% |
+| 1.5 | 10.71 | 77% | 10.20 | 70% |
+| 1.75 | **10.63** | 77% | | |
+| 2.0 | 10.66 | 77% | | |
+| 2.5 | 11.03 | 78% | | |
+
+(560 women's and 534 men's games. Men's errors were flat past 1.25, so the grid
+stopped at 1.5.)
 
 A slope near 1 means projected spreads are the right size; no extra scaling is applied.
 

@@ -178,9 +178,10 @@ def main() -> None:
     prev_path = SeasonPaths(season - 1).ratings
     prior_coefs = None
     if prev_path.exists():
-        print(f"[rapm] fitting prior-informed ridge (prior = {season - 1} x {hprior.DECAY}) ...")
+        decay = hprior.DECAY[args.league]
+        print(f"[rapm] fitting prior-informed ridge (prior = {season - 1} x {decay}) ...")
         prev = pd.read_parquet(prev_path, columns=["athlete_id", "rapm_margin", "orapm", "drapm"])
-        prior_coefs = hprior.fit_prior_models(rapm, model_stints, col_of, non_d1_col, prev)
+        prior_coefs = hprior.fit_prior_models(rapm, model_stints, col_of, non_d1_col, prev, decay=decay)
         pdecomp = rapm.decompose_ratings(model_stints, col_of, non_d1_col, prior_coefs)
         pratings = rapm.assemble_ratings(prior_coefs, d1_players, player_seconds, player_box,
                                          season, decomp=pdecomp)

@@ -20,7 +20,7 @@ import pandas as pd
 from . import prior as hprior
 from . import project as P
 
-DECAYS = [0.0, 0.5, 1.0]
+DECAYS = [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
 
 
 def run(league: str, season: int, cutoff: str, decays=DECAYS) -> dict:
@@ -66,11 +66,12 @@ def run(league: str, season: int, cutoff: str, decays=DECAYS) -> dict:
 
     out = {"cutoff": cutoff, "train_games": len(train_games), "variants": {}}
     for decay in (decays if prev is not None else [0.0]):
+        # lambda is re-chosen by cross-validation on the training games for every
+        # variant, the same way run.py fits the published ratings
         if decay == 0.0:
-            c = rapm.fit_models(tr, col_of, non_d1_col, lam_m, lam_od, verbose=False)
+            c = rapm.fit_models(tr, col_of, non_d1_col, verbose=False)
         else:
-            c = hprior.fit_prior_models(rapm, tr, col_of, non_d1_col, prev, lam_m, lam_od,
-                                        decay=decay, verbose=False)
+            c = hprior.fit_prior_models(rapm, tr, col_of, non_d1_col, prev, decay=decay, verbose=False)
         o = {a: float(c["orapm"][i]) for a, i in col_of.items()}
         d = {a: float(c["drapm"][i]) for a, i in col_of.items()}
         hca = c["hca_od"]
@@ -89,7 +90,9 @@ def run(league: str, season: int, cutoff: str, decays=DECAYS) -> dict:
             acts.append(float(r.team_score - r.opponent_team_score))
         key = "ridge" if decay == 0.0 else f"prior_{decay}"
         out["variants"][key] = P.summarize(np.array(preds), np.array(acts))
-        print(league, season, key, out["variants"][key])
+        out["variants"][key].update(decay=decay, lam_margin=c["lam_margin"], lam_od=c["lam_od"])
+        v = out['variants'][key]
+        print(f"{league} {season} {key:10s} mae={v['mae']:.2f} rmse={v['rmse']:.2f} win={v['winner_acc']:.3f} slope={v['slope']:.2f} lam={c['lam_margin']}/{c['lam_od']}", flush=True)
     return out
 
 
@@ -100,6 +103,10 @@ def main() -> None:
     ap.add_argument("--cutoff", required=True)
     a = ap.parse_args()
     res = run(a.league, a.season, a.cutoff)
+    pri = {k: v for k, v in res["variants"].items()}
+    best = min(pri, key=lambda k: pri[k]["mae"])
+    res["best"] = best
+    print(f"best by mean absolute error: {best} ({pri[best]['mae']:.2f})")
     cfg = importlib.import_module(f"{a.league}rapm.config")
     (cfg.PROCESSED_DIR / f"backtest_{a.season}.json").write_text(json.dumps(res, indent=2))
 

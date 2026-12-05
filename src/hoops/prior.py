@@ -12,13 +12,15 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-# Weight on last season's rating as the prior mean. Chosen by the hold-out
-# backtest in hoops.backtest (see the About page for the numbers).
-DECAY = 1.0
+# Weight on last season's rating as the prior mean, per league. Picked by the hold-out
+# backtest in hoops.backtest (lowest mean absolute margin error on 2026-27 games after
+# Nov 22, weights 0-2.5 tried). Weights above 1 undo some of last season's own ridge
+# shrinkage, which pulled everyone toward 0.
+DECAY = {"wbb": 1.75, "mbb": 1.25}
 
 
 def prior_vectors(col_of: dict[int, int], non_d1_col: int, prev: pd.DataFrame,
-                  decay: float = DECAY) -> dict[str, np.ndarray]:
+                  decay: float) -> dict[str, np.ndarray]:
     n = non_d1_col + 1
     out = {k: np.zeros(n) for k in ("rapm_margin", "orapm", "drapm")}
     prev = prev.set_index("athlete_id")
@@ -32,7 +34,7 @@ def prior_vectors(col_of: dict[int, int], non_d1_col: int, prev: pd.DataFrame,
 
 
 def fit_prior_models(rapm_mod, stints, col_of, non_d1_col, prev: pd.DataFrame,
-                     lam_margin=None, lam_od=None, decay: float = DECAY, verbose=True) -> dict:
+                     lam_margin=None, lam_od=None, decay: float = 1.0, verbose=True) -> dict:
     """Same output shape as rapm.fit_models (ridge), but shrunk toward `prev`."""
     pv = prior_vectors(col_of, non_d1_col, prev, decay)
     n = non_d1_col + 1

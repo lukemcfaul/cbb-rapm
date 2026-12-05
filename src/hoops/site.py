@@ -402,12 +402,17 @@ def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir):
                      "nd1_o": round(c["orapm"], 2), "nd1_d": round(c["drapm"], 2)}
     lr = val.get("lineups", {})
     fin = sched[sched["status_type_name"] == "STATUS_FINAL"]
+    coverage = None
+    if lr.get("n_games") and lr.get("n_excluded", 0) / lr["n_games"] > 0.2 and lr.get("included_date_range"):
+        d0, d1 = lr["included_date_range"]
+        coverage = {"games": lr.get("included_games"), "of": lr["n_games"], "start": d0, "end": d1}
     payload = {
         "league": LEAGUES[league], "season": season, "label": season_label(season),
         "models": [{"key": m, "label": MODEL_LABELS[m]} for m in models],
         "proj_model": proj_model,
         "prior_weight": __import__("hoops.prior", fromlist=["DECAY"]).DECAY[league] if "prior" in models else None, "consts": consts, "sd": round(sd, 2), "lg_pace": round(lg_pace, 2),
         "periods": 4 if league == "wbb" else 2,
+        "coverage": coverage,
         "validation": {
             "corr_margin": _r(val["team_sanity"]["pearson_rapm_vs_net_margin"], 3),
             "corr_win": _r(val["team_sanity"]["pearson_rapm_vs_win_pct"], 3),
@@ -456,6 +461,13 @@ def build_all(skip_lineups: bool = False, only: list[int] | None = None) -> None
                 export_lineups(league, season, stints, ratings, outdir)
             export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir)
         export_history(league, seasons, cfg)
-    _write(DATA / "index.js", "index", {"seasons": index, "updated": updated,
+    partial = {}
+    for league, code in LEAGUES.items():
+        cfg, _ = league_ctx(league)
+        for season in index[code]:
+            lr = json.loads(cfg.SeasonPaths(season).lineup_report.read_text())
+            if lr.get("n_games") and lr.get("n_excluded", 0) / lr["n_games"] > 0.2:
+                partial.setdefault(code, []).append(season)
+    _write(DATA / "index.js", "index", {"seasons": index, "updated": updated, "partial": partial,
                                         "transfers": {"w": [2026]}})
     print(f"[site] wrote {DATA.relative_to(ROOT)}")

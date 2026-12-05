@@ -127,6 +127,12 @@
       "drapm": -3.827250476789048,
       "hca_od": 7.454423743347798,
       "intercept_od": 105.57071180166643
+    },
+    "prior": {
+      "orapm": -5.72036322564893,
+      "drapm": -4.6631749995566985,
+      "hca_od": 5.1104575490420565,
+      "intercept_od": 105.19138816192283
     }
   },
   "cv_scores": {
@@ -3093,6 +3099,12 @@
       "corr_net_margin": 0.8635397072935158,
       "corr_win_pct": 0.8171250725484599,
       "nonzero_players": 1171,
+      "n_players": 5012
+    },
+    "prior": {
+      "corr_net_margin": 0.865083715032657,
+      "corr_win_pct": 0.8242183032454992,
+      "nonzero_players": 5011,
       "n_players": 5012
     }
   }

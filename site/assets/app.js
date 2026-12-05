@@ -216,7 +216,7 @@ function header() {
     </div>
     <nav class="nav">${nav.map(([p, n]) => `<a class="${on(p)}" href="#/${R.l}/${R.s}/${p}">${n}</a>`).join('')}</nav>
     <label class="season"><span class="sr" hidden>Season</span>
-      <select id="season-pick" aria-label="Season">${seasons.slice().reverse().map(s => `<option value="${s}" ${s === R.s ? 'selected' : ''}>${label(s)}</option>`).join('')}</select>
+      <select id="season-pick" aria-label="Season">${seasons.slice().reverse().map(s => `<option value="${s}" ${s === R.s ? 'selected' : ''}>${label(s)}${((INDEX.partial || {})[R.l] || []).includes(s) ? ' (late season)' : ''}</option>`).join('')}</select>
     </label>`;
   $$('[data-league]').forEach(b => b.onclick = () => {
     const l = b.dataset.league;
@@ -245,6 +245,8 @@ async function route() {
     const C = await context(R.l, R.s);
     const page = PAGES[R.page] || PAGES.games;
     await page(C, main);
+    const cv = C.meta.coverage;
+    if (cv) main.insertAdjacentHTML('afterbegin', `<p class="cover">Late-season ratings only. ESPN's play-by-play has substitutions starting ${new Date(cv.start + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}, so ${label(R.s)} ratings use ${cv.games.toLocaleString()} of ${cv.of.toLocaleString()} games (${dayShort(cv.start)} to ${dayShort(cv.end)}). Schedules and results cover the full season.</p>`);
     $('#foot').innerHTML = `Data: ESPN play-by-play via the sportsdataverse (wehoop / hoopR) releases, through ${C.meta.last_game || '—'}. Ratings and projections rebuilt ${C.meta.updated}.
       <a href="https://github.com/lmcfaul/cbb-rapm">Code on GitHub</a>.`;
   } catch (e) {
@@ -685,7 +687,7 @@ PAGES.stanford = async (C, main) => {
 PAGES.players = async (C, main) => {
   const confs = [...new Set(C.T.map(conf).filter(Boolean))].sort();
   const st = R.state && R.state.page === 'players' ? R.state :
-    (R.state = { page: 'players', k: 'r', dir: 'desc', q: '', conf: '', team: R.q.team || '', pos: '', min: 100, model: C.meta.proj_model, limit: 200 });
+    (R.state = { page: 'players', k: 'r', dir: 'desc', q: '', conf: '', team: R.q.team || '', pos: '', min: 100, model: 'ridge', limit: 200 });
   const pos = [...new Set(C.P.map(p => p.pos).filter(Boolean))].sort();
   main.innerHTML = `<h1>Player ratings</h1>
     <p class="lede">RAPM: points per 100 possessions a player adds to his or her team's margin, adjusted for every teammate and opponent on the floor. Offense plus defense equals the total.</p>
@@ -855,7 +857,7 @@ PAGES.about = async (C, main) => {
     <h2>Player ratings (RAPM)</h2>
     <p>Every game is cut into stints: stretches where the same ten players are on the floor. Each stint is a row in a regression whose inputs are the ten players and whose output is the scoring margin per 100 possessions. Because all ten players are in every row, a player gets no credit for great teammates and no penalty for tough opponents. That's adjusted plus-minus.</p>
     <p>A ridge penalty (the “regularized” in RAPM) pulls everyone toward average, and pulls hardest on players with few minutes, so a hot 40-minute sample can't top the list. The penalty strength is picked by cross-validation, holding out whole games. A second fit splits each rating into offense (points added) and defense (points prevented).</p>
-    <p>The ratings menu offers four fits of the same data: <b>ridge</b> (this season only), <b>ridge with last season's prior</b> (shrinks toward the player's previous rating instead of toward zero, which matters early in a season), <b>lasso</b> (keeps only the impacts the data clearly supports), and <b>elastic net</b> (a blend).</p>
+    <p>Each season is fit separately: a player's 2025–26 rating comes only from 2025–26 games. The one exception is the prior option below, which uses the previous season's rating as a starting point. The ratings menu offers four fits of the same data: <b>ridge</b> (this season only), <b>ridge with last season's prior</b> (shrinks toward the player's previous rating instead of toward zero, which matters early in a season), <b>lasso</b> (keeps only the impacts the data clearly supports), and <b>elastic net</b> (a blend).</p>
     <h2>Game projections</h2>
     <ol>
       <li>Each player is expected to play their season average minutes. The active players' minutes are scaled so the five spots add up to 200, with nobody over 40.</li>
@@ -881,7 +883,7 @@ PAGES.about = async (C, main) => {
     <ul><li>Players who almost always share the floor are hard to tell apart; read their split with care.</li>
       <li>Possessions are estimated from box-score counts, not tracked.</li>
       <li>Projections know nothing about injuries until you mark them, and nothing about travel, rest, or matchups.</li>
-      <li>Women's play-by-play only has substitutions from February 2025 on, so women's ratings start with 2025–26.</li></ul>
+      <li>ESPN's play-by-play only records substitutions from February 12, 2025 on, in both leagues. Men's 2024–25 is rated from that date to the end of the season; earlier seasons can't be rated from this source. Women's ratings start with 2025–26.</li></ul>
     <h2>Data and code</h2>
     <p>ESPN play-by-play, box scores, and schedules from the sportsdataverse releases behind <a href="https://wehoop.sportsdataverse.org/">wehoop</a> and <a href="https://hoopr.sportsdataverse.org/">hoopR</a>. Modeling in Python with scikit-learn. Source: <a href="https://github.com/lmcfaul/cbb-rapm">github.com/lmcfaul/cbb-rapm</a>.</p>
   </div>`;

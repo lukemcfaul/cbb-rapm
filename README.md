@@ -46,8 +46,18 @@ picked per league by backtest on 2026–27 games after Nov 22, trying 0 to 2.5:
 
 | League | Seasons | Notes |
 |---|---|---|
-| Women | 2025–26, 2026–27 | ESPN only has women's substitutions from Feb 2025 |
-| Men | 2025–26, 2026–27 | Earlier seasons can be added with `make season SEASON=2025` |
+| Women | 2025–26, 2026–27 | |
+| Men | 2024–25 (late season), 2025–26, 2026–27 | 2024–25 uses Feb 12 – Apr 7, 2025 only (1,574 of 6,136 games) |
+
+ESPN's play-by-play only records substitutions from February 12, 2025, in both leagues.
+2023–24 and earlier have no substitution events at all, so lineup-based ratings can't
+be built for them from this source; women's 2024–25 (also late-season only) was left
+out of the original site and stays out.
+
+Each season is its own regression. "Ridge (this season only)" uses nothing but that
+season's games; "Ridge + last-season prior" starts each player at the previous
+season's rating (×1.75 women, ×1.25 men) and lets that season's games pull them away.
+The leaderboard defaults to the single-season fit; projections use the prior version.
 
 Season numbers follow wehoop/hoopR: `2027` is 2026–27.
 

@@ -104,3 +104,5 @@ data/<league>/raw      downloaded ESPN extracts (gitignored)
 data/<league>/processed  stints, ratings, phases, validation, backtest (committed)
 tests/                 fixture-game unit tests for both leagues
 ```
+
+Live site: https://lukemcfaul.github.io/cbb-rapm/

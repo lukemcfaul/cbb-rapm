@@ -248,7 +248,7 @@ async function route() {
     const cv = C.meta.coverage;
     if (cv) main.insertAdjacentHTML('afterbegin', `<p class="cover">Late-season ratings only. ESPN's play-by-play has substitutions starting ${new Date(cv.start + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}, so ${label(R.s)} ratings use ${cv.games.toLocaleString()} of ${cv.of.toLocaleString()} games (${dayShort(cv.start)} to ${dayShort(cv.end)}). Schedules and results cover the full season.</p>`);
     $('#foot').innerHTML = `Data: ESPN play-by-play via the sportsdataverse (wehoop / hoopR) releases, through ${C.meta.last_game || '—'}. Ratings and projections rebuilt ${C.meta.updated}.
-      <a href="https://github.com/lmcfaul/cbb-rapm">Code on GitHub</a>.`;
+      <a href="https://github.com/lukemcfaul/cbb-rapm">Code on GitHub</a>.`;
   } catch (e) {
     console.error(e);
     main.innerHTML = `<div class="empty">This page didn't load: ${esc(e.message)}. Try another season or league from the header.</div>`;
@@ -885,7 +885,7 @@ PAGES.about = async (C, main) => {
       <li>Projections know nothing about injuries until you mark them, and nothing about travel, rest, or matchups.</li>
       <li>ESPN's play-by-play only records substitutions from February 12, 2025 on, in both leagues. Men's 2024–25 is rated from that date to the end of the season; earlier seasons can't be rated from this source. Women's ratings start with 2025–26.</li></ul>
     <h2>Data and code</h2>
-    <p>ESPN play-by-play, box scores, and schedules from the sportsdataverse releases behind <a href="https://wehoop.sportsdataverse.org/">wehoop</a> and <a href="https://hoopr.sportsdataverse.org/">hoopR</a>. Modeling in Python with scikit-learn. Source: <a href="https://github.com/lmcfaul/cbb-rapm">github.com/lmcfaul/cbb-rapm</a>.</p>
+    <p>ESPN play-by-play, box scores, and schedules from the sportsdataverse releases behind <a href="https://wehoop.sportsdataverse.org/">wehoop</a> and <a href="https://hoopr.sportsdataverse.org/">hoopR</a>. Modeling in Python with scikit-learn. Source: <a href="https://github.com/lukemcfaul/cbb-rapm">github.com/lukemcfaul/cbb-rapm</a>.</p>
   </div>`;
 };
 

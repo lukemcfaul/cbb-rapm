@@ -36,10 +36,11 @@ rating, and the projected record change.
     win prob     normal around the margin, SD from the backtest
 
 Early in a season the default ratings are **ridge with last season's rating as the
-prior** (shrink toward last year instead of toward 0). The weight on last season was
-picked per league by backtest on 2026–27 games after Nov 22, trying 0 to 2.5:
-**1.75 for women** (average miss 10.6 pts, winner picked 77%) and **1.25 for men**
-(10.2 pts, 70%), versus 12.1 and 10.7 with this season's data alone. Details in
+prior** (shrink toward last year instead of toward 0), starting each player at exactly
+last season's rating (weight 1.0). Backtest on 2026–27 games after Nov 22: average miss
+11.1 pts for women (winner picked 74%) and 10.2 for men (70%), versus 12.1 and 10.7
+with this season's data alone. Weights from 0 to 2.5 were tested; 1.75 (women) and
+1.25 (men) scored slightly lower error, and the full table is on the About page. Details in
 [METHODOLOGY.md](METHODOLOGY.md) §16–17.
 
 ## Seasons
@@ -56,7 +57,7 @@ out of the original site and stays out.
 
 Each season is its own regression. "Ridge (this season only)" uses nothing but that
 season's games; "Ridge + last-season prior" starts each player at the previous
-season's rating (×1.75 women, ×1.25 men) and lets that season's games pull them away.
+season's rating and lets that season's games pull them away.
 The leaderboard defaults to the single-season fit; projections use the prior version.
 
 Season numbers follow wehoop/hoopR: `2027` is 2026–27.

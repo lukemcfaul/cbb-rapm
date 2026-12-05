@@ -583,11 +583,13 @@ accumulates; freshmen and players new to D1 have a prior of 0, exactly as before
 This appears as "Ridge + last-season prior" and is the default for projections in
 any season that has a previous season to draw on.
 
-The prior weight is chosen per league by backtest (section 17): weights from 0 to 2.5
-were tried, with the ridge penalty re-chosen by cross-validation for each, and the
-weight with the smallest average miss is used: **1.75 for women, 1.25 for men**.
-Weights above 1 make sense because last season's ratings are themselves ridge
-estimates, already pulled toward 0; scaling them up undoes part of that shrinkage.
+The prior weight (how much of last season's rating each player starts from) is set to
+**1.0** in both leagues: each returning player starts at exactly last season's rating.
+The backtest in section 17 tried weights from 0 to 2.5, with the ridge penalty
+re-chosen by cross-validation for each. Weights of 1.75 (women) and 1.25 (men) scored
+slightly lower error (by 0.5 and 0.03 points); weights above 1 can help because last
+season's ratings are themselves ridge estimates, already pulled toward 0. 1.0 was kept
+as the simpler, more conservative default.
 
 ## 17. Game projections
 

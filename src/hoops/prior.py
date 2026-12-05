@@ -12,11 +12,11 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-# Weight on last season's rating as the prior mean, per league. Picked by the hold-out
-# backtest in hoops.backtest (lowest mean absolute margin error on 2026-27 games after
-# Nov 22, weights 0-2.5 tried). Weights above 1 undo some of last season's own ridge
-# shrinkage, which pulled everyone toward 0.
-DECAY = {"wbb": 1.75, "mbb": 1.25}
+# Weight on last season's rating as the prior mean, per league. Set to 1.0 (start
+# each player at exactly last season's rating). The backtest in hoops.backtest tried
+# 0-2.5: 1.75 (women) and 1.25 (men) scored marginally lower error, but 1.0 is the
+# chosen default; see the About page for the full table.
+DECAY = {"wbb": 1.0, "mbb": 1.0}
 
 
 def prior_vectors(col_of: dict[int, int], non_d1_col: int, prev: pd.DataFrame,

@@ -847,7 +847,7 @@ PAGES.transfers = async (C, main) => {
 /* ------------------------------------------------------------------ page: about */
 PAGES.about = async (C, main) => {
   const v = C.meta.validation, bt = C.meta.backtest;
-  const chosen = bt && C.meta.proj_model === 'prior' ? bt.best : 'ridge';
+  const chosen = !bt ? null : C.meta.proj_model === 'prior' ? (Object.keys(bt.variants).find(k => bt.variants[k].decay === C.meta.prior_weight) || bt.best) : 'ridge';
   const btRows = bt ? Object.entries(bt.variants).sort((a, b) => (a[1].decay ?? 0) - (b[1].decay ?? 0)).map(([k, x]) => `<tr${k === chosen ? ' style="background:var(--ball-soft)"' : ''}>
     <td class="l">${k === 'ridge' ? 'This season only (weight 0)' : `Last season × ${x.decay ?? k.split('_')[1]}`}${k === chosen ? ' <span class="tag edit">used</span>' : ''}</td>
     <td>${x.n_games}</td><td>${x.mae.toFixed(2)}</td><td>${x.rmse.toFixed(2)}</td><td>${pct(x.winner_acc)}</td><td>${x.slope.toFixed(2)}</td></tr>`).join('') : '';
@@ -868,7 +868,7 @@ PAGES.about = async (C, main) => {
     </ol>
     <p>Marking a player OUT gives their minutes to teammates in proportion to their averages. Typing minutes fixes that player's number and rebalances the rest. Everyone starts IN; a “missed last N” tag flags players who haven't played in a while. Edits stay in your browser.</p>
     <h2>Does it work? ${LEAGUE_NAME[R.l]} ${label(R.s)}</h2>
-    ${bt ? `<p>Out-of-sample test: ratings refit on the ${bt.train_games} games before ${dayLong(bt.cutoff)}, then used to project every later D1-vs-D1 game with the players who actually dressed. Each row is a different weight on last season's rating as the starting point; the penalty is re-chosen by cross-validation for each. The site uses the weight with the smallest average miss.</p>
+    ${bt ? `<p>Out-of-sample test: ratings refit on the ${bt.train_games} games before ${dayLong(bt.cutoff)}, then used to project every later D1-vs-D1 game with the players who actually dressed. Each row is a different weight on last season's rating as the starting point; the penalty is re-chosen by cross-validation for each. The row marked “used” is the site's setting.</p>
     <div class="tbl-wrap" style="max-width:760px"><table><thead><tr><th class="l">Ratings</th><th>Games</th><th>Avg miss (pts)</th><th>RMSE</th><th>Picked winner</th><th>Calibration slope</th></tr></thead><tbody>${btRows}</tbody></table></div>
     <p class="note">Avg miss is the mean absolute error of the projected margin. A calibration slope near 1 means projected spreads are the right size: 1.2 would mean real margins run 20% wider than projected.</p>` : '<p>No backtest for this season.</p>'}
     <h2>Pipeline checks, ${label(R.s)}</h2>

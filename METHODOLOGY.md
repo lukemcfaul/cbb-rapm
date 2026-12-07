@@ -591,6 +591,33 @@ slightly lower error (by 0.5 and 0.03 points); weights above 1 can help because 
 season's ratings are themselves ridge estimates, already pulled toward 0. 1.0 was kept
 as the simpler, more conservative default.
 
+### Box-score prior for newcomers
+
+**Code:** `src/hoops/boxprior.py`
+
+Players with no rating last season (freshmen, players new to D1) used to start at 0.
+Now they start from a box-score estimate: a ridge regression fit on last season's
+players (at least 150 rated minutes, weighted by minutes) maps per-40 points, 2- and
+3-point attempts, free-throw attempts, offensive and defensive rebounds, assists,
+steals, blocks, turnovers, fouls, starter share, and minutes per game to offensive
+and defensive RAPM. Per-40 rates are shrunk toward league average with 120 minutes of
+average production, so a newcomer with two games gets a mild estimate. That mapping
+is applied to this season's box scores.
+
+The fit explains about half of last season's women's offensive ratings (R² 0.54; 0.30
+for defense) and less for men (0.37 / 0.17), which is typical: box scores capture
+offense better than defense. The penalty for the final fit stays at the value
+cross-validation chose without the box prior (re-choosing it picks a heavier penalty
+that forecasts worse). Backtest, 2026–27 games after Nov 22:
+
+| League | Last season × 1 | + box-score prior for newcomers |
+|---|---|---|
+| Women | 11.14 pts avg miss, 74% winners | **10.97**, 75% |
+| Men | 10.22, 70% | **10.12**, 69% |
+
+By mid-season it stops mattering (men's 2025–26 from Jan 15: 9.29 either way), since
+newcomers have their own data by then.
+
 ## 17. Game projections
 
 **Code:** `src/hoops/project.py` (reference version) and `site/assets/app.js`
@@ -634,6 +661,23 @@ mean absolute error of the margin, in points):
 stopped at 1.5.)
 
 A slope near 1 means projected spreads are the right size; no extra scaling is applied.
+
+## 18. Team-specific home-court advantage
+
+**Code:** `src/hoops/hca.py`; shown on the Home court page
+
+One regression over the last four seasons of final scores (both leagues separately):
+home margin = home team-season strength − away team-season strength + [not neutral] ×
+(league home edge + team deviation). Each team gets a separate strength every season,
+so being good everywhere doesn't read as a home edge; each team gets one deviation
+shared across the four seasons, shrunk toward 0 with a ridge penalty chosen by
+cross-validation (80 games' worth for women, 160 for men). Margins are capped at ±40.
+
+League home edge: 3.0 points (women), 3.4 (men). After shrinkage the spread between
+teams is small (±0.6 women, ±0.3 men) because a single game's margin varies by about
+±10 points, so even ~55 home games measure a team's edge only to within about ±1.4.
+The unshrunk numbers range from about −6 to +11 and are mostly noise. Projections
+still use the league-average edge.
 
 ---
 

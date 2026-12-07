@@ -17,6 +17,7 @@ This repo combines and replaces [`wbb-rapm`](https://github.com/lmcfaul/wbb-rapm
 | Teams | Every D1 team's rating (minute-weighted player RAPM), offense, defense, pace, and projected final record. |
 | Team | Rotation editor, full schedule with results and projections, best five-player lineups. |
 | Stanford | Stanford's team page, in whichever league is selected. |
+| Home court | Each team's home-court edge in points, pooled over four seasons and shrunk toward the league average, with error bars. |
 | Players | Leaderboard with four rating models, filters, CSV download, and a player card (rating breakdown, first-half vs second-half, season history). |
 | Lineups | Every 2- to 5-player group's on-court numbers. |
 | Transfers | 2025–26 women's transfer portal with ratings. |
@@ -39,7 +40,9 @@ Early in a season the default ratings are **ridge with last season's rating as t
 prior** (shrink toward last year instead of toward 0), starting each player at exactly
 last season's rating (weight 1.0). Backtest on 2026–27 games after Nov 22: average miss
 11.1 pts for women (winner picked 74%) and 10.2 for men (70%), versus 12.1 and 10.7
-with this season's data alone. Weights from 0 to 2.5 were tested; 1.75 (women) and
+with this season's data alone. Players with no rating last season start from a
+box-score estimate instead of 0, which cut the average miss to 11.0 (women) and 10.1
+(men). Weights from 0 to 2.5 were tested; 1.75 (women) and
 1.25 (men) scored slightly lower error, and the full table is on the About page. Details in
 [METHODOLOGY.md](METHODOLOGY.md) §16–17.
 

@@ -23,7 +23,9 @@ from . import project as P
 DECAYS = [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
 
 
-def run(league: str, season: int, cutoff: str, decays=DECAYS) -> dict:
+def run(league: str, season: int, cutoff: str, decays=DECAYS, variants=None) -> dict:
+    """variants: optional list of (key, decay, box_mode, box_blend); box_mode is
+    None (newcomers start at 0), "new" (box prior for newcomers) or "all"."""
     pkg = f"{league}rapm"
     io = importlib.import_module(f"{pkg}.io")
     rapm = importlib.import_module(f"{pkg}.rapm")
@@ -65,13 +67,35 @@ def run(league: str, season: int, cutoff: str, decays=DECAYS) -> dict:
         neutral = dict(zip(sc["game_id"].astype(int), sc["neutral_site"].fillna(False).astype(bool)))
 
     out = {"cutoff": cutoff, "train_games": len(train_games), "variants": {}}
-    for decay in (decays if prev is not None else [0.0]):
+    if variants is None:
+        variants = [("ridge" if d == 0.0 else f"prior_{d}", d, None, 0.0)
+                    for d in (decays if prev is not None else [0.0])]
+    box_cache = {}
+    for v in variants:
+        key, decay, box_mode, blend = v[:4]
+        lam = v[4] if len(v) > 4 else (None, None)
+        box_scale = v[5] if len(v) > 5 else 1.0
         # lambda is re-chosen by cross-validation on the training games for every
         # variant, the same way run.py fits the published ratings
-        if decay == 0.0:
+        box = None
+        if box_mode:
+            if box_mode not in box_cache:
+                from . import boxprior as BP
+                prev_pbox = io.load_player_box(cfg.SeasonPaths(season - 1))
+                model = BP.BoxModel().fit(BP.box_lines(prev_pbox), prev)
+                lines = BP.box_lines(pbox, cutoff)
+                pred = model.predict(lines)
+                allb = {int(a): (float(r.orapm), float(r.drapm)) for a, r in pred.iterrows()}
+                have = set(prev["athlete_id"].astype(int))
+                box_cache["all"] = allb
+                box_cache["new"] = {a: v for a, v in allb.items() if a not in have}
+            box = box_cache["all"] if blend else box_cache["new"]
+            box = {a: (o * box_scale, d * box_scale) for a, (o, d) in box.items()}
+        if decay == 0.0 and not box_mode:
             c = rapm.fit_models(tr, col_of, non_d1_col, verbose=False)
         else:
-            c = hprior.fit_prior_models(rapm, tr, col_of, non_d1_col, prev, decay=decay, verbose=False)
+            c = hprior.fit_prior_models(rapm, tr, col_of, non_d1_col, prev, lam[0], lam[1], decay=decay,
+                                        verbose=False, box=box, box_blend=blend)
         o = {a: float(c["orapm"][i]) for a, i in col_of.items()}
         d = {a: float(c["drapm"][i]) for a, i in col_of.items()}
         hca = c["hca_od"]
@@ -88,9 +112,9 @@ def run(league: str, season: int, cutoff: str, decays=DECAYS) -> dict:
                                 neutral=neutral.get(g, False))
             preds.append(hs - as_)
             acts.append(float(r.team_score - r.opponent_team_score))
-        key = "ridge" if decay == 0.0 else f"prior_{decay}"
         out["variants"][key] = P.summarize(np.array(preds), np.array(acts))
-        out["variants"][key].update(decay=decay, lam_margin=c["lam_margin"], lam_od=c["lam_od"])
+        out["variants"][key].update(decay=decay, box=box_mode, box_blend=blend,
+                                    lam_margin=c["lam_margin"], lam_od=c["lam_od"])
         v = out['variants'][key]
         print(f"{league} {season} {key:10s} mae={v['mae']:.2f} rmse={v['rmse']:.2f} win={v['winner_acc']:.3f} slope={v['slope']:.2f} lam={c['lam_margin']}/{c['lam_od']}", flush=True)
     return out

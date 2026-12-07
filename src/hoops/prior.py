@@ -20,23 +20,41 @@ DECAY = {"wbb": 1.0, "mbb": 1.0}
 
 
 def prior_vectors(col_of: dict[int, int], non_d1_col: int, prev: pd.DataFrame,
-                  decay: float) -> dict[str, np.ndarray]:
+                  decay: float, box: dict[int, tuple[float, float]] | None = None,
+                  box_blend: float = 0.0) -> dict[str, np.ndarray]:
+    """Prior means per design column.
+
+    Returning players: decay x last season's rating (optionally blended with their
+    box-score estimate, weight box_blend). Players with no rating last season: the
+    box-score estimate if `box` has one, else 0.
+    """
     n = non_d1_col + 1
     out = {k: np.zeros(n) for k in ("rapm_margin", "orapm", "drapm")}
     prev = prev.set_index("athlete_id")
+    box = box or {}
     for a, c in col_of.items():
         if a in prev.index:
             row = prev.loc[a]
             for k in out:
                 v = float(row[k])
                 out[k][c] = decay * v if np.isfinite(v) else 0.0
+            if box_blend and a in box:
+                o, d = box[a]
+                out["orapm"][c] = (1 - box_blend) * out["orapm"][c] + box_blend * o
+                out["drapm"][c] = (1 - box_blend) * out["drapm"][c] + box_blend * d
+                out["rapm_margin"][c] = out["orapm"][c] + out["drapm"][c]
+        elif a in box:
+            o, d = box[a]
+            out["orapm"][c], out["drapm"][c], out["rapm_margin"][c] = o, d, o + d
     return out
 
 
 def fit_prior_models(rapm_mod, stints, col_of, non_d1_col, prev: pd.DataFrame,
-                     lam_margin=None, lam_od=None, decay: float = 1.0, verbose=True) -> dict:
-    """Same output shape as rapm.fit_models (ridge), but shrunk toward `prev`."""
-    pv = prior_vectors(col_of, non_d1_col, prev, decay)
+                     lam_margin=None, lam_od=None, decay: float = 1.0, verbose=True,
+                     box: dict | None = None, box_blend: float = 0.0) -> dict:
+    """Same output shape as rapm.fit_models (ridge), but shrunk toward `prev`
+    (and toward box-score estimates for players with no `prev` rating)."""
+    pv = prior_vectors(col_of, non_d1_col, prev, decay, box, box_blend)
     n = non_d1_col + 1
 
     Xm, ym, wm, gm = rapm_mod.build_margin_system(stints, col_of, non_d1_col)

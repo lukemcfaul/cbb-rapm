@@ -40,7 +40,7 @@ LEAGUES = {"wbb": "w", "mbb": "m"}
 MODELS = ["ridge", "prior", "lasso", "enet"]
 MODEL_LABELS = {
     "ridge": "Ridge (this season only)",
-    "prior": "Ridge + last-season prior",
+    "prior": "Ridge + prior (last season; box score for newcomers)",
     "lasso": "Lasso (sparse)",
     "enet": "Elastic net",
 }
@@ -394,7 +394,10 @@ def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir):
     sd = 12.0
     if bt:
         from .prior import DECAY
-        key = f"prior_{DECAY[league]}" if proj_model == "prior" else "ridge"
+        key = "ridge"
+        if proj_model == "prior":
+            key = next((k for k, v in bt["variants"].items()
+                        if v.get("decay") == DECAY[league] and v.get("box") == "new"), f"prior_{DECAY[league]}")
         sd = bt["variants"].get(key, {}).get("resid_sd", sd)
     consts = {}
     for m, c in val.get("non_d1", {}).items():
@@ -413,6 +416,7 @@ def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir):
         "prior_weight": __import__("hoops.prior", fromlist=["DECAY"]).DECAY[league] if "prior" in models else None, "consts": consts, "sd": round(sd, 2), "lg_pace": round(lg_pace, 2),
         "periods": 4 if league == "wbb" else 2,
         "coverage": coverage,
+        "box_prior": val.get("box_prior"),
         "validation": {
             "corr_margin": _r(val["team_sanity"]["pearson_rapm_vs_net_margin"], 3),
             "corr_win": _r(val["team_sanity"]["pearson_rapm_vs_win_pct"], 3),
@@ -468,6 +472,15 @@ def build_all(skip_lineups: bool = False, only: list[int] | None = None) -> None
             lr = json.loads(cfg.SeasonPaths(season).lineup_report.read_text())
             if lr.get("n_games") and lr.get("n_excluded", 0) / lr["n_games"] > 0.2:
                 partial.setdefault(code, []).append(season)
+    # team-specific home court, pooled over every season with a schedule
+    from . import hca
+    for league, code in LEAGUES.items():
+        try:
+            res = hca.fit(league, hca.default_seasons(index[code]))
+            _write(DATA / code / "hca.js", f"{code}/hca", res)
+            print(f"[site] {league} home court: league {res['common']} pts over {res['games']} games")
+        except Exception as e:  # noqa: BLE001
+            print(f"[site] {league} home court skipped: {e}")
     _write(DATA / "index.js", "index", {"seasons": index, "updated": updated, "partial": partial,
                                         "transfers": {"w": [2026]}})
     print(f"[site] wrote {DATA.relative_to(ROOT)}")

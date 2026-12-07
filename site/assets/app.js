@@ -204,7 +204,7 @@ function parseHash() {
 function header() {
   const seasons = INDEX.seasons[R.l] || [];
   const hasTransfers = (INDEX.transfers[R.l] || []).includes(R.s);
-  const nav = [['games', 'Schedule'], ['teams', 'Teams'], ['players', 'Players'], ['lineups', 'Lineups'], ['stanford', 'Stanford'],
+  const nav = [['games', 'Schedule'], ['teams', 'Teams'], ['players', 'Players'], ['lineups', 'Lineups'], ['stanford', 'Stanford'], ['homecourt', 'Home court'],
     ...(hasTransfers ? [['transfers', 'Transfers']] : []), ['about', 'About']];
   const on = p => (R.page === p || (p === 'games' && R.page === 'game') || (p === 'teams' && R.page === 'team')) ? 'on' : '';
   $('#top').innerHTML = `
@@ -223,7 +223,7 @@ function header() {
     store.set('ft:league', l);
     const ss = INDEX.seasons[l];
     const s = ss.includes(R.s) ? R.s : ss[ss.length - 1];
-    const keep = ['games', 'teams', 'players', 'lineups', 'stanford', 'about'].includes(R.page) ? R.page : (R.page === 'game' ? 'games' : 'teams');
+    const keep = ['games', 'teams', 'players', 'lineups', 'stanford', 'homecourt', 'about'].includes(R.page) ? R.page : (R.page === 'game' ? 'games' : 'teams');
     location.hash = `#/${l}/${s}/${keep}`;
   });
   $('#season-pick').onchange = e => {
@@ -844,12 +844,73 @@ PAGES.transfers = async (C, main) => {
   draw();
 };
 
+/* ------------------------------------------------------------------ page: home court */
+PAGES.homecourt = async (C, main) => {
+  const H = await load(`${R.l}/hca`);
+  if (!H) { main.innerHTML = '<div class="empty">Home-court estimates haven\'t been built for this league yet.</div>'; return; }
+  const confs = [...new Set(C.T.map(conf).filter(Boolean))].sort();
+  const st = R.state && R.state.page === 'homecourt' ? R.state : (R.state = { page: 'homecourt', k: 'hca', dir: 'desc', conf: '', q: '' });
+  const rows0 = H.teams.map(x => ({ ...x, t: C.tById.get(x.id) })).filter(x => x.t)
+    .map(x => ({ ...x, name: x.t.short, conf: x.t.conf, diff: x.hm != null && x.am != null ? x.hm - x.am : null }));
+  rows0.slice().sort(cmp('hca', 'desc')).forEach((r, i) => { r.rk = i + 1; });
+  const lo = Math.min(...rows0.map(r => r.hca - r.se)) - 0.3, hi = Math.max(...rows0.map(r => r.hca + r.se)) + 0.3;
+  const W = 170, X = v => 6 + (v - lo) / (hi - lo) * (W - 12);
+  const spread = Math.sqrt(rows0.reduce((a, r) => a + (r.hca - H.common) ** 2, 0) / rows0.length);
+  const seasons = `${label(H.seasons[0])} through ${label(H.seasons[H.seasons.length - 1])}`;
+  const keep = Math.round(100 * 50 / (50 + H.alpha));
+  main.innerHTML = `<h1>Home-court advantage</h1>
+    <p class="lede">How many points playing at home is worth to each ${LEAGUE_NAME[R.l].toLowerCase()} team, estimated from every final score from ${seasons}.</p>
+    <div class="stats">
+      <div><b>${H.common.toFixed(1)}</b><span>League-average home edge, points</span></div>
+      <div><b>±${spread.toFixed(1)}</b><span>Typical team difference from that</span></div>
+      <div><b>${H.games.toLocaleString()}</b><span>Games used</span></div>
+      <div><b>${keep}%</b><span>Of a team's raw signal kept, with 50 home games</span></div>
+    </div>
+    <div class="bar"><input type="search" id="hq" placeholder="Find a team" value="${esc(st.q)}" aria-label="Find a team">
+      <label>Conference <select id="hconf"><option value="">All</option>${confs.map(c => `<option ${c === st.conf ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+      <span class="grow"></span><span class="count" id="hcount"></span></div>
+    <div class="tbl-wrap"><table id="ht"><thead><tr>
+      <th data-k="rk" data-dir="asc">#</th><th class="l" data-k="name" data-dir="asc">Team</th><th class="l" data-k="conf" data-dir="asc">Conf</th>
+      <th data-k="hca">Home edge</th><th class="l">Estimate ± 1 standard error</th><th data-k="raw">Unshrunk</th><th data-k="n">Home games</th>
+      <th data-k="hm">Home margin</th><th data-k="am">Road margin</th><th data-k="hw">This season</th></tr></thead><tbody></tbody></table></div>
+    <div class="prose">
+    <h2>How it's estimated</h2>
+    <p>One regression over ${seasons}: each game's home margin equals the home team's strength minus the away team's strength, plus a home edge on non-neutral courts. Every team gets a separate strength in each season, so a team that's simply good everywhere doesn't look like it has a big home edge. Each team then gets one home-edge adjustment shared across those seasons.</p>
+    <p>Those adjustments are pulled toward the league average, by an amount chosen by cross-validation (worth ${H.alpha} games of average home court). The reason: a game's margin varies by about ±${H.sigma.toFixed(0)} points around expectation, so even 50 home games pin a team's home edge down only to within about ±${(H.sigma / Math.sqrt(50)).toFixed(1)} points. That's more than the real differences between teams. The <b>Unshrunk</b> column shows what the raw numbers say on their own; the wide range there is mostly noise. Home and road margins are actual points per game over the same seasons, against all opponents.</p>
+    <p class="note">Projections elsewhere on the site still use the league-average home edge from the player model. Margins are capped at ±40 points so a few lopsided non-conference games don't dominate.</p></div>`;
+  const draw = () => {
+    const q = st.q.toLowerCase();
+    const rows = rows0.filter(r => (!st.conf || r.conf === st.conf) && (!q || r.t.name.toLowerCase().includes(q))).sort(cmp(st.k, st.dir));
+    $('#hcount').textContent = `${rows.length} teams`;
+    $('#ht tbody').innerHTML = rows.map(r => `<tr class="click" data-href="${href('team', r.id)}">
+      <td class="rank">${r.rk}</td>
+      <td class="l"><span class="who">${img(logo(r.id))}<span class="nm">${esc(r.name)}</span></span></td>
+      <td class="l muted">${esc(r.conf)}</td>
+      <td><b>${r.hca.toFixed(1)}</b></td>
+      <td class="l"><svg width="${W}" height="16" role="img" aria-label="${r.hca.toFixed(1)} plus or minus ${r.se.toFixed(1)} points">
+        <line x1="${X(H.common)}" x2="${X(H.common)}" y1="0" y2="16" stroke="#c7d0db" stroke-dasharray="2 2"/>
+        <line x1="${X(r.hca - r.se)}" x2="${X(r.hca + r.se)}" y1="8" y2="8" stroke="#9aa6b5" stroke-width="2"/>
+        <circle cx="${X(r.hca)}" cy="8" r="4" fill="${r.hca >= H.common ? 'var(--good)' : 'var(--bad)'}"/></svg></td>
+      <td class="muted">${r.raw.toFixed(1)}</td><td>${r.n}</td>
+      <td class="${cls(r.hm)}">${fr(r.hm)}</td><td class="${cls(r.am)}">${fr(r.am)}</td>
+      <td class="small" style="white-space:normal">${r.hw}–${r.hl} home<br>${r.aw}–${r.al} road</td></tr>`).join('');
+    $$('#ht tr[data-href]').forEach(tr => tr.onclick = () => { location.hash = tr.dataset.href; });
+  };
+  sortable($('#ht'), st, draw);
+  $('#hq').oninput = e => { st.q = e.target.value; draw(); };
+  $('#hconf').onchange = e => { st.conf = e.target.value; draw(); };
+  draw();
+};
+
 /* ------------------------------------------------------------------ page: about */
 PAGES.about = async (C, main) => {
   const v = C.meta.validation, bt = C.meta.backtest;
-  const chosen = !bt ? null : C.meta.proj_model === 'prior' ? (Object.keys(bt.variants).find(k => bt.variants[k].decay === C.meta.prior_weight) || bt.best) : 'ridge';
-  const btRows = bt ? Object.entries(bt.variants).sort((a, b) => (a[1].decay ?? 0) - (b[1].decay ?? 0)).map(([k, x]) => `<tr${k === chosen ? ' style="background:var(--ball-soft)"' : ''}>
-    <td class="l">${k === 'ridge' ? 'This season only (weight 0)' : `Last season × ${x.decay ?? k.split('_')[1]}`}${k === chosen ? ' <span class="tag edit">used</span>' : ''}</td>
+  const wantBox = C.meta.box_prior ? 'new' : undefined;
+  const chosen = !bt ? null : C.meta.proj_model !== 'prior' ? 'ridge' :
+    (Object.keys(bt.variants).find(k => bt.variants[k].decay === C.meta.prior_weight && (bt.variants[k].box || undefined) === wantBox)
+     || Object.keys(bt.variants).find(k => bt.variants[k].decay === C.meta.prior_weight) || bt.best);
+  const btRows = bt ? Object.entries(bt.variants).sort((a, b) => (a[1].decay ?? 0) - (b[1].decay ?? 0) || (a[1].box ? 1 : 0) - (b[1].box ? 1 : 0)).map(([k, x]) => `<tr${k === chosen ? ' style="background:var(--ball-soft)"' : ''}>
+    <td class="l">${k === 'ridge' ? 'This season only (weight 0)' : `Last season × ${x.decay ?? k.split('_')[1]}${x.box ? ' + box-score prior for newcomers' : ''}`}${k === chosen ? ' <span class="tag edit">used</span>' : ''}</td>
     <td>${x.n_games}</td><td>${x.mae.toFixed(2)}</td><td>${x.rmse.toFixed(2)}</td><td>${pct(x.winner_acc)}</td><td>${x.slope.toFixed(2)}</td></tr>`).join('') : '';
   main.innerHTML = `<div class="prose">
     <h1>How it works</h1>
@@ -857,7 +918,7 @@ PAGES.about = async (C, main) => {
     <h2>Player ratings (RAPM)</h2>
     <p>Every game is cut into stints: stretches where the same ten players are on the floor. Each stint is a row in a regression whose inputs are the ten players and whose output is the scoring margin per 100 possessions. Because all ten players are in every row, a player gets no credit for great teammates and no penalty for tough opponents. That's adjusted plus-minus.</p>
     <p>A ridge penalty (the “regularized” in RAPM) pulls everyone toward average, and pulls hardest on players with few minutes, so a hot 40-minute sample can't top the list. The penalty strength is picked by cross-validation, holding out whole games. A second fit splits each rating into offense (points added) and defense (points prevented).</p>
-    <p>Each season is fit separately: a player's 2025–26 rating comes only from 2025–26 games. The one exception is the prior option below, which uses the previous season's rating as a starting point. The ratings menu offers four fits of the same data: <b>ridge</b> (this season only), <b>ridge with last season's prior</b> (shrinks toward the player's previous rating instead of toward zero, which matters early in a season), <b>lasso</b> (keeps only the impacts the data clearly supports), and <b>elastic net</b> (a blend).</p>
+    <p>Each season is fit separately: a player's 2025–26 rating comes only from 2025–26 games. The one exception is the prior option below, which uses the previous season's rating as a starting point. The ratings menu offers four fits of the same data: <b>ridge</b> (this season only), <b>ridge with a prior</b> (shrinks toward the player's previous rating instead of toward zero, which matters early in a season; players with no rating last season start from a box-score estimate instead), <b>lasso</b> (keeps only the impacts the data clearly supports), and <b>elastic net</b> (a blend).</p>
     <h2>Game projections</h2>
     <ol>
       <li>Each player is expected to play their season average minutes. The active players' minutes are scaled so the five spots add up to 200, with nobody over 40.</li>

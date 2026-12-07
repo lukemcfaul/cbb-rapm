@@ -177,11 +177,32 @@ def main() -> None:
     # prior-informed ridge: shrink toward last season's ratings (used by projections)
     prev_path = SeasonPaths(season - 1).ratings
     prior_coefs = None
+    box_info = None
     if prev_path.exists():
         decay = hprior.DECAY[args.league]
         print(f"[rapm] fitting prior-informed ridge (prior = {season - 1} x {decay}) ...")
-        prev = pd.read_parquet(prev_path, columns=["athlete_id", "rapm_margin", "orapm", "drapm"])
+        prev = pd.read_parquet(prev_path, columns=["athlete_id", "rapm_margin", "orapm", "drapm", "minutes"])
         prior_coefs = hprior.fit_prior_models(rapm, model_stints, col_of, non_d1_col, prev, decay=decay)
+        # newcomers (no rating last season) start from a box-score estimate instead of 0.
+        # The penalty stays at the value cross-validation chose for the plain prior fit:
+        # re-choosing it with box priors picks a heavier penalty that forecasts worse.
+        box_info = None
+        try:
+            from hoops import boxprior
+            prev_box = SeasonPaths(season - 1).player_box
+            if not prev_box.exists():
+                hfetch.download(hfetch.url_for(args.league, "player_box", season - 1), prev_box)
+            box, bmodel = boxprior.newcomer_priors(prev, io.load_player_box(SeasonPaths(season - 1)),
+                                                   player_box)
+            print(f"[rapm] box-score prior: {len(box)} newcomers, mapping fit on {bmodel.n_train} "
+                  f"{season - 1} players (R2 O {bmodel.r2['orapm']:.2f}, D {bmodel.r2['drapm']:.2f})")
+            prior_coefs = hprior.fit_prior_models(
+                rapm, model_stints, col_of, non_d1_col, prev, decay=decay, box=box,
+                lam_margin=prior_coefs["lam_margin"], lam_od=prior_coefs["lam_od"])
+            box_info = {"newcomers": len(box), "n_train": bmodel.n_train,
+                        "r2_o": bmodel.r2["orapm"], "r2_d": bmodel.r2["drapm"]}
+        except Exception as e:  # keep the plain prior if the box step can't run
+            print(f"[rapm] box-score prior skipped: {e}")
         pdecomp = rapm.decompose_ratings(model_stints, col_of, non_d1_col, prior_coefs)
         pratings = rapm.assemble_ratings(prior_coefs, d1_players, player_seconds, player_box,
                                          season, decomp=pdecomp)
@@ -225,6 +246,7 @@ def main() -> None:
         "cv_scores": coefs.get("cv_scores", {}),
         "team_sanity": sanity,
         "model_comparison": model_comparison,
+        "box_prior": box_info if prior_coefs else None,
     }
     paths.validation_report.write_text(json.dumps(report, indent=2, default=float))
     print(f"  corr(team RAPM, net margin) = {sanity['pearson_rapm_vs_net_margin']:.3f} "

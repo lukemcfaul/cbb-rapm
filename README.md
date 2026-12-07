@@ -91,7 +91,7 @@ wehoop and hoopR), so no R install is needed.
 
 ## Hosting
 
-`.github/workflows/site.yml` deploys `site/` to GitHub Pages on every push to `main`,
+`.github/workflows/site.yml` refreshes the current season and deploys `site/` on every push to `main`,
 and once a day from November through April it re-downloads the current season, refits
 both leagues, rebuilds that season's data, and redeploys (nothing is committed back).
 In the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.

@@ -1,9 +1,9 @@
 name: Build and deploy site
 
-# push to main          -> deploy site/ as committed
-# daily (in season) / manual run -> pull last night's ESPN data for the current
-#   season, refit both leagues, rebuild that season's data files, deploy.
-#   Nothing is committed back; the repo keeps the last snapshot you pushed.
+# Every run (push to main, daily in season, or manual) pulls last night's ESPN data
+# for the current season, refits both leagues, rebuilds that season's data files,
+# and deploys. Nothing is committed back, so a push never redeploys stale scores:
+# the repo's own site/data for the current season is just the fallback snapshot.
 
 on:
   push:
@@ -32,14 +32,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up Python
-        if: github.event_name != 'push'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Refresh current season
-        if: github.event_name != 'push'
         run: |
           pip install -r requirements.txt
           SEASON=$(python -c "import datetime as d; t=d.date.today(); print(t.year + (1 if t.month >= 8 else 0))")

@@ -1,0 +1,116 @@
+/* Predictions section — schedule + game page styles ported from legacy
+ * site/assets/app.css, converted to design tokens. Prefixes: sch- / gm-.
+ * Shared classes (.bar, .tbl-wrap, .note, .wpbar, .tag, .who, …) come from base.css. */
+
+.gm-small { font-size: 13px; }
+
+/* ------------------------------------------------------------- schedule */
+.sch-datebar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sch-datebar .day { font-size: 26px; min-width: 230px; margin: 0; }
+.sch-strip { display: flex; gap: 4px; overflow-x: auto; padding: 4px 0 2px; margin: 12px 0 4px; scrollbar-width: thin; }
+.sch-strip a { flex: none; text-align: center; padding: 6px 10px; border-radius: var(--radius-sm); font-size: 12.5px; color: var(--text-2); border: 1px solid transparent; min-width: 58px; }
+.sch-strip a b { display: block; font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--text); }
+.sch-strip a.on { border-color: var(--border-strong); background: var(--surface); box-shadow: var(--shadow-1); }
+.sch-strip a .n { color: var(--muted); font-size: 11.5px; }
+
+.sch-games { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-1); }
+.sch-g { display: grid; grid-template-columns: 74px minmax(0, 1fr) 118px minmax(120px, 190px); align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.sch-g:last-child { border-bottom: 0; }
+.sch-g:hover { background: var(--surface-2); color: inherit; }
+.sch-g .when { font-size: 13px; color: var(--muted); line-height: 1.25; }
+.sch-g .when b { color: var(--text); font-weight: 600; display: block; }
+.sch-g .teams { display: grid; gap: 5px; min-width: 0; }
+.sch-g .t { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.sch-g .t img { width: 24px; height: 24px; object-fit: contain; flex: none; }
+.sch-g .t .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sch-g .t .rec { font-size: 12.5px; color: var(--muted); }
+.sch-g .t.lost .nm { color: var(--muted); font-weight: 500; }
+.sch-g .sc { display: grid; gap: 5px; text-align: right; font-size: 18px; font-weight: 600; line-height: 24px; font-variant-numeric: tabular-nums; }
+.sch-g .sc .proj { color: var(--text-2); }
+.sch-g .sc .won { color: var(--text); font-weight: 700; }
+.sch-g .sc .lostsc { color: var(--muted); }
+.sch-g .wp { font-size: 12.5px; color: var(--muted); }
+.sch-g .wpbar { margin: 5px 0 4px; }
+.sch-g .kind { font-size: 11.5px; color: var(--muted); }
+.sch-g .tag.ap { background: none; padding: 0 2px 0 0; color: var(--muted); font-weight: 700; }
+
+/* ------------------------------------------------------------- scoreboard */
+.gm-back { margin: 0 0 10px; }
+.gm-board {
+  /* the one loud element: an inverted panel built from the theme's own tokens */
+  --gm-b-bg: var(--text);
+  --gm-b-fg: var(--bg);
+  --gm-b-muted: color-mix(in srgb, var(--bg) 60%, var(--text));
+  --gm-b-line: color-mix(in srgb, var(--bg) 22%, var(--text));
+  background: var(--gm-b-bg);
+  background-image: radial-gradient(circle at 50% -40%, color-mix(in srgb, var(--gm-b-fg) 12%, var(--gm-b-bg)) 0, transparent 60%);
+  color: var(--gm-b-fg);
+  border-radius: var(--radius);
+  padding: 22px 26px 18px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 24px;
+}
+.gm-board .side { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.gm-board .side.home { flex-direction: row-reverse; text-align: right; }
+.gm-board .side img { width: 64px; height: 64px; object-fit: contain; background: var(--surface); border-radius: var(--radius); padding: 6px; flex: none; }
+.gm-board .side .nm { font-size: 24px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+.gm-board .side .nm a:hover { color: var(--accent); }
+.gm-board .side .rec { color: var(--gm-b-muted); font-size: 13.5px; }
+.gm-board .gm-ap { color: var(--gm-b-muted); font-size: 0.7em; }
+.gm-board .digits { display: flex; align-items: center; gap: 14px; font-size: 56px; font-weight: 700; line-height: 1; color: var(--accent); letter-spacing: 1px; font-variant-numeric: tabular-nums; text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 25%, transparent); }
+.gm-board .digits .dash { color: var(--gm-b-muted); font-size: 32px; }
+.gm-board .digits span.n { min-width: 1.3em; text-align: center; transition: color 0.25s; }
+.gm-board .digits span.n.flash { color: var(--gm-b-fg); }
+.gm-board .mid { text-align: center; }
+.gm-board .status { font-size: 12.5px; color: var(--gm-b-muted); letter-spacing: 0.3px; margin-top: 4px; }
+.gm-board .foot { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; border-top: 1px solid var(--gm-b-line); padding-top: 14px; margin-top: 6px; }
+.gm-board .foot:empty { display: none; }
+.gm-board .foot div { font-size: 12.5px; color: var(--gm-b-muted); }
+.gm-board .foot b { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--gm-b-fg); }
+.gm-board .wpbar { background: var(--gm-b-line); height: 8px; grid-column: 1 / -1; margin: 6px 0 0; }
+
+/* ------------------------------------------------------------- roster editor */
+.gm-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+.gm-ed { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-1); }
+.gm-ed .ed-h { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.gm-ed .ed-h img { width: 26px; height: 26px; object-fit: contain; }
+.gm-ed .ed-h .nm { font-size: 17px; font-weight: 700; flex: 1; }
+.gm-ed table td, .gm-ed table th { padding: 6px 8px; }
+.gm-ed td.st { width: 1%; }
+.gm-ed .hs { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: var(--surface-2); flex: none; }
+.gm-ed .tag { margin-left: 6px; }
+.gm-ed .tag.out { background: color-mix(in srgb, var(--bad) 12%, var(--surface)); color: var(--bad); }
+
+.gm-ed .sw { position: relative; width: 52px; height: 24px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; font-size: 11px; font-weight: 700; color: var(--muted); padding: 0; }
+.gm-ed .sw::after { content: "OUT"; position: absolute; right: 7px; top: 4px; }
+.gm-ed .sw::before { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--border-strong); transition: transform 0.15s; }
+.gm-ed .sw[aria-checked="true"] { background: color-mix(in srgb, var(--good) 14%, var(--surface)); border-color: color-mix(in srgb, var(--good) 40%, var(--surface)); color: var(--good); }
+.gm-ed .sw[aria-checked="true"]::after { content: "IN"; left: 8px; right: auto; }
+.gm-ed .sw[aria-checked="true"]::before { transform: translateX(27px); background: var(--good); }
+.gm-ed tr.out td:not(.st) { opacity: 0.45; }
+
+.gm-ed .mins { display: inline-flex; align-items: center; gap: 4px; }
+.gm-ed .mins input { width: 58px; text-align: right; padding: 4px 6px; }
+.gm-ed .mins input.locked { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); font-weight: 700; }
+.gm-ed .mins button { border: 0; background: none; cursor: pointer; color: var(--accent-ink); font-size: 15px; padding: 0 2px; visibility: hidden; }
+.gm-ed .mins input.locked + button { visibility: visible; }
+.gm-ed tfoot td { font-weight: 600; border-top: 1px solid var(--border-strong); border-bottom: 0; }
+.gm-ed .ed-f { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+.gm-ed .ed-f .btn { padding: 3px 10px; font-size: 12.5px; }
+.gm-ed .empty { padding: 40px 20px; }
+
+/* ------------------------------------------------------------- responsive */
+@media (max-width: 860px) {
+  .gm-edit-grid { grid-template-columns: 1fr; }
+  .gm-board { grid-template-columns: 1fr; text-align: center; padding: 18px; }
+  .gm-board .side, .gm-board .side.home { flex-direction: column; text-align: center; }
+  .gm-board .mid { order: 3; }
+  .gm-board .digits { justify-content: center; font-size: 44px; }
+  .sch-datebar .day { font-size: 22px; min-width: 0; }
+  .sch-g { grid-template-columns: 56px minmax(0, 1fr) 70px; padding: 10px 12px; gap: 10px; }
+  .sch-g .wpcol { grid-column: 2 / -1; }
+  .sch-g .t .rec { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-board .digits span.n, .gm-ed .sw::before { transition: none; }
+}

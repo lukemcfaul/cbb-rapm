@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor Time · college basketball player impact and projections</title>
+<meta name="description" content="Adjusted plus-minus (RAPM) for every D1 men's and women's college basketball player, with schedules, simulations, and editable score projections.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<script>
+/* Theme bootstrap — runs before first paint so there is no flash.
+ * Light is the default regardless of OS preference; 'dark' only when the
+ * user chose it via the header toggle (localStorage 'ft:theme', JSON). */
+(function () {
+  var t = 'light';
+  try { if (JSON.parse(localStorage.getItem('ft:theme')) === 'dark') t = 'dark'; } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t);
+  if (t === 'dark') {
+    document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1c1b19');
+  }
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e5671b'/%3E%3Cpath d='M2 16h28M16 2v28M6.2 6.2c5.5 5.5 5.5 14.1 0 19.6M25.8 6.2c-5.5 5.5-5.5 14.1 0 19.6' stroke='%2316181d' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

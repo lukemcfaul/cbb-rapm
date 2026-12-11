@@ -1,1 +1,1 @@
-FT.put("w/2027/odds",{});
+FT.put("w/2027/odds",{"401927839":{"spread":39.5,"total":121.5,"open":33.5,"book":"DraftKings"},"401923118":{"spread":-5.5,"total":135.5,"open":-5.5,"book":"DraftKings"},"401917747":{"spread":6.5,"total":143.5,"open":6.5,"book":"DraftKings"}});

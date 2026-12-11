@@ -162,12 +162,19 @@ function normCdf(z) { // Abramowitz–Stegun 7.1.26
   return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
 }
 
+/* the home team's home-court term in per-100 units (meta.hca_team from the
+   multi-season game-score fit; falls back to the league value, then the stint fit) */
+function hcaFor(C, k, homeId) {
+  const t = C.meta.hca_team && C.meta.hca_team[homeId];
+  return t != null ? t : (C.meta.hca100 != null ? C.meta.hca100 : k.hca);
+}
+
 function project(C, g) {
   const m = projModel(C);
   const k = C.meta.consts[m] || C.meta.consts.ridge;
   const H = strength(C, g.home), A = strength(C, g.away);
   if (H.nonD1 && A.nonD1) return null;
-  const bump = g.neutral ? 0 : k.hca / 2;
+  const bump = g.neutral ? 0 : hcaFor(C, k, g.home) / 2;
   const h100 = k.level + bump + H.O - A.D;
   const a100 = k.level - bump + A.O - H.D;
   const poss = H.pace * A.pace / C.lgPace;
@@ -186,7 +193,7 @@ function projectWithMinutes(C, g, minsHome, minsAway) {
     return { O, D, pace: C.tById.get(tid).pace || C.lgPace };
   };
   const H = side(g.home, minsHome), A = side(g.away, minsAway);
-  const bump = g.neutral ? 0 : k.hca / 2;
+  const bump = g.neutral ? 0 : hcaFor(C, k, g.home) / 2;
   const poss = H.pace * A.pace / C.lgPace;
   const hs = (k.level + bump + H.O - A.D) * poss / 100, as = (k.level - bump + A.O - H.D) * poss / 100;
   return { hs, as, margin: hs - as, wpHome: normCdf((hs - as) / C.meta.sd) };

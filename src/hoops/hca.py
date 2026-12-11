@@ -39,7 +39,10 @@ def default_seasons(rated: list[int], n: int = 4) -> list[int]:
     return list(range(last - n + 1, last + 1))
 
 
-def load_games(league: str, seasons: list[int]) -> tuple[pd.DataFrame, dict[int, set[int]]]:
+def load_games(league: str, seasons: list[int],
+               cutoff: str | None = None) -> tuple[pd.DataFrame, dict[int, set[int]]]:
+    """All final games for `seasons`. With `cutoff` (YYYY-MM-DD), the latest
+    season only keeps games before that date (used by the out-of-sample backtest)."""
     frames, d1 = [], {}
     for s in seasons:
         p = raw_dir(league) / f"schedule_{s}.parquet"
@@ -53,6 +56,10 @@ def load_games(league: str, seasons: list[int]) -> tuple[pd.DataFrame, dict[int,
         sc["season"] = s
         frames.append(sc)
     g = pd.concat(frames, ignore_index=True)
+    if cutoff:
+        last = max(seasons)
+        g = g[(g["season"] != last) | (g["date"].astype(str).str[:10] < cutoff)]
+        g = g.reset_index(drop=True)
     for c in ("home_id", "away_id", "home_score", "away_score"):
         g[c] = pd.to_numeric(g[c], errors="coerce")
     g = g.dropna(subset=["home_id", "away_id", "home_score", "away_score"])
@@ -92,8 +99,16 @@ def solve(X, y, pen):
     return np.linalg.solve(A, X.T @ y)
 
 
-def fit(league: str, seasons: list[int]) -> dict:
-    g, d1 = load_games(league, seasons)
+def team_hca100(res: dict, lg_pace: float) -> tuple[float, dict[int, float]]:
+    """Convert the fitted per-game home edges (points) to the projection's
+    per-100-possession scale at league pace: (league value, {team_id: value}).
+    These are what the game projections use as each home team's HCA term."""
+    lg = round(res["common"] * 100.0 / lg_pace, 2)
+    return lg, {int(t["id"]): round(t["hca"] * 100.0 / lg_pace, 2) for t in res["teams"]}
+
+
+def fit(league: str, seasons: list[int], cutoff: str | None = None) -> dict:
+    g, d1 = load_games(league, seasons, cutoff)
     X, ts_col, hca_col, pen0, hidx, common = design(g, d1)
     y = g["margin"].to_numpy(float)
 

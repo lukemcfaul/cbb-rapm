@@ -1,0 +1,40 @@
+import { lazy } from 'react';
+
+/* The sections of the site and the pages inside each. Page slugs are stable
+ * (legacy URLs keep working). Pages not in a section's nav (game, team, about)
+ * still belong to a section for the active-tab highlight. */
+export const SECTIONS = [
+  { key: 'today', name: 'Today', pages: [['today', 'Daily brief']] },
+  { key: 'predict', name: 'Predictions', pages: [['games', 'Schedule'], ['sims', 'Season sims'], ['bracket', 'Bracketology'], ['matchup', 'Matchup lab'], ['market', 'Model vs. market']] },
+  { key: 'teams', name: 'Teams & Scouting', pages: [['teams', 'Ratings'], ['conferences', 'Conferences'], ['styles', 'Style map'], ['stanford', 'Stanford'], ['homecourt', 'Home court']] },
+  { key: 'analytics', name: 'Players', pages: [['players', 'Ratings'], ['compare', 'Compare'], ['awards', 'Awards'], ['lineups', 'Lineups'], ['prospects', 'Prospects'], ['transfers', 'Transfers']] },
+  { key: 'about', name: 'About', pages: [['about', 'Methods']] },
+];
+const HIDDEN_SECTION = { game: 'predict', team: 'teams' };
+export function sectionOf(page) {
+  for (const s of SECTIONS) if (s.pages.some(p => p[0] === page)) return s.key;
+  return HIDDEN_SECTION[page] || 'today';
+}
+
+export const PAGES = {
+  today: lazy(() => import('./sections/today/Today.jsx')),
+  games: lazy(() => import('./sections/predict/Schedule.jsx')),
+  game: lazy(() => import('./sections/predict/Game.jsx')),
+  sims: lazy(() => import('./sections/predict/Sims.jsx')),
+  bracket: lazy(() => import('./sections/predict/Bracket.jsx')),
+  matchup: lazy(() => import('./sections/predict/Matchup.jsx')),
+  market: lazy(() => import('./sections/predict/Market.jsx')),
+  teams: lazy(() => import('./sections/teams/Teams.jsx')),
+  team: lazy(() => import('./sections/teams/Team.jsx')),
+  conferences: lazy(() => import('./sections/teams/Conferences.jsx')),
+  styles: lazy(() => import('./sections/teams/Styles.jsx')),
+  stanford: lazy(() => import('./sections/teams/Stanford.jsx')),
+  homecourt: lazy(() => import('./sections/teams/HomeCourt.jsx')),
+  players: lazy(() => import('./sections/analytics/Players.jsx')),
+  compare: lazy(() => import('./sections/analytics/Compare.jsx')),
+  awards: lazy(() => import('./sections/analytics/Awards.jsx')),
+  lineups: lazy(() => import('./sections/analytics/Lineups.jsx')),
+  prospects: lazy(() => import('./sections/analytics/Prospects.jsx')),
+  transfers: lazy(() => import('./sections/analytics/Transfers.jsx')),
+  about: lazy(() => import('./sections/About.jsx')),
+};

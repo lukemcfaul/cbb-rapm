@@ -1,0 +1,19 @@
+{
+  "name": "floor-time-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && rm -rf dist/data && cp -R ../site/data dist/data",
+    "check": "vite build --outDir .build-check && rm -rf .build-check",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.0",
+    "vite": "^7.2.0"
+  }
+}

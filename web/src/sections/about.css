@@ -1,0 +1,27 @@
+/* About — long-form methods reference (ab- prefix). Reading page: the TOC is a
+ * card of in-page anchors; headings get scroll-margin so the sticky header
+ * doesn't cover them; formulas sit in mono callouts that scroll sideways. */
+
+.ab-toc { margin: 16px 0 8px; }
+.ab-toc .ab-toc-t { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; font-weight: 650; }
+.ab-toc ol { columns: 2; column-gap: 32px; margin: 0; padding-left: 22px; }
+.ab-toc li { margin: 3px 0; break-inside: avoid; font-size: var(--fs-sm); }
+.ab-toc a { color: var(--accent-ink); text-decoration: none; }
+.ab-toc a:hover { text-decoration: underline; }
+@media (max-width: 640px) { .ab-toc ol { columns: 1; } }
+
+.ab-anchor { scroll-margin-top: 76px; }
+
+.ab-formula {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 14px; margin: 10px 0;
+  font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.7;
+  white-space: pre; overflow-x: auto; max-width: 72ch;
+}
+
+.ab-quote {
+  border-left: 3px solid var(--accent); background: var(--surface-2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px;
+  margin: 10px 0; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.6;
+  max-width: 72ch;
+}

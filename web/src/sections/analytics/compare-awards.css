@@ -1,0 +1,93 @@
+/* Compare (cp-) + Awards (aw-) — wave-3 pages. Tokens only; the one sanctioned
+ * non-token color is a team hex from the data (radar strokes, award bars). */
+
+/* ===== Compare ===== */
+
+/* aligned per-player column grids; --cp-cols set inline (2 or 3) */
+.cp-grid { display: grid; grid-template-columns: repeat(var(--cp-cols, 2), minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+@media (max-width: 760px) { .cp-grid { grid-template-columns: 1fr; } }
+
+.cp-col { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
+.cp-col table { width: 100%; }
+
+.cp-head { display: flex; align-items: flex-start; gap: 10px; }
+.cp-hs { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: var(--surface-2); flex: none; display: inline-block; }
+.cp-nm { font: inherit; font-weight: 650; font-size: var(--fs-lg); line-height: 1.2; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.cp-nm:hover { color: var(--accent-ink); }
+.cp-sub { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+.cp-sub a { color: inherit; }
+.cp-x { margin-left: auto; flex: none; background: none; border: 0; cursor: pointer; color: var(--muted); font-size: var(--fs-lg); line-height: 1; padding: 0 2px; }
+.cp-x:hover { color: var(--text); }
+
+/* stat strip (numbers outside a table must still align) */
+.cp-kv { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 8px; font-variant-numeric: tabular-nums; }
+.cp-kv b { display: block; font-weight: 650; font-size: var(--fs-md); }
+.cp-kv span { display: block; font-size: var(--fs-xs); color: var(--muted); }
+
+/* searchable picker */
+.cp-pick { position: relative; }
+.cp-drop { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; min-width: 280px; max-height: 320px; overflow: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-2); }
+.cp-opt { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 10px; background: none; border: 0;
+  border-bottom: 1px solid var(--border); cursor: pointer; font: inherit; font-size: var(--fs-sm); color: var(--text); text-align: left; }
+.cp-opt:last-child { border-bottom: 0; }
+.cp-opt:hover { background: var(--surface-2); }
+.cp-opt .cp-opt-sub { margin-left: auto; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+.cp-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 3px 8px; font-size: var(--fs-sm); font-weight: 550; }
+.cp-chip button { background: none; border: 0; cursor: pointer; color: var(--muted); padding: 0; font-size: var(--fs-md); line-height: 1; }
+.cp-chip button:hover { color: var(--text); }
+
+/* radar card */
+.cp-radar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin: 14px 0; }
+.cp-radar { display: block; width: 100%; max-width: 560px; margin: 0 auto; }
+.cp-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 6px; font-size: var(--fs-sm); }
+.cp-legend .cp-leg { display: inline-flex; align-items: center; gap: 7px; color: var(--text-2); }
+
+/* similar-player lists */
+.cp-sim { margin: 0; padding: 0; list-style: none; }
+.cp-sim li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
+.cp-sim li:last-child { border-bottom: 0; }
+.cp-sim .cp-sim-nm { font: inherit; font-weight: 550; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.cp-sim .cp-sim-nm:hover { color: var(--accent-ink); }
+.cp-sim .cp-sim-d { margin-left: auto; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cp-sim-h { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 12px 0 2px; font-weight: 650; }
+
+.cp-shot { max-width: 300px; }
+
+/* ===== Awards ===== */
+
+.aw-formula { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px 14px; margin: 12px 0; font-size: var(--fs-sm); color: var(--text-2); }
+.aw-formula code { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text); }
+
+/* award-score cell: printed number + magnitude bar in the team's color */
+.aw-barcell { min-width: 150px; }
+.aw-bar { display: inline-block; vertical-align: middle; width: 90px; height: 8px; margin-left: 8px;
+  background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.aw-bar i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.aw-score { font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* leader row: accent keyline + tag, nothing louder */
+tr.aw-lead td:first-child { box-shadow: inset 3px 0 var(--accent); }
+tr.aw-lead .nm { font-weight: 650; }
+
+/* All-America / conference card grids */
+.aw-teams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+@media (max-width: 760px) { .aw-teams { grid-template-columns: 1fr; } }
+.aw-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
+.aw-card h3 { margin: 0 0 6px; }
+.aw-card ol { margin: 0; padding: 0; list-style: none; }
+.aw-card li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
+.aw-card li:last-child { border-bottom: 0; }
+.aw-li-sub { color: var(--muted); font-size: var(--fs-xs); font-weight: 400; }
+.aw-card .aw-li-num { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--text-2); white-space: nowrap; }
+.aw-nm { font: inherit; font-weight: 550; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.aw-nm:hover { color: var(--accent-ink); }
+
+.aw-conf { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+.aw-conf .aw-card { padding: 10px 12px; }
+.aw-conf-name { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 650; margin-bottom: 6px; }
+.aw-conf .who { align-items: center; }
+
+.aw-hs { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: var(--surface-2); flex: none; display: inline-block; }

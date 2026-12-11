@@ -18,5 +18,10 @@ if __name__ == "__main__":
                     help="keep existing lineup files (the slowest export)")
     ap.add_argument("--season", type=int, action="append",
                     help="only re-export these seasons (default: all)")
+    ap.add_argument("--skip-sims", action="store_true",
+                    help="keep existing season-sim and market-eval files")
+    ap.add_argument("--n-sims", type=int, default=10_000,
+                    help="Monte Carlo simulations per league (default 10000)")
     a = ap.parse_args()
-    build_all(skip_lineups=a.skip_lineups, only=a.season)
+    build_all(skip_lineups=a.skip_lineups, only=a.season, skip_sims=a.skip_sims,
+              n_sims=a.n_sims)

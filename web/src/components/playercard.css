@@ -1,0 +1,28 @@
+/* Player-card modal (pl-) — promoted from sections/analytics in the wave-2
+ * cleanup so predict/teams pages can open the same card. Only the rules the
+ * card itself uses live here; player-table styles stay in analytics.css. */
+
+dialog.pl-dlg {
+  border: 0; border-radius: 12px; padding: 0; width: min(620px, 94vw); max-height: 88vh;
+  color: var(--text); background: var(--surface); box-shadow: var(--shadow-2);
+}
+/* theme-neutral scrim (black at alpha, not a palette color) */
+dialog.pl-dlg::backdrop { background: rgb(0 0 0 / 0.55); }
+
+.pl-md { padding: 22px 24px 24px; overflow-y: auto; max-height: 88vh; }
+.pl-md .pl-x { position: absolute; right: 14px; top: 10px; border: 0; background: none; font-size: 26px; cursor: pointer; color: var(--muted); }
+.pl-md-h { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.pl-md-h img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+.pl-md-h .pl-nm { font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.pl-md .pl-small { font-size: 13px; }
+.pl-md table { font-size: 13px; }
+.pl-md thead th { position: static; }
+.pl-md h3 { margin: 20px 0 8px; font-size: 15px; font-weight: 600; }
+.pl-md tr.pl-dim td { color: var(--muted); }
+
+/* stat strip inside the card */
+.pl-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); border: 1px solid var(--border); border-radius: var(--radius); margin: 10px 0; }
+.pl-kv > div { padding: 8px 12px; border-right: 1px solid var(--border); }
+.pl-kv > div:last-child { border-right: 0; }
+.pl-kv b { display: block; font-size: 20px; font-weight: 700; line-height: 1.15; }
+.pl-kv span { font-size: 12px; color: var(--muted); }

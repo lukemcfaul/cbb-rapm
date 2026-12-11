@@ -1,0 +1,96 @@
+/* Design tokens — the single source of truth for color, type, and shape.
+ * Components reference only these variables; the design team tunes values here.
+ *
+ * THEME MECHANISM (wave 3): the site is LIGHT BY DEFAULT. The light palette
+ * lives on bare :root; the dark palette applies only under
+ * :root[data-theme="dark"]. The attribute is set pre-paint by an inline
+ * script in index.html (localStorage key 'ft:theme') and kept in sync by the
+ * Header theme toggle. There is deliberately no OS-preference media query —
+ * the explicit attribute is the single mechanism.
+ *
+ * Palette notes (see docs/STYLE.md):
+ * - Light theme is bright and airy: near-white page, pure-white surfaces,
+ *   crisp cool-neutral borders. Dark theme keeps the warm "courtside"
+ *   charcoal identity and is opt-in.
+ * - --good/--bad are validated as a pair for color-vision-deficiency
+ *   separation (protan/deutan ΔE ≥ 8, dataviz validator) and ≥ 4.5:1 text
+ *   contrast on --surface in both themes. Always pair them with a sign or
+ *   label — never color alone.
+ * - --chart-h/--chart-a are deliberate near-neutrals (fallback home/away bar
+ *   colors) separated by lightness, not hue.
+ */
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --bg: #fcfcfd;
+  --surface: #ffffff;
+  --surface-2: #f4f5f7;
+  --border: #e4e6eb;
+  --border-strong: #c9cdd5;
+
+  /* text */
+  --text: #16181d;
+  --text-2: #4b5160;
+  --muted: #697080;
+
+  /* brand + semantics */
+  --accent: #e5671b;        /* graphic uses: keylines, arrows, bars — not body text */
+  --accent-ink: #a8450a;    /* text-grade accent: links, hovers (6.0:1 on white) */
+  --accent-soft: #ffefe3;   /* tinted fill behind accent-ink text; hero/stat surfaces */
+  --good: #0a5c31;
+  --bad: #cc2e5a;
+  --warn: #8a5e06;
+  --chart-h: #45515e;       /* home fallback (strong) */
+  --chart-a: #a9b2bd;       /* away fallback (recessive) */
+
+  /* type */
+  --font-sans: 'Geist', 'Inter', -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', var(--font-sans);
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* type scale (additive — reference from section CSS instead of raw px) */
+  --fs-xs: 11.5px;   /* table headers, tags, fine print */
+  --fs-sm: 13px;     /* notes, counts, secondary rows */
+  --fs-md: 13.5px;   /* table body, dense controls */
+  --fs-base: 15px;   /* body copy */
+  --fs-lg: 17px;     /* ledes, emphasized copy */
+  --fs-xl: 22px;     /* h2 (display face) */
+  --fs-2xl: 32px;    /* h1 (display face) */
+
+  /* shape + depth */
+  --radius: 8px;
+  --radius-sm: 6px;
+  --shadow-1: 0 1px 2px rgb(22 24 29 / 0.05);
+  --shadow-2: 0 4px 18px rgb(22 24 29 / 0.09);
+
+  --page-max: 1200px;
+}
+
+/* Opt-in dark theme — warm courtside charcoal, lightly retuned (less muddy:
+ * slightly deeper bg, cleaner surface steps, brighter secondary ink). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #131211;
+  --surface: #1c1b19;
+  --surface-2: #262420;
+  --border: #312e29;
+  --border-strong: #48443c;
+
+  --text: #f0ede7;
+  --text-2: #b9b3a9;
+  --muted: #97918a;
+
+  --accent: #f0772b;
+  --accent-ink: #ff9a57;   /* 8.2:1 on --surface */
+  --accent-soft: #3a2412;
+  --good: #4cc383;
+  --bad: #e25d78;
+  --warn: #d9a13f;
+  --chart-h: #9aa7b8;      /* home fallback (strong = lighter on dark) */
+  --chart-a: #4b5563;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-2: 0 4px 18px rgb(0 0 0 / 0.55);
+}

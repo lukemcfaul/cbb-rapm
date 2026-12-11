@@ -15,8 +15,11 @@ on-court slots summing to 200 minutes:
     possessions  = pace_home * pace_away / league_pace
     score        = pts/100 * possessions / 100
 
-L is the league scoring level and HCA the home-court offensive bump, both taken
-from the O/D model fit. Win probability treats the final margin as normal around
+L is the league scoring level from the O/D model fit. HCA is the HOME TEAM's
+home-court edge from the multi-season game-score regression in hoops.hca,
+converted to per-100 units (hca.team_hca100); callers pass the home team's value
+per game and fall back to the league value (or the O/D fit's home coefficient if
+no hca table exists). Win probability treats the final margin as normal around
 the projected margin with the backtested residual SD.
 """
 from __future__ import annotations

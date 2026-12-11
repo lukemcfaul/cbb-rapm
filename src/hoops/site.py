@@ -10,6 +10,8 @@ module only writes its data, one folder per league-season:
     site/data/<w|m>/<season>/box/<id>.js   one team's per-game minutes and points
     site/data/<w|m>/<season>/trends.js     first/second-half refits
     site/data/<w|m>/<season>/lineups.js    2- to 5-player combinations
+    site/data/<w|m>/<season>/sim.js        Monte Carlo season simulations (current season; hoops.sim)
+    site/data/<w|m>/<season>/marketeval.js model vs. betting market (current season; hoops.marketeval)
     site/data/<w|m>/history.js             each player's rating in every season
     site/data/index.js                     which seasons exist
 
@@ -33,6 +35,7 @@ import pandas as pd
 
 from . import profile as PR
 from . import project as P
+from . import rates as RT
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
@@ -124,8 +127,9 @@ def export_players(league, season, cfg, pbox, outdir, ex=None):
             + [f"{k}_{m}" for m in models for k in ("o", "d", "r")]
             + ["margin"] + DECOMP)
     xnum = {"wa": 2, "sfga": 0, "sq": 1, "sm": 1, "rim": 0, "mid": 0, "thr": 0, "ht": 0, "pro": 1, "prk": 0, "boxr": 1,
-            **{c: 2 for c in PR.SKILL_COLS}}
-    xcols = [c for c in ["wa", *PR.SKILL_COLS, "sfga", "sq", "sm", "rim", "mid", "thr", "ht", "cls", "arch", "pro", "prk", "boxr"]
+            **{c: 2 for c in PR.SKILL_COLS},
+            **{c: 1 for c in RT.RATE_COLS}, **{c: 0 for c in RT.PCT_COLS}}
+    xcols = [c for c in ["wa", *PR.SKILL_COLS, *RT.EXPORT_COLS, "sfga", "sq", "sm", "rim", "mid", "thr", "ht", "cls", "arch", "pro", "prk", "boxr"]
              if ex is not None and c in ex.columns]
     cols += xcols
     rows = []
@@ -360,16 +364,18 @@ def export_shots(league, season, chart, ratings, pbox, outdir):
 def export_odds(league, season, sched, outdir, latest):
     """Lines for upcoming games (current season only). Keeps the old file if ESPN is unreachable."""
     if not latest:
-        return
+        return None
     from . import odds
     try:
         o = odds.upcoming(league, sched)
         _write(outdir / "odds.js", f"{LEAGUES[league]}/{season}/odds", o)
         print(f"[site] {league} odds: {len(o)} upcoming games with a line")
+        return o
     except Exception as e:  # noqa: BLE001
         print(f"[site] {league} odds not updated: {type(e).__name__}")
         if not (outdir / "odds.js").exists():
             _write(outdir / "odds.js", f"{LEAGUES[league]}/{season}/odds", {})
+        return None
 
 
 def export_box(league, season, pbox, d1, outdir):
@@ -470,6 +476,15 @@ def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir, in
     for m, c in val.get("non_d1", {}).items():
         consts[m] = {"level": round(c["intercept_od"] + c["hca_od"] / 2, 2), "hca": round(c["hca_od"], 2),
                      "nd1_o": round(c["orapm"], 2), "nd1_d": round(c["drapm"], 2)}
+    # per-team home court (hoops.hca game-score fit) on the per-100 scale the
+    # projection uses: home pts/100 get +hca_team[home]/2, away -hca_team[home]/2.
+    # Absent (no hca.json yet), the front end falls back to consts[m].hca.
+    hca100, hca_team = None, None
+    hca_path = cfg.PROCESSED_DIR / "hca.json"
+    if hca_path.exists():
+        from . import hca as hca_mod
+        lg100, team100 = hca_mod.team_hca100(json.loads(hca_path.read_text()), lg_pace)
+        hca100, hca_team = lg100, {str(t): v for t, v in team100.items()}
     lr = val.get("lineups", {})
     fin = sched[sched["status_type_name"] == "STATUS_FINAL"]
     coverage = None
@@ -481,6 +496,7 @@ def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir, in
         "models": [{"key": m, "label": MODEL_LABELS[m]} for m in models],
         "proj_model": proj_model,
         "prior_weight": __import__("hoops.prior", fromlist=["DECAY"]).DECAY[league] if "prior" in models else None, "consts": consts, "sd": round(sd, 2), "lg_pace": round(lg_pace, 2),
+        "hca100": hca100, "hca_team": hca_team,
         "periods": 4 if league == "wbb" else 2,
         "coverage": coverage,
         "profile": info or {},
@@ -504,12 +520,26 @@ def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir, in
     _write(outdir / "meta.js", f"{LEAGUES[league]}/{season}/meta", payload)
 
 
-def build_all(skip_lineups: bool = False, only: list[int] | None = None) -> None:
+def build_all(skip_lineups: bool = False, only: list[int] | None = None,
+              skip_sims: bool = False, n_sims: int = 10_000) -> None:
     """Export every league-season (or just the seasons in `only`, keeping the
     other seasons' files as they are). History and the index always cover all."""
     DATA.mkdir(parents=True, exist_ok=True)
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     index = {}
+    # team-specific home court (pooled over every season with a schedule) comes
+    # first: export_meta, hoops.sim and the projections all read the fresh table
+    from . import hca
+    for league, code in LEAGUES.items():
+        cfg, _ = league_ctx(league)
+        try:
+            res = hca.fit(league, hca.default_seasons(seasons_for(league)))
+            _write(DATA / code / "hca.js", f"{code}/hca", res)
+            cfg.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+            (cfg.PROCESSED_DIR / "hca.json").write_text(json.dumps(res, indent=1))
+            print(f"[site] {league} home court: league {res['common']} pts over {res['games']} games")
+        except Exception as e:  # noqa: BLE001
+            print(f"[site] {league} home court skipped: {e}")
     for league, code in LEAGUES.items():
         cfg, io = league_ctx(league)
         seasons = seasons_for(league)
@@ -533,7 +563,7 @@ def build_all(skip_lineups: bool = False, only: list[int] | None = None) -> None
                 d1_ = io.d1_team_ids(paths)
                 pace_, lgp_ = P.pace_table(tbox, d1_)
                 ex, info, chart, team_shots, _ = PR.build(league, season, cfg, io, pbox, tbox, sched, ridge, proj,
-                                                          _margin_sd(cfg, season), pace_, lgp_)
+                                                          _margin_sd(cfg, season), pace_, lgp_, stints=stints)
                 prof = (ex, info, team_shots)
             except Exception as e:  # noqa: BLE001
                 print(f"[site] player profiles skipped: {e}")
@@ -547,7 +577,33 @@ def build_all(skip_lineups: bool = False, only: list[int] | None = None) -> None
             except Exception:  # noqa: BLE001
                 pass
             export_schedule(league, season, sched, d1, outdir, lines)
-            export_odds(league, season, sched, outdir, latest=season == seasons[-1])
+            cur_odds = export_odds(league, season, sched, outdir, latest=season == seasons[-1])
+            if season == seasons[-1] and not skip_sims:
+                mi = None
+                try:  # Monte Carlo season simulations (sim.js)
+                    from . import sim as hsim
+                    mi = hsim.export_sim(league, season, cfg, io, pbox, tbox, sched, outdir,
+                                         n_sims=n_sims)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[site] {league} season sims skipped: {e}")
+                try:  # model vs. betting market (marketeval.js)
+                    from . import marketeval as hmarket
+                    hmarket.export_marketeval(league, season, cfg, io, pbox, tbox, sched,
+                                              outdir, odds=cur_odds, mi=mi)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[site] {league} market eval skipped: {e}")
+                try:  # projected NCAA field + bracket simulation (bracket.js)
+                    from . import bracket as hbracket
+                    hbracket.export_bracket(league, season, cfg, io, pbox, tbox, sched,
+                                            outdir, n_sims=n_sims, mi=mi)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[site] {league} bracketology skipped: {e}")
+                try:  # nightly recap: performances + surprises (brief.js)
+                    from . import brief as hbrief
+                    hbrief.export_brief(league, season, cfg, io, pbox, tbox, sched,
+                                        outdir, mi=mi)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[site] {league} daily brief skipped: {e}")
             export_box(league, season, pbox, d1, outdir)
             export_trends(league, season, cfg, outdir)
             if not skip_lineups or not (outdir / "lineups.js").exists():
@@ -564,15 +620,6 @@ def build_all(skip_lineups: bool = False, only: list[int] | None = None) -> None
             lr = json.loads(cfg.SeasonPaths(season).lineup_report.read_text())
             if lr.get("n_games") and lr.get("n_excluded", 0) / lr["n_games"] > 0.2:
                 partial.setdefault(code, []).append(season)
-    # team-specific home court, pooled over every season with a schedule
-    from . import hca
-    for league, code in LEAGUES.items():
-        try:
-            res = hca.fit(league, hca.default_seasons(index[code]))
-            _write(DATA / code / "hca.js", f"{code}/hca", res)
-            print(f"[site] {league} home court: league {res['common']} pts over {res['games']} games")
-        except Exception as e:  # noqa: BLE001
-            print(f"[site] {league} home court skipped: {e}")
     _write(DATA / "index.js", "index", {"seasons": index, "updated": updated, "partial": partial,
                                         "transfers": {"w": [2026]}})
     print(f"[site] wrote {DATA.relative_to(ROOT)}")

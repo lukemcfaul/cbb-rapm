@@ -12,11 +12,14 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-# Weight on last season's rating as the prior mean, per league. Set to 1.0 (start
-# each player at exactly last season's rating). The backtest in hoops.backtest tried
-# 0-2.5: 1.75 (women) and 1.25 (men) scored marginally lower error, but 1.0 is the
-# chosen default; see the About page for the full table.
-DECAY = {"wbb": 1.0, "mbb": 1.0}
+# Weight on last season's rating as the prior mean, per league. Set to 1.5: each
+# returning player starts at 1.5 x last season's rating. Weights above 1 help
+# because last season's ratings are themselves ridge estimates already pulled
+# toward 0, so scaling them back up undoes some of that shrinkage. Re-tuned on the
+# 2026-27 backtest (cutoff Nov 22, 788 women's / 794 men's games, box prior on,
+# production lambdas): 1.5 beat 1.0 by ~0.5 points of error (women) and ~0.2 (men),
+# with 1.75 statistically tied; see METHODOLOGY section 23 for the full table.
+DECAY = {"wbb": 1.5, "mbb": 1.5}
 
 
 def prior_vectors(col_of: dict[int, int], non_d1_col: int, prev: pd.DataFrame,

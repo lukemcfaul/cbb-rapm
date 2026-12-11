@@ -2,7 +2,8 @@
 
 Refit the ratings on games before a cutoff date, then project every later D1-vs-D1
 game with the same recipe the site uses (pre-cutoff average minutes of the players
-who dressed, scaled to 200; pre-cutoff pace) and compare with the real margins.
+who dressed, scaled to 200; pre-cutoff pace; the team home-court table from
+hoops.hca, itself refit on pre-cutoff games only) and compare with the real margins.
 
     python -m hoops.backtest --league wbb --season 2027 --cutoff 2026-11-24
 
@@ -17,10 +18,12 @@ import json
 import numpy as np
 import pandas as pd
 
+from . import hca as hca_mod
 from . import prior as hprior
 from . import project as P
 
 DECAYS = [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
+N_HCA_SEASONS = 4  # seasons of schedules behind the team home-court table
 
 
 def run(league: str, season: int, cutoff: str, decays=DECAYS, variants=None) -> dict:
@@ -66,14 +69,37 @@ def run(league: str, season: int, cutoff: str, decays=DECAYS, variants=None) -> 
         sc = pd.read_parquet(sched_path, columns=["game_id", "neutral_site"])
         neutral = dict(zip(sc["game_id"].astype(int), sc["neutral_site"].fillna(False).astype(bool)))
 
-    out = {"cutoff": cutoff, "train_games": len(train_games), "variants": {}}
+    # team home-court table, fit on games strictly before the cutoff (the site's
+    # projections use the same table from hoops.hca, converted to per-100 units)
+    team_hca, lg_hca100 = {}, None
+    try:
+        hres = hca_mod.fit(league, list(range(season - N_HCA_SEASONS + 1, season + 1)),
+                           cutoff=cutoff)
+        lg_hca100, team_hca = hca_mod.team_hca100(hres, lg_pace)
+    except Exception as e:  # noqa: BLE001 - fall back to the stint-fit HCA
+        print(f"[backtest] team hca skipped ({e}); using the stint-fit HCA")
+
+    out = {"cutoff": cutoff, "train_games": len(train_games),
+           "hca": {"mode": "team" if team_hca else "stint", "lg_per100": lg_hca100},
+           "variants": {}}
     if variants is None:
-        variants = [("ridge" if d == 0.0 else f"prior_{d}", d, None, 0.0)
-                    for d in (decays if prev is not None else [0.0])]
+        d0 = hprior.DECAY[league]
+        variants = [("ridge", 0.0, None, 0.0)]
+        if prev is not None:
+            variants += [(f"prior_{d}", d, None, 0.0) for d in dict.fromkeys([1.0, d0])]
+            # "plain": the box fit reuses the plain prior's cross-validated lambdas,
+            # exactly as run.py fits the published ratings
+            variants += [(f"prior_{d0}+box", d0, "new", 0.0, "plain")]
+        if decays is not DECAYS:  # explicit grid overrides the default short list
+            variants = [("ridge" if d == 0.0 else f"prior_{d}", d, None, 0.0)
+                        for d in (decays if prev is not None else [0.0])]
     box_cache = {}
+    plain_lam = {}  # decay -> the plain prior fit's cross-validated lambdas
     for v in variants:
         key, decay, box_mode, blend = v[:4]
         lam = v[4] if len(v) > 4 else (None, None)
+        if lam == "plain":
+            lam = plain_lam.get(decay, (None, None))
         box_scale = v[5] if len(v) > 5 else 1.0
         # lambda is re-chosen by cross-validation on the training games for every
         # variant, the same way run.py fits the published ratings
@@ -96,6 +122,8 @@ def run(league: str, season: int, cutoff: str, decays=DECAYS, variants=None) -> 
         else:
             c = hprior.fit_prior_models(rapm, tr, col_of, non_d1_col, prev, lam[0], lam[1], decay=decay,
                                         verbose=False, box=box, box_blend=blend)
+        if decay and not box_mode:
+            plain_lam[decay] = (c["lam_margin"], c["lam_od"])
         o = {a: float(c["orapm"][i]) for a, i in col_of.items()}
         d = {a: float(c["drapm"][i]) for a, i in col_of.items()}
         hca = c["hca_od"]
@@ -108,7 +136,8 @@ def run(league: str, season: int, cutoff: str, decays=DECAYS, variants=None) -> 
                 continue
             hm = P.allocate_minutes({p: mpg.get(p, 5.0) for p in hp})
             am = P.allocate_minutes({p: mpg.get(p, 5.0) for p in ap})
-            hs, as_ = P.project(hm, am, o, d, pace[h], pace[a], lg_pace, level, hca,
+            hca_g = team_hca.get(h, lg_hca100) if lg_hca100 is not None else hca
+            hs, as_ = P.project(hm, am, o, d, pace[h], pace[a], lg_pace, level, hca_g,
                                 neutral=neutral.get(g, False))
             preds.append(hs - as_)
             acts.append(float(r.team_score - r.opponent_team_score))

@@ -17,6 +17,7 @@ import pandas as pd
 from . import archetypes as A
 from . import boxprior as BP
 from . import project as P
+from . import rates as RT
 from . import shots as SH
 from . import skills as SK
 from . import value as V
@@ -79,7 +80,8 @@ def _ordinal(n: int) -> str:
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
-def build(league, season, cfg, io, pbox, tbox, sched, ratings, proj_ratings, sd, pace, lg_pace):
+def build(league, season, cfg, io, pbox, tbox, sched, ratings, proj_ratings, sd, pace, lg_pace,
+          stints=None):
     """ratings: ridge frame indexed by athlete_id. proj_ratings: the projection model's
     frame (prior if it exists). sd: game-margin spread, for points per win."""
     paths = cfg.SeasonPaths(season)
@@ -101,6 +103,18 @@ def build(league, season, cfg, io, pbox, tbox, sched, ratings, proj_ratings, sd,
         sk = pd.read_parquet(sk_path).set_index("athlete_id")
         for c in SKILL_COLS:
             ex[c] = sk[c].reindex(ex.index)
+
+    # ---- on-floor rates (observed, non-RAPM skills; see rates.py)
+    try:
+        if stints is None:
+            stints = pd.read_parquet(paths.stints)
+        if all(c in stints.columns for c in ("home_fga", "home_efgm", "home_oreb")):
+            rt, rinfo = RT.compute(pbox, stints, tbox)
+            for c in RT.EXPORT_COLS:
+                ex[c] = rt[c].reindex(ex.index)
+            info["rates"] = rinfo
+    except Exception as e:  # noqa: BLE001
+        print(f"[profile] rates skipped: {e}")
 
     # ---- shots
     shots = chart = None

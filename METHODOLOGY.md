@@ -584,12 +584,14 @@ This appears as "Ridge + last-season prior" and is the default for projections i
 any season that has a previous season to draw on.
 
 The prior weight (how much of last season's rating each player starts from) is set to
-**1.0** in both leagues: each returning player starts at exactly last season's rating.
-The backtest in section 17 tried weights from 0 to 2.5, with the ridge penalty
-re-chosen by cross-validation for each. Weights of 1.75 (women) and 1.25 (men) scored
-slightly lower error (by 0.5 and 0.03 points); weights above 1 can help because last
-season's ratings are themselves ridge estimates, already pulled toward 0. 1.0 was kept
-as the simpler, more conservative default.
+**1.5** in both leagues: each returning player starts at 1.5 × last season's rating.
+Weights above 1 help because last season's ratings are themselves ridge estimates,
+already pulled toward 0, so scaling them back up undoes some of that shrinkage. The
+weight was originally set to 1.0 as the conservative default; it was re-tuned in
+December 2026 on a larger out-of-sample window (section 23), where 1.5 beat 1.0 by
+about 0.4 points of error for women and 0.1 for men (with the per-team home-court
+layer in place; see the shipped backtest table), with 1.75 statistically tied.
+The ridge penalty is re-chosen by cross-validation at the chosen weight.
 
 ### Box-score prior for newcomers
 
@@ -608,14 +610,17 @@ The fit explains about half of last season's women's offensive ratings (R² 0.54
 for defense) and less for men (0.37 / 0.17), which is typical: box scores capture
 offense better than defense. The penalty for the final fit stays at the value
 cross-validation chose without the box prior (re-choosing it picks a heavier penalty
-that forecasts worse). Backtest, 2026–27 games after Nov 22:
+that forecasts worse). Original backtest at prior weight 1.0, 2026–27 games after
+Nov 22 (first run of the season; the current numbers are in section 23):
 
 | League | Last season × 1 | + box-score prior for newcomers |
 |---|---|---|
 | Women | 11.14 pts avg miss, 74% winners | **10.97**, 75% |
 | Men | 10.22, 70% | **10.12**, 69% |
 
-By mid-season it stops mattering (men's 2025–26 from Jan 15: 9.29 either way), since
+At the re-tuned prior weight of 1.5 the box prior still helps the men (10.22 → 10.14)
+and is neutral for the women (10.83 either way), so it stays on in both leagues. By
+mid-season it stops mattering (men's 2025–26 from Jan 15: 9.29 either way), since
 newcomers have their own data by then.
 
 ## 17. Game projections
@@ -630,37 +635,37 @@ newcomers have their own data by then.
    around them. Every player starts as playing; only the user marks someone out.
 2. **Team strength.** Offense O = Σ ORAPM·min/40, defense D = Σ DRAPM·min/40, which is
    exactly the expected value of the regression's five-player sums over the game.
-3. **Scoring level.** Points per 100 = L ± HCA/2 + O_own − D_opp, where L and HCA come
-   from the offense/defense regression's intercept and home-court column. Neutral-site
-   games get no HCA. Non-D1 opponents use the model's shared non-D1 column for all
-   five slots.
+3. **Scoring level.** Points per 100 = L ± HCA/2 + O_own − D_opp, where L comes from
+   the offense/defense regression's intercept (plus half the regression's home-court
+   column, so neutral games sit at the league scoring level). HCA is the **home
+   team's own** home-court edge from the multi-season game-score regression of
+   section 18, converted to per-100 units at league pace (a team's per-game edge in
+   points × 100 ÷ league pace); teams without an estimate get the league value.
+   Neutral-site games get no HCA. Non-D1 opponents use the model's shared non-D1
+   column for all five slots.
 4. **Pace.** Each team's possessions per game, regressed toward the league average
    with 5 pseudo-games; game possessions = pace_home × pace_away ÷ league pace.
 5. **Win probability.** Normal around the projected margin, with the standard
    deviation of the backtest residuals.
 
-**Backtest** (`src/hoops/backtest.py`): refit on games before a cutoff, project every
-later D1-vs-D1 game using pre-cutoff average minutes for the players who dressed,
-compare with the real margin. Results for 2026–27 (cutoff Nov 22, 2026; avg miss is
-mean absolute error of the margin, in points):
+**Backtest** (`src/hoops/backtest.py`): refit on games before a cutoff — the player
+ratings *and* the team home-court table, both from pre-cutoff games only — then
+project every later D1-vs-D1 game using pre-cutoff average minutes for the players
+who dressed, and compare with the real margin. Results for 2026–27 (cutoff Nov 22,
+2026; 788 women's and 794 men's games through Dec 9; avg miss is mean absolute error
+of the margin, in points):
 
-| Prior weight | Women: avg miss | Women: winner | Men: avg miss | Men: winner |
+| Configuration | Women: avg miss | Women: winner | Men: avg miss | Men: winner |
 |---|---|---|---|---|
-| 0 (this season only) | 12.08 | 71% | 10.67 | 68% |
-| 0.25 | 11.72 | 73% | 10.50 | 69% |
-| 0.5 | 11.87 | 71% | 10.38 | 68% |
-| 0.75 | 11.46 | 73% | 10.28 | 68% |
-| 1.0 | 11.14 | 74% | 10.22 | 70% |
-| 1.25 | 10.89 | 77% | **10.19** | 70% |
-| 1.5 | 10.71 | 77% | 10.20 | 70% |
-| 1.75 | **10.63** | 77% | | |
-| 2.0 | 10.66 | 77% | | |
-| 2.5 | 11.03 | 78% | | |
+| Ridge (this season only) | 12.14 | 74% | 10.89 | 70% |
+| Prior × 1.0 | 11.19 | 76% | 10.29 | 70% |
+| Prior × 1.5 | 10.83 | 77% | 10.22 | 69% |
+| Prior × 1.5 + box prior (the site's model) | **10.83** | **77%** | **10.14** | **70%** |
 
-(560 women's and 534 men's games. Men's errors were flat past 1.25, so the grid
-stopped at 1.5.)
-
-A slope near 1 means projected spreads are the right size; no extra scaling is applied.
+A slope near 1 means projected spreads are the right size; no extra scaling is
+applied. The full December 2026 experiment grid — prior weights 1.0–2.0, recency
+weighting, garbage-time dampening, team vs. league home court, minutes projections,
+rest, ensembles — is in section 23.
 
 ## 18. Team-specific home-court advantage
 
@@ -673,11 +678,21 @@ so being good everywhere doesn't read as a home edge; each team gets one deviati
 shared across the four seasons, shrunk toward 0 with a ridge penalty chosen by
 cross-validation (80 games' worth for women, 160 for men). Margins are capped at ±40.
 
-League home edge: 3.0 points (women), 3.4 (men). After shrinkage the spread between
-teams is small (±0.6 women, ±0.3 men) because a single game's margin varies by about
-±10 points, so even ~55 home games measure a team's edge only to within about ±1.4.
-The unshrunk numbers range from about −6 to +11 and are mostly noise. Projections
-still use the league-average edge.
+League home edge: 3.0 points (women), 3.3 (men). After shrinkage the spread between
+teams is modest (standard deviation ±0.6 women, ±0.3 men) because a single game's
+margin varies by about ±10 points, so even ~55 home games measure a team's edge only
+to within about ±1.4. The unshrunk numbers range from about −6 to +11 and are mostly
+noise.
+
+Since December 2026 the game projections use this table as their home-court term:
+each home team gets **its own** pooled-and-shrunk edge, converted to per-100 units at
+league pace (`hca.team_hca100`), instead of the stint regression's home-offense
+coefficient. Two things changed at once there, and both helped on the backtest
+(section 23): the *size* of the league edge (the stint fit's home coefficient implied
+about 4.5 points per game early in 2026–27, while four seasons of final scores say
+3.0–3.4 — scaling it down was worth ~0.1–0.2 points of error on its own), and the
+*team-specific* deviations (worth a little more on top). In the backtest the table is
+refit using only pre-cutoff games, so the published numbers stay out of sample.
 
 ## 19. Wins added
 
@@ -751,6 +766,67 @@ before each week and compares projections with the line and the result. Summary
 Nov 2025 14.95 / 10.10, Feb 2026 9.44 / 9.42. Betting rules built on model-versus-line
 disagreement (thresholds of 3–5 points, ridge and lasso agreement, spread caps,
 searched bounds) won 47–53% out of sample, so no edge is claimed.
+
+## 23. Projection update, December 2026: what was tested and what shipped
+
+**Code:** `src/hoops/prior.py` (DECAY), `src/hoops/hca.py` (`team_hca100`, cutoff
+refits), `src/hoops/backtest.py`, `src/hoops/sim.py`, `web/src/model/project.js`
+
+Everything below was graded on one fixed out-of-sample harness: fit on games before
+**Nov 22, 2026**, project every later D1-vs-D1 game (**788 women's, 794 men's**,
+through Dec 9) with the dressed players at pre-cutoff average minutes, and score the
+projected margin against the real one. Levers were tested independently against the
+then-production model (prior weight 1.0 + box prior, league-wide stint-fit HCA), then
+in combination. "Avg miss" is mean absolute error in points; the brackets on adopted
+rows are 95% paired-bootstrap intervals on the change in avg miss.
+
+| Lever | Women avg miss | Men avg miss | Women winner | Men winner | Verdict |
+|---|---|---|---|---|---|
+| Baseline (prior × 1.0 + box, league HCA) | 11.53 | 10.38 | 75.4% | 68.6% | — |
+| Prior weight 1.25 | 11.22 | 10.32 | 75.4% | 69.3% | better |
+| Prior weight 1.5 | 11.05 [−0.69, −0.27] | 10.31 | 76.3% | 68.5% | **adopted (with box, below)** |
+| Prior weight 1.75 | 11.05 | 10.22 | 76.7% | 69.4% | tied with 1.5; 1.5 kept (slope nearer 1) |
+| Prior weight 2.0 | 11.17 | 10.30 | 77.3% | 68.4% | past the optimum |
+| Recency: stint half-life 21 days | 11.39 | 10.37 | 75.4% | 69.1% | redundant once the prior weight is re-tuned |
+| Recency: half-life 35 days | 11.33 | 10.45 | 75.4% | 68.8% | rejected (hurts men) |
+| Garbage dampening: games > 25 pts down-weighted | 11.57 | 10.41 | 75.3% | 69.5% | rejected |
+| HCA scaled × 0.7 (league-wide) | 11.37 | 10.32 | 75.5% | 69.1% | superseded by the games-based table |
+| Team HCA, stint-scaled × 0.7 | 11.33 | 10.30 | 75.5% | 69.4% | superseded (tuned constant) |
+| Team HCA, games-based (section 18) | 11.38 | 10.37 | 76.3% | 69.7% | **adopted** (no tuned constant; best winner %) |
+| Minutes: last-5-game form instead of season MPG | 11.53 | 10.37 | 75.4% | 68.8% | rejected (no effect) |
+| Rest: +0.4 pts per rest-day difference (cap 4) | 11.53 | 10.39 | 75.0% | 68.6% | rejected |
+| Ensemble: 0.8 prior + 0.2 plain ridge | 11.60 | 10.44 | 75.0% | 68.1% | rejected (ridge only adds noise early) |
+| Per-game SD ∝ √possessions (win-prob log-loss) | 0.4762 → 0.4763 | 0.5603 → 0.5601 | — | — | rejected (no calibration gain) |
+| **Adopted combination: prior × 1.5 + box, team HCA** | **10.83** | **10.14** | **77.3%** | **69.6%** | −0.70 w / −0.24 m vs. baseline |
+
+Notes on the adopted pieces:
+
+- **Prior weight 1.5** (both leagues, `prior.DECAY`). Last season's ratings are ridge
+  estimates already shrunk toward 0; starting returners at 1.5× undoes some of that.
+  1.75 scored the same on this window; 1.5 was kept as the weight whose calibration
+  slope sits closest to 1 (1.02 women / 0.96 men) and the gentler leaderboard prior.
+  The box-score prior for newcomers stays on (men 10.22 → 10.14; women neutral), fit
+  at the plain prior's cross-validated penalty exactly as `run.py` does.
+- **Team home court** (section 18). The projection's HCA term is now the home team's
+  own pooled-and-shrunk edge from four seasons of final scores, per-100 at league
+  pace, league value for unlisted teams, none at neutral sites. This both corrects
+  the size of the early-season stint-fit home coefficient (≈4.5 pts implied vs.
+  3.0–3.4 observed) and adds the per-team deviations. The backtest refits this table
+  on pre-cutoff games only.
+- The win-probability SD comes from the same backtest's residuals as before
+  (13.7 women, 12.8 men at this cutoff), via the `prior_<weight>+box` variant.
+
+Levers that *looked* plausible but failed honest grading, kept here so they aren't
+re-tried blindly: exponential stint down-weighting (helps the women slightly at
+weight 1.0 but is redundant at 1.5 and hurts the men), winsorizing/down-weighting
+blowout games (ridge's possession weighting already handles garbage time better than
+a hard cap), recent-form minutes (season-average MPG is as good three weeks in),
+rest-day margin adjustments (no signal at ±0.2–0.6 pts/day on this window), and
+blending in the this-season-only ridge (strictly worse than the prior model early).
+
+The margin of victory here is honest but window-specific: November–December games
+lean on the prior by construction. The levers should be re-graded at a mid-season
+cutoff before anyone concludes the prior weight generalizes to February.
 
 ---
 

@@ -1,7 +1,13 @@
 # raw ESPN extracts are re-downloadable (python -m hoops.fetch); processed outputs are kept
 data/*/raw/
+# scraper response cache (hoops.scrape.*) — re-fetchable, politely
+data/raw/
 __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
 logs_*.txt
+# React app: deps and build outputs (built in CI)
+web/node_modules/
+web/dist/
+web/.check-*/

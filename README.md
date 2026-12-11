@@ -33,19 +33,21 @@ rating, and the projected record change.
 
     minutes      season MPG of active players, scaled to 200 (cap 40); typed minutes are fixed
     team O / D   Σ ORAPM·min/40,  Σ DRAPM·min/40
-    pts / 100    league level ± home edge/2 + O_own − D_opp
+    pts / 100    league level ± home team's own home edge/2 + O_own − D_opp
     possessions  pace_home × pace_away / league pace
     win prob     normal around the margin, SD from the backtest
 
-Early in a season the default ratings are **ridge with last season's rating as the
-prior** (shrink toward last year instead of toward 0), starting each player at exactly
-last season's rating (weight 1.0). Backtest on 2026–27 games after Nov 22: average miss
-11.1 pts for women (winner picked 74%) and 10.2 for men (70%), versus 12.1 and 10.7
-with this season's data alone. Players with no rating last season start from a
-box-score estimate instead of 0, which cut the average miss to 11.0 (women) and 10.1
-(men). Weights from 0 to 2.5 were tested; 1.75 (women) and
-1.25 (men) scored slightly lower error, and the full table is on the About page. Details in
-[METHODOLOGY.md](METHODOLOGY.md) §16–17.
+The home edge is each team's own, from a multi-season regression of game scores
+(shrunk toward the league value; see METHODOLOGY §18). Early in a season the default
+ratings are **ridge with last season's rating as the prior** (shrink toward last year
+instead of toward 0), starting each returning player at 1.5× last season's rating —
+weights above 1 help because last season's ratings are themselves shrunk toward 0.
+Players with no rating last season start from a box-score estimate instead of 0.
+Backtest on 2026–27 games after Nov 22 (788 women's / 794 men's games): average miss
+**10.8** pts for women (winner picked 77%) and **10.1** for men (70%), versus 12.1
+and 10.9 with this season's data alone and 11.5 / 10.4 under the previous defaults
+(weight 1.0, league-wide home edge). Details in [METHODOLOGY.md](METHODOLOGY.md)
+§16–17 and §23.
 
 ## Seasons
 

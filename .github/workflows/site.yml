@@ -46,9 +46,22 @@ jobs:
           python run.py --league mbb --season "$SEASON" --refresh
           python build_site.py --season "$SEASON"
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build React app
+        run: |
+          cd web
+          npm ci
+          npm run build   # vite build, then copies ../site/data into dist/data
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./site
+          path: ./web/dist
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -30,6 +30,12 @@ FILES = {
     "team_box": ("team_boxscores", "team_box_{y}"),
     "schedule": ("schedules", "{league}_schedule_{y}"),
 }
+# nice-to-have extracts: shot locations and roster bios (height, class year). The
+# pipeline runs without them; the features that need them are skipped.
+OPTIONAL = {
+    "shots": ("shots", "shots_{y}"),
+    "rosters": ("rosters", "rosters_{y}"),
+}
 
 
 def raw_dir(league: str) -> Path:
@@ -37,7 +43,7 @@ def raw_dir(league: str) -> Path:
 
 
 def url_for(league: str, kind: str, season: int) -> str:
-    tag, name = FILES[kind]
+    tag, name = {**FILES, **OPTIONAL}[kind]
     name = name.format(y=season, league=league)
     return f"{BASE}/espn_{GENDER[league]}_college_basketball_{tag}/{name}.parquet"
 
@@ -109,6 +115,15 @@ def fetch(league: str, season: int, refresh: bool = False) -> None:
         url = url_for(league, kind, season)
         print(f"[get] {url}")
         download(url, dest)
+    for kind in OPTIONAL:
+        dest = d / f"{kind}_{season}.parquet"
+        if dest.exists() and not refresh:
+            continue
+        try:
+            download(url_for(league, kind, season), dest)
+            print(f"[get] {kind}_{season}")
+        except Exception as e:  # noqa: BLE001
+            print(f"[warn] optional {kind}_{season} not downloaded: {e}")
     teams = build_teams(league, season)
     teams.to_parquet(d / f"teams_{season}.parquet")
     print(f"[ok] {len(teams)} D1 teams for {league} {season}")

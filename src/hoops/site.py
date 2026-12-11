@@ -31,6 +31,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import profile as PR
 from . import project as P
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -106,7 +107,7 @@ def player_box_stats(pbox: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def export_players(league, season, cfg, pbox, outdir):
+def export_players(league, season, cfg, pbox, outdir, ex=None):
     paths = cfg.SeasonPaths(season)
     base = pd.read_parquet(paths.ratings)
     box = player_box_stats(pbox)
@@ -122,6 +123,11 @@ def export_players(league, season, cfg, pbox, outdir):
              "low", "rank"]
             + [f"{k}_{m}" for m in models for k in ("o", "d", "r")]
             + ["margin"] + DECOMP)
+    xnum = {"wa": 2, "sfga": 0, "sq": 1, "sm": 1, "rim": 0, "mid": 0, "thr": 0, "ht": 0, "pro": 1, "prk": 0, "boxr": 1,
+            **{c: 2 for c in PR.SKILL_COLS}}
+    xcols = [c for c in ["wa", *PR.SKILL_COLS, "sfga", "sq", "sm", "rim", "mid", "thr", "ht", "cls", "arch", "pro", "prk", "boxr"]
+             if ex is not None and c in ex.columns]
+    cols += xcols
     rows = []
     for aid, r in frames["ridge"].iterrows():
         b = box.loc[aid] if aid in box.index else None
@@ -150,6 +156,9 @@ def export_players(league, season, cfg, pbox, outdir):
             else:
                 row += [None, None, None]
         row += [_r(r["rapm_margin"])] + [_r(r.get(k)) for k in DECOMP]
+        for c in xcols:
+            v = ex.at[aid, c]
+            row.append((_s(v) if c == "cls" else int(v) if c == "arch" else _r(v, xnum[c])))
         rows.append(row)
     _write(outdir / "players.js", f"{LEAGUES[league]}/{season}/players", {"cols": cols, "rows": rows})
     return models, frames["ridge"]
@@ -204,7 +213,7 @@ def _top_lineups(stints: pd.DataFrame, team_id: int, last: dict[int, str], top_n
              round(r.ortg, 1), round(r.drtg, 1), round(r.net, 1)] for lu, r in g.iterrows()]
 
 
-def export_teams(league, season, cfg, io, pbox, tbox, sched, stints, ratings, outdir):
+def export_teams(league, season, cfg, io, pbox, tbox, sched, stints, ratings, outdir, prof=None):
     paths = cfg.SeasonPaths(season)
     teams = io.load_teams(paths)
     d1 = set(teams["team_id"].astype(int))
@@ -265,6 +274,19 @@ def export_teams(league, season, cfg, io, pbox, tbox, sched, stints, ratings, ou
             "lineups": [[[last_names.get(a, str(a)) for a in lu]] + rest
                         for lu, *rest in _top_lineups(stints, tid, last_names)],
         })
+    if prof is not None:  # scouting reports
+        try:
+            ex, info, team_shots = prof
+            box = player_box_stats(pbox)
+            pl = ratings[["name", "rapm", "minutes"]].rename(columns={"minutes": "min"}).join(ex)
+            pl["team_id"] = box["last_team"].reindex(pl.index).fillna(ratings["team_id"])
+            pl["ppg"] = box["ppg"].reindex(pl.index); pl["mpg"] = box["mpg"].reindex(pl.index)
+            names = [a["name"] for a in info.get("archetypes", [])]
+            reports = PR.scouting_reports(out, PR.four_factors(tbox, d1), team_shots, pl, names, lg_pace)
+            for t in out:
+                t["report"] = reports.get(t["id"])
+        except Exception as e:  # noqa: BLE001
+            print(f"[site] scouting reports skipped: {e}")
     _write(outdir / "teams.js", f"{LEAGUES[league]}/{season}/teams",
            {"teams": out, "lg_pace": round(lg_pace, 2)})
     return d1, lg_pace
@@ -277,8 +299,9 @@ STATE = {"STATUS_FINAL": "F", "STATUS_SCHEDULED": "S", "STATUS_IN_PROGRESS": "S"
          "STATUS_CANCELED": "C", "STATUS_DELAYED": "S"}
 
 
-def export_schedule(league, season, sched, d1, outdir):
+def export_schedule(league, season, sched, d1, outdir, lines=None):
     games, others = [], {}
+    lines = lines if lines is not None else {}
     for r in sched.sort_values("date").itertuples(index=False):
         try:
             h, a = int(r.home_id), int(r.away_id)
@@ -298,11 +321,55 @@ def export_schedule(league, season, sched, d1, outdir):
             (r.broadcast_name or "") if isinstance(r.broadcast_name, str) else "",
             (r.notes_headline or "") if isinstance(r.notes_headline, str) else "",
             1 if r.season_type == 3 else 0,
+            lines.get(int(r.game_id)),
         ])
     _write(outdir / "schedule.js", f"{LEAGUES[league]}/{season}/schedule", {
-        "cols": ["id", "date", "home", "away", "neutral", "state", "hs", "as", "conf", "tv", "note", "post"],
+        "cols": ["id", "date", "home", "away", "neutral", "state", "hs", "as", "conf", "tv", "note", "post", "line"],
         "games": games, "others": {str(k): v for k, v in others.items()},
     })
+
+
+def _margin_sd(cfg, season) -> float | None:
+    """Residual spread of game margins from the newest backtest at or before `season`."""
+    for s in range(season, season - 3, -1):
+        p = cfg.PROCESSED_DIR / f"backtest_{s}.json"
+        if p.exists():
+            v = json.loads(p.read_text())["variants"]
+            return float(np.mean([x["resid_sd"] for x in v.values() if x.get("resid_sd")]))
+    return None
+
+
+def export_shots(league, season, chart, ratings, pbox, outdir):
+    """One file per team: each player's shot-chart bins (see shots.chart_bins)."""
+    sdir = outdir / "shots"
+    if sdir.exists():
+        shutil.rmtree(sdir)
+    if not chart:
+        return
+    box = player_box_stats(pbox)
+    team = box["last_team"].reindex(ratings.index).fillna(ratings["team_id"])
+    by_team: dict[int, dict] = {}
+    for aid, bins in chart.items():
+        t = team.get(aid)
+        if pd.notna(t):
+            by_team.setdefault(int(t), {})[str(aid)] = bins
+    for t, d in by_team.items():
+        _write(sdir / f"{t}.js", f"{LEAGUES[league]}/{season}/shots/{t}", d)
+
+
+def export_odds(league, season, sched, outdir, latest):
+    """Lines for upcoming games (current season only). Keeps the old file if ESPN is unreachable."""
+    if not latest:
+        return
+    from . import odds
+    try:
+        o = odds.upcoming(league, sched)
+        _write(outdir / "odds.js", f"{LEAGUES[league]}/{season}/odds", o)
+        print(f"[site] {league} odds: {len(o)} upcoming games with a line")
+    except Exception as e:  # noqa: BLE001
+        print(f"[site] {league} odds not updated: {type(e).__name__}")
+        if not (outdir / "odds.js").exists():
+            _write(outdir / "odds.js", f"{LEAGUES[league]}/{season}/odds", {})
 
 
 def export_box(league, season, pbox, d1, outdir):
@@ -385,7 +452,7 @@ def export_history(league, seasons, cfg):
 
 # ---------------------------------------------------------------- meta
 
-def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir):
+def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir, info=None):
     paths = cfg.SeasonPaths(season)
     val = json.loads(paths.validation_report.read_text())
     bt_path = cfg.PROCESSED_DIR / f"backtest_{season}.json"
@@ -416,6 +483,7 @@ def export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir):
         "prior_weight": __import__("hoops.prior", fromlist=["DECAY"]).DECAY[league] if "prior" in models else None, "consts": consts, "sd": round(sd, 2), "lg_pace": round(lg_pace, 2),
         "periods": 4 if league == "wbb" else 2,
         "coverage": coverage,
+        "profile": info or {},
         "box_prior": val.get("box_prior"),
         "validation": {
             "corr_margin": _r(val["team_sanity"]["pearson_rapm_vs_net_margin"], 3),
@@ -456,15 +524,39 @@ def build_all(skip_lineups: bool = False, only: list[int] | None = None) -> None
             tbox = io.load_team_box(paths)
             sched = pd.read_parquet(paths.pbp.parent / f"schedule_{season}.parquet")
             stints = pd.read_parquet(paths.stints)
-            models, ratings = export_players(league, season, cfg, pbox, outdir)
-            d1, lg_pace = export_teams(league, season, cfg, io, pbox, tbox, sched, stints, ratings, outdir)
-            export_schedule(league, season, sched, d1, outdir)
+            ex = info = chart = None
+            prof = None
+            try:
+                ridge = pd.read_parquet(paths.ratings).set_index("athlete_id")
+                pp = paths.ratings_for("prior")
+                proj = pd.read_parquet(pp).set_index("athlete_id") if pp.exists() else ridge
+                d1_ = io.d1_team_ids(paths)
+                pace_, lgp_ = P.pace_table(tbox, d1_)
+                ex, info, chart, team_shots, _ = PR.build(league, season, cfg, io, pbox, tbox, sched, ridge, proj,
+                                                          _margin_sd(cfg, season), pace_, lgp_)
+                prof = (ex, info, team_shots)
+            except Exception as e:  # noqa: BLE001
+                print(f"[site] player profiles skipped: {e}")
+            models, ratings = export_players(league, season, cfg, pbox, outdir, ex)
+            d1, lg_pace = export_teams(league, season, cfg, io, pbox, tbox, sched, stints, ratings, outdir, prof)
+            export_shots(league, season, chart, ratings, pbox, outdir)
+            lines = {}
+            try:  # the line ESPN listed for games already played (in the play-by-play feed)
+                from .vegas import lines as _lines
+                lines = {int(g): round(float(v), 1) for g, v in _lines(paths.pbp).items()}
+            except Exception:  # noqa: BLE001
+                pass
+            export_schedule(league, season, sched, d1, outdir, lines)
+            export_odds(league, season, sched, outdir, latest=season == seasons[-1])
             export_box(league, season, pbox, d1, outdir)
             export_trends(league, season, cfg, outdir)
             if not skip_lineups or not (outdir / "lineups.js").exists():
                 export_lineups(league, season, stints, ratings, outdir)
-            export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir)
+            export_meta(league, season, cfg, models, lg_pace, sched, updated, outdir, info)
         export_history(league, seasons, cfg)
+        mk = cfg.PROCESSED_DIR / "market.json"
+        if mk.exists():
+            _write(DATA / code / "market.js", f"{code}/market", json.loads(mk.read_text()))
     partial = {}
     for league, code in LEAGUES.items():
         cfg, _ = league_ctx(league)

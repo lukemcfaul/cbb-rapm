@@ -210,6 +210,14 @@ def main() -> None:
         ratings_by_model["prior"] = pratings
         print(f"[rapm] wrote {paths.ratings_for('prior')}")
 
+    print("[rapm] fitting skill-specific (four factor) ratings ...")
+    from hoops import skills as hskills
+    if hskills.has_components(model_stints):
+        sk = hskills.fit(model_stints, col_of, non_d1_col, d1_players)
+        sk.to_parquet(PROCESSED_DIR / f"skills_{season}.parquet")
+    else:
+        print("  cached stints have no box components; rerun without --reuse-stints")
+
     print("[rapm] fitting season-phase ratings ...")
     game_dates = (
         player_box.drop_duplicates("game_id").set_index("game_id")["game_date"].astype(str).to_dict()

@@ -13,12 +13,13 @@ This repo combines and replaces [`wbb-rapm`](https://github.com/lmcfaul/wbb-rapm
 | Page | What it does |
 |---|---|
 | Schedule | Any day's games. Finals show the score; upcoming games show the projected score and win probability. Filter by conference, team, or ranked teams. |
-| Game | Arena-style scoreboard with the projection. Both rotations are listed with season-average minutes: switch a player OUT for an injury or type minutes, and the score, margin, total and win probability update immediately. Finals show box-score minutes and what the model says with the minutes actually played. |
+| Game | Arena-style scoreboard with the projection and, when ESPN lists one, the betting line. Both rotations are listed with season-average minutes: switch a player OUT for an injury or type minutes, and the score, margin, total and win probability update immediately. Finals show box-score minutes and what the model says with the minutes actually played. |
 | Teams | Every D1 team's rating (minute-weighted player RAPM), offense, defense, pace, and projected final record. |
-| Team | Rotation editor, full schedule with results and projections, best five-player lineups. |
+| Team | Scouting report (four factors with D1 ranks, strengths, weaknesses, key players, style), rotation editor, schedule with results and projections, best five-player lineups. |
 | Stanford | Stanford's team page, in whichever league is selected. |
+| Prospects | A hand-weighted pro-prospect index: impact, box-score production, size and youth. |
 | Home court | Each team's home-court edge in points, pooled over four seasons and shrunk toward the league average, with error bars. |
-| Players | Leaderboard with four rating models, filters, CSV download, and a player card (rating breakdown, first-half vs second-half, season history). |
+| Players | Leaderboard with four rating models plus wins added, skill ratings (four-factor RAPM), shot quality and shot-making, roles, class and height; filters, CSV download, and a player card with a shot chart. |
 | Lineups | Every 2- to 5-player group's on-court numbers. |
 | Transfers | 2025–26 women's transfer portal with ratings. |
 | About | Method, validation, and an out-of-sample backtest of the projections. |

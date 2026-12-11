@@ -240,3 +240,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; font-size: 12.
   .g .t .rec { display: none; }
 }
 .cover { background: #fff6e8; border: 1px solid #f3d7ab; color: #7a4a0c; border-radius: var(--radius-s); padding: 8px 12px; font-size: 13.5px; margin: 0 0 16px; max-width: none; }
+.who .sub { font-weight: 400; }
+.prose ul { padding-left: 18px; margin: 6px 0 10px; }
+.prose h3 { margin: 14px 0 4px; }
+.md th { position: static; }

@@ -51,7 +51,7 @@ def prior_vectors(col_of: dict[int, int], non_d1_col: int, prev: pd.DataFrame,
 
 def fit_prior_models(rapm_mod, stints, col_of, non_d1_col, prev: pd.DataFrame,
                      lam_margin=None, lam_od=None, decay: float = 1.0, verbose=True,
-                     box: dict | None = None, box_blend: float = 0.0) -> dict:
+                     box: dict | None = None, box_blend: float = 0.0, kind: str = "ridge") -> dict:
     """Same output shape as rapm.fit_models (ridge), but shrunk toward `prev`
     (and toward box-score estimates for players with no `prev` rating)."""
     pv = prior_vectors(col_of, non_d1_col, prev, decay, box, box_blend)
@@ -72,8 +72,9 @@ def fit_prior_models(rapm_mod, stints, col_of, non_d1_col, prev: pd.DataFrame,
         lam_od, cv["od"] = rapm_mod.cv_lambda(Xo, yo_r, wo, go)
     if verbose:
         print(f"  prior fit: lambda (margin) = {lam_margin}, lambda (O/D) = {lam_od}")
-    mm = rapm_mod._fit(Xm, ym_r, wm, lam_margin)
-    om = rapm_mod._fit(Xo, yo_r, wo, lam_od)
+    # kind: ridge (penalty lam) or lasso / enet (calibrated alphas), all shrinking toward the prior
+    mm = rapm_mod._fit(Xm, ym_r, wm, lam_margin, kind, system="margin")
+    om = rapm_mod._fit(Xo, yo_r, wo, lam_od, kind, system="od")
     coefs = rapm_mod._package_coefs(mm, om, n, lam_margin, lam_od, Xm.shape[0], cv)
     coefs["rapm_margin"] = coefs["rapm_margin"] + bm
     coefs["orapm"] = coefs["orapm"] + pv["orapm"]

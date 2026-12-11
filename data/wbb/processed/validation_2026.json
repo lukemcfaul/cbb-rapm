@@ -3067,5 +3067,6 @@
       "nonzero_players": 1568,
       "n_players": 4689
     }
-  }
+  },
+  "box_prior": null
 }

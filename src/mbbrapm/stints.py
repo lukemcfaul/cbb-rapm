@@ -17,6 +17,7 @@ FT_TYPE = "MadeFreeThrow"  # covers makes AND misses; scoring_play distinguishes
 FGA_TYPES = {"JumpShot", "LayUpShot", "TipShot", "DunkShot", "Shot"}
 TO_TYPES = {"Lost Ball Turnover"}
 OREB_TYPES = {"Offensive Rebound"}
+DREB_TYPES = {"Defensive Rebound"}
 
 
 def build_stints(pbp: pd.DataFrame, gl: GameLineups) -> pd.DataFrame:
@@ -89,8 +90,8 @@ def build_stints(pbp: pd.DataFrame, gl: GameLineups) -> pd.DataFrame:
         a_lineup = al[first]
         seconds = float(end_t[s] - start_t[s])
 
-        stats = {home_id: dict(pts=0.0, fga=0, fta=0, to=0, oreb=0),
-                 away_id: dict(pts=0.0, fga=0, fta=0, to=0, oreb=0)}
+        stats = {home_id: dict(pts=0.0, fga=0, fta=0, to=0, oreb=0, dreb=0, efgm=0.0),
+                 away_id: dict(pts=0.0, fga=0, fta=0, to=0, oreb=0, dreb=0, efgm=0.0)}
         for i in idx:
             tid = team_ids[i]
             if not np.isfinite(tid) or int(tid) not in stats:
@@ -101,12 +102,16 @@ def build_stints(pbp: pd.DataFrame, gl: GameLineups) -> pd.DataFrame:
                 st["pts"] += score_value[i]
             if typ in FGA_TYPES:
                 st["fga"] += 1
+                if scoring[i]:  # effective makes: a three counts 1.5
+                    st["efgm"] += 1.5 if score_value[i] == 3 else 1.0
             elif typ == FT_TYPE:
                 st["fta"] += 1
             elif typ in TO_TYPES:
                 st["to"] += 1
             elif typ in OREB_TYPES:
                 st["oreb"] += 1
+            elif typ in DREB_TYPES:
+                st["dreb"] += 1
 
         h, a = stats[home_id], stats[away_id]
         rows.append({
@@ -122,6 +127,9 @@ def build_stints(pbp: pd.DataFrame, gl: GameLineups) -> pd.DataFrame:
             "away_pts": a["pts"],
             "home_poss": _poss(h),
             "away_poss": _poss(a),
+            # box components, for the skill-specific (four factor) ratings
+            **{f"{side}_{k}": float(v[k]) for side, v in (("home", h), ("away", a))
+               for k in ("fga", "efgm", "fta", "to", "oreb", "dreb")},
         })
     return pd.DataFrame(rows)
 

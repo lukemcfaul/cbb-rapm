@@ -43,15 +43,18 @@ const CTX = {};
 async function context(l, s) {
   const key = `${l}/${s}`;
   if (CTX[key]) return CTX[key];
-  const [meta, players, teams, sched] = await Promise.all(
-    ['meta', 'players', 'teams', 'schedule'].map(f => load(`${key}/${f}`)));
+  const [meta, players, teams, sched, odds] = await Promise.all(
+    ['meta', 'players', 'teams', 'schedule'].map(f => load(`${key}/${f}`))
+      .concat([s === Math.max(...INDEX.seasons[l]) ? load(`${key}/odds`) : null]));
   if (!meta) throw new Error(`No data for ${key}`);
+  meta.profile = meta.profile || {};
   const P = players.rows.map(r => Object.fromEntries(players.cols.map((c, i) => [c, r[i]])));
   const byId = new Map(P.map(p => [p.id, p]));
   const T = teams.teams;
   const tById = new Map(T.map(t => [t.id, t]));
   const G = sched.games.map(r => Object.fromEntries(sched.cols.map((c, i) => [c, r[i]])));
-  G.forEach(g => { g.ld = localDay(g.date); });
+  // betting line as the home margin it implies: finals carry ESPN's listed line, upcoming games the current one
+  G.forEach(g => { g.ld = localDay(g.date); const o = odds && odds[g.id]; if (o) { g.odds = o; if (g.state !== 'F') g.line = o.spread; } });
   const C = { l, s, key, meta, P, byId, T, tById, G, others: sched.others, lgPace: teams.lg_pace,
               cache: new Map() };
   P.forEach(p => { p.team = tById.get(p.team_id); });
@@ -204,7 +207,7 @@ function parseHash() {
 function header() {
   const seasons = INDEX.seasons[R.l] || [];
   const hasTransfers = (INDEX.transfers[R.l] || []).includes(R.s);
-  const nav = [['games', 'Schedule'], ['teams', 'Teams'], ['players', 'Players'], ['lineups', 'Lineups'], ['stanford', 'Stanford'], ['homecourt', 'Home court'],
+  const nav = [['games', 'Schedule'], ['teams', 'Teams'], ['players', 'Players'], ['lineups', 'Lineups'], ['stanford', 'Stanford'], ['prospects', 'Prospects'], ['homecourt', 'Home court'],
     ...(hasTransfers ? [['transfers', 'Transfers']] : []), ['about', 'About']];
   const on = p => (R.page === p || (p === 'games' && R.page === 'game') || (p === 'teams' && R.page === 'team')) ? 'on' : '';
   $('#top').innerHTML = `
@@ -223,7 +226,7 @@ function header() {
     store.set('ft:league', l);
     const ss = INDEX.seasons[l];
     const s = ss.includes(R.s) ? R.s : ss[ss.length - 1];
-    const keep = ['games', 'teams', 'players', 'lineups', 'stanford', 'homecourt', 'about'].includes(R.page) ? R.page : (R.page === 'game' ? 'games' : 'teams');
+    const keep = ['games', 'teams', 'players', 'lineups', 'stanford', 'prospects', 'homecourt', 'about'].includes(R.page) ? R.page : (R.page === 'game' ? 'games' : 'teams');
     location.hash = `#/${l}/${s}/${keep}`;
   });
   $('#season-pick').onchange = e => {
@@ -289,6 +292,10 @@ function favText(C, g, pr) {
   const name = teamName(C, homeFav ? g.home : g.away);
   const p = homeFav ? pr.wpHome : 1 - pr.wpHome;
   return `${esc(name)} ${pct(p)}`;
+}
+function lineText(C, g) {
+  if (g.line == null) return '';
+  return g.line === 0 ? 'pick’em' : `${esc(teamName(C, g.line > 0 ? g.home : g.away))} −${Math.abs(g.line).toFixed(1)}`;
 }
 function modelPicker(C, id = 'model-pick') {
   return `<label>Ratings <select id="${id}">${C.meta.models.filter(m => m.key === 'ridge' || m.key === 'prior').map(m =>
@@ -385,7 +392,7 @@ function gameRow(C, g) {
     if (pr) wp = `<div class="wp">Model now: ${esc(teamName(C, pr.margin >= 0 ? g.home : g.away))} by ${f1(Math.abs(pr.margin))}</div>`;
   } else if (pr && g.state === 'S') {
     sc = `<span class="proj">${Math.round(pr.as)}</span><span class="proj">${Math.round(pr.hs)}</span>`;
-    wp = `${wpBar(C, g, pr)}<div class="wp">${favText(C, g, pr)} · by ${f1(Math.abs(pr.margin))}</div>`;
+    wp = `${wpBar(C, g, pr)}<div class="wp">${favText(C, g, pr)} · by ${f1(Math.abs(pr.margin))}</div>${g.line != null ? `<div class="wp">Line: ${lineText(C, g)}</div>` : ''}`;
   }
   const kind = [g.neutral ? 'Neutral site' : '', g.conf ? 'Conference' : '', g.post ? 'Postseason' : '', g.note].filter(Boolean).join(' · ');
   const hw = fin && g.hs > g.as, aw = fin && g.as > g.hs;
@@ -438,6 +445,7 @@ PAGES.game = async (C, main) => {
         pr ? `<div><b>${esc(teamName(C, pr.margin >= 0 ? g.home : g.away))} by ${f1(Math.abs(pr.margin))}</b>Model today, season-average minutes</div>` : '',
         pa ? `<div><b>${esc(teamName(C, pa.margin >= 0 ? g.home : g.away))} by ${f1(Math.abs(pa.margin))}</b>Model with the minutes actually played</div>` : '',
         `<div><b>${esc(teamName(C, g.hs > g.as ? g.home : g.away))} by ${Math.abs(g.hs - g.as)}</b>Actual result</div>`,
+        g.line != null ? `<div><b>${lineText(C, g)}</b>Betting line (ESPN)</div>` : '',
       ].join('');
       $('#bwp').style.display = 'none';
       return;
@@ -454,7 +462,9 @@ PAGES.game = async (C, main) => {
       <div><b>${esc(teamName(C, g.home))} ${pct(pr.wpHome)}</b>Win probability</div>
       <div><b>${esc(teamName(C, pr.margin >= 0 ? g.home : g.away))} by ${f1(Math.abs(pr.margin))}</b>Projected margin</div>
       <div><b>${f1(pr.hs + pr.as)}</b>Projected total</div>
-      <div><b>${f1(pr.poss)}</b>Possessions each</div>`;
+      <div><b>${f1(pr.poss)}</b>Possessions each</div>
+      ${g.line != null ? `<div><b>${lineText(C, g)}</b>Betting line${g.odds && g.odds.book ? ` (${esc(g.odds.book)})` : ''}; model differs by ${f1(Math.abs(pr.margin - g.line))}</div>` : ''}
+      ${g.odds && g.odds.total != null ? `<div><b>${g.odds.total}</b>Over/under; model ${pr.hs + pr.as > g.odds.total ? 'higher' : 'lower'} by ${f1(Math.abs(pr.hs + pr.as - g.odds.total))}</div>` : ''}`;
   };
 
   const body = $('#gbody');
@@ -612,6 +622,24 @@ PAGES.teams = async (C, main) => {
   draw();
 };
 
+/* scouting report: four factors with D1 ranks, then the generated notes */
+function scoutingReport(C, t) {
+  const r = t.report;
+  if (!r) return '';
+  const n = C.T.length;
+  const F = [['efg', 'Shooting (eFG%)'], ['tov', 'Turnover rate'], ['orb', 'Off. rebound rate'], ['ftr', 'FT attempts per 100 shots']];
+  const cell = v => v ? `<td>${v[0].toFixed(1)}</td><td class="${v[1] <= n * .15 ? 'num-good' : v[1] > n * .85 ? 'num-bad' : 'muted'}">${v[1]}</td>` : '<td>—</td><td></td>';
+  const list = (title, items) => items && items.length ? `<h3>${title}</h3><ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  return `<h2>Scouting report</h2>
+    <div class="two"><div class="prose">
+      ${list('Strengths', r.good)}${list('Weaknesses', r.bad)}${!r.good.length && !r.bad.length ? '<p class="note">Nothing in the four factors ranks in the top or bottom 15% of D1.</p>' : ''}
+      ${list('Players to know', r.people)}${list('Specialists', r.notes)}${list('Style', r.style)}
+      ${r.depth ? `<p class="note">Rotation: ${esc(r.depth)}.</p>` : ''}</div>
+    <div><div class="tbl-wrap"><table><thead><tr><th class="l">Four factors</th><th>Offense</th><th>Rank</th><th>Defense</th><th>Rank</th></tr></thead><tbody>
+      ${F.map(([k, nm]) => `<tr><td class="l">${nm}</td>${cell(r.ff['o_' + k])}${cell(r.ff['d_' + k])}</tr>`).join('')}
+      </tbody></table></div><p class="note">Defense columns are what opponents do against this team. Ranks are out of ${n} D1 teams, 1 is best. Player lines use this-season ratings.</p></div></div>`;
+}
+
 /* ------------------------------------------------------------------ page: team */
 PAGES.team = async (C, main) => {
   const tid = +R.id, t = C.tById.get(tid);
@@ -622,6 +650,7 @@ PAGES.team = async (C, main) => {
       <h1>${t.ap ? `<span class="muted" style="font-size:.6em">${t.ap} </span>` : ''}${esc(t.name)}</h1>
       <div class="muted">${esc(t.conf)} · ${recStr(t)}${t.cw + t.cl ? ` (${t.cw}–${t.cl} conference)` : ''} · ${LEAGUE_NAME[R.l]} ${label(R.s)}</div></div></div>
     <div class="stats" id="tstats"></div>
+    ${scoutingReport(C, t)}
     <div class="bar">${modelPicker(C)}</div>
     <h2>Rotation and injuries</h2>
     <p class="note">Mark injured players OUT or set minutes; the team rating, schedule projections, and every page on the site update.</p>
@@ -684,61 +713,147 @@ PAGES.stanford = async (C, main) => {
 };
 
 /* ------------------------------------------------------------------ page: players */
+const SKILLS = [['o_efg', 'Shooting'], ['o_tov', 'Ball security'], ['o_orb', 'Off. rebounding'], ['o_ftr', 'Drawing fouls'],
+  ['d_efg', 'Shot defense'], ['d_tov', 'Forcing turnovers'], ['d_reb', 'Def. rebounding'], ['d_ftr', 'Not fouling']];
+const htStr = h => h ? `${Math.floor(h / 12)}'${Math.round(h % 12)}"` : '';
+const archName = (C, p) => { const a = (C.meta.profile.archetypes || [])[p.arch]; return a ? a.name : ''; };
+const VIEWS = {
+  ratings: { label: 'Ratings', sort: 'r', cols: [['gp', 'GP'], ['min', 'Min'], ['mpg', 'MPG'], ['ppg', 'PPG'], ['o', 'ORAPM'], ['d', 'DRAPM'], ['r', 'RAPM'], ['wa', 'Wins added']] },
+  skills: { label: 'Skills (how they help)', sort: 'o_efg', cols: [['min', 'Min'], ...SKILLS] },
+  shooting: { label: 'Shot profile', sort: 'sm', cols: [['sfga', 'Shots'], ['sq', 'Shot quality'], ['sm', 'Shot-making'], ['rim', 'Inside 10 ft %'], ['mid', 'Midrange %'], ['thr', 'Threes %']] },
+};
 PAGES.players = async (C, main) => {
+  const prof = C.meta.profile || {};
   const confs = [...new Set(C.T.map(conf).filter(Boolean))].sort();
   const st = R.state && R.state.page === 'players' ? R.state :
-    (R.state = { page: 'players', k: 'r', dir: 'desc', q: '', conf: '', team: R.q.team || '', pos: '', min: 100, model: 'ridge', limit: 200 });
+    (R.state = { page: 'players', view: 'ratings', k: 'r', dir: 'desc', q: '', conf: '', team: R.q.team || '', pos: '', arch: '', cls: '', min: 100, model: 'ridge', limit: 200 });
   const pos = [...new Set(C.P.map(p => p.pos).filter(Boolean))].sort();
-  main.innerHTML = `<h1>Player ratings</h1>
-    <p class="lede">RAPM: points per 100 possessions a player adds to his or her team's margin, adjusted for every teammate and opponent on the floor. Offense plus defense equals the total.</p>
+  const views = Object.entries(VIEWS).filter(([k]) => k === 'ratings' || (k === 'skills' && prof.skills) || (k === 'shooting' && prof.shots));
+  const draw0 = () => {
+    const V = VIEWS[st.view];
+    main.innerHTML = `<h1>Player ratings</h1>
+    <p class="lede">${st.view === 'skills' ? 'The same on-court regression as RAPM, run on shooting, turnovers, rebounding and free throws. Each number is how much the team\'s rate improves with the player on the floor, in percentage points; positive is always good.'
+      : st.view === 'shooting' ? `From shot locations. Shot quality is the expected effective FG% of the shots a player takes (league average ${prof.lg_xefg ?? '—'}); shot-making is how far the actual eFG% runs above or below that.`
+      : 'RAPM: points per 100 possessions a player adds to the team\'s margin, adjusted for every teammate and opponent on the floor. Wins added turns that and playing time into wins above a replacement-level player.'}</p>
     <div class="bar">
       <input type="search" id="pq" placeholder="Find a player or team" value="${esc(st.q)}" aria-label="Find a player or team">
+      ${views.length > 1 ? `<label>Show <select id="pview">${views.map(([k, v]) => `<option value="${k}" ${k === st.view ? 'selected' : ''}>${v.label}</option>`).join('')}</select></label>` : ''}
       <label>Conference <select id="pconf"><option value="">All</option>${confs.map(c => `<option ${c === st.conf ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
       <label>Team <select id="pteam"><option value="">All</option>${C.T.slice().sort((a, b) => a.short.localeCompare(b.short)).map(t => `<option value="${t.id}" ${String(t.id) === String(st.team) ? 'selected' : ''}>${esc(t.short)}</option>`).join('')}</select></label>
       <label>Position <select id="ppos"><option value="">All</option>${pos.map(p => `<option ${p === st.pos ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></label>
+      ${prof.archetypes ? `<label>Role <select id="parch"><option value="">All</option>${prof.archetypes.map((a, i) => `<option value="${i}" ${String(i) === st.arch ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></label>` : ''}
+      ${prof.bio ? `<label>Class <select id="pcls"><option value="">All</option>${['Fr', 'So', 'Jr', 'Sr'].map(c => `<option ${c === st.cls ? 'selected' : ''}>${c}</option>`).join('')}</select></label>` : ''}
       <label>Min. minutes <input type="number" id="pmin" value="${st.min}" min="0" step="50" style="width:80px"></label>
-      <label>Model <select id="pmodel">${C.meta.models.map(m => `<option value="${m.key}" ${m.key === st.model ? 'selected' : ''}>${esc(m.label)}</option>`).join('')}</select></label>
+      ${st.view === 'ratings' ? `<label>Model <select id="pmodel">${C.meta.models.map(m => `<option value="${m.key}" ${m.key === st.model ? 'selected' : ''}>${esc(m.label)}</option>`).join('')}</select></label>` : ''}
       <span class="grow"></span><button class="btn" id="pcsv">Download CSV</button><span class="count" id="pcount"></span></div>
     <div class="tbl-wrap"><table id="pt"><thead><tr>
       <th data-k="rk" data-dir="asc">#</th><th class="l" data-k="name" data-dir="asc">Player</th><th class="l" data-k="tname" data-dir="asc">Team</th><th data-k="pos" data-dir="asc">Pos</th>
-      <th data-k="gp">GP</th><th data-k="min">Min</th><th data-k="mpg">MPG</th><th data-k="ppg">PPG</th>
-      <th data-k="o">ORAPM</th><th data-k="d">DRAPM</th><th data-k="r">RAPM</th></tr></thead><tbody></tbody></table></div>
-    <div style="text-align:center;margin-top:12px"><button class="btn" id="pmore" hidden>Show more</button></div>`;
+      ${V.cols.map(([k, n]) => `<th data-k="${k}">${n}</th>`).join('')}</tr></thead><tbody></tbody></table></div>
+    <div style="text-align:center;margin-top:12px"><button class="btn" id="pmore" hidden>Show more</button></div>
+    ${st.view === 'ratings' && prof.ppw ? `<p class="note">Wins added = (RAPM − replacement level of ${fr(prof.repl)}) × possessions played ÷ 100 ÷ ${prof.ppw} points per win. It uses the this-season-only ridge rating, so early in a season the totals are small.</p>` : ''}`;
+    sortable($('#pt'), st, draw);
+    const bind = (id, k, f = v => v) => { const el = $(id); if (el) el.oninput = e => { st[k] = f(e.target.value); st.limit = 200; draw(); }; };
+    bind('#pq', 'q'); bind('#pconf', 'conf'); bind('#pteam', 'team'); bind('#ppos', 'pos'); bind('#parch', 'arch'); bind('#pcls', 'cls');
+    bind('#pmin', 'min', v => +v || 0); bind('#pmodel', 'model');
+    const pv = $('#pview'); if (pv) pv.onchange = e => { st.view = e.target.value; st.k = VIEWS[st.view].sort; st.dir = 'desc'; draw0(); };
+    $('#pmore').onclick = () => { st.limit += 300; draw(); };
+    $('#pcsv').onclick = () => {
+      const head = ['rank', 'athlete_id', 'name', 'team', 'conference', 'position', 'class', 'height_in', 'role', 'games', 'minutes', 'mpg', 'ppg', 'rpg', 'apg', 'orapm', 'drapm', 'rapm', 'wins_added',
+        ...SKILLS.map(s => s[0]), 'shots', 'shot_quality', 'shot_making', 'prospect_pct'];
+      const q = s => `"${String(s ?? '').replace(/"/g, '""')}"`;
+      const lines = [head.join(',')].concat(current.map(r => [r.rk, r.p.id, q(r.name), q(r.tname), q(r.p.team ? r.p.team.conf : ''), r.pos, r.p.cls || '', r.p.ht ?? '', q(archName(C, r.p)), r.gp, r.min, r.mpg, r.ppg, r.p.rpg, r.p.apg, r.o, r.d, r.r, r.p.wa ?? '',
+        ...SKILLS.map(s => r.p[s[0]] ?? ''), r.p.sfga ?? '', r.p.sq ?? '', r.p.sm ?? '', r.p.pro ?? ''].join(',')));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+      a.download = `floor-time-${R.l === 'w' ? 'womens' : 'mens'}-${R.s}-${st.model}.csv`;
+      a.click();
+    };
+    draw();
+  };
   let current = [];
   const draw = () => {
+    const V = VIEWS[st.view];
     const m = st.model, q = st.q.toLowerCase();
-    let rows = C.P.filter(p => p[`r_${m}`] != null).map(p => ({ p, name: p.name, tname: p.team ? p.team.short : '', pos: p.pos, gp: p.gp, min: p.min, mpg: p.mpg, ppg: p.ppg,
-      o: p[`o_${m}`], d: p[`d_${m}`], r: p[`r_${m}`] }));
+    let rows = C.P.filter(p => p[`r_${m}`] != null).map(p => ({ ...p, p, tname: p.team ? p.team.short : '', o: p[`o_${m}`], d: p[`d_${m}`], r: p[`r_${m}`] }));
     rows.sort(cmp('r', 'desc')).forEach((r, i) => { r.rk = i + 1; });
-    rows = rows.filter(r => (r.min || 0) >= st.min && (!st.team || String(r.p.team_id) === String(st.team)) &&
-      (!st.conf || (r.p.team && r.p.team.conf === st.conf)) && (!st.pos || r.pos === st.pos) &&
+    const minShots = st.view === 'shooting' ? 30 : 0;
+    rows = rows.filter(r => (r.min || 0) >= st.min && (r.sfga || 0) >= minShots && (!st.team || String(r.team_id) === String(st.team)) &&
+      (!st.conf || (r.team && r.team.conf === st.conf)) && (!st.pos || r.pos === st.pos) &&
+      (st.arch === '' || String(r.arch) === st.arch) && (!st.cls || r.cls === st.cls) &&
       (!q || r.name.toLowerCase().includes(q) || r.tname.toLowerCase().includes(q)));
     rows.sort(cmp(st.k, st.dir));
     current = rows;
-    $('#pcount').textContent = `${rows.length} players`;
-    $('#pt tbody').innerHTML = rows.slice(0, st.limit).map(r => `<tr class="click" data-pid="${r.p.id}">
+    $('#pcount').textContent = `${rows.length} players${minShots ? ' with 30+ shots' : ''}`;
+    const cell = (r, k) => k === 'o' || k === 'd' ? `<td>${rv(r[k], 6)}</td>` : k === 'r' ? `<td><b>${rv(r.r)}</b></td>`
+      : k === 'wa' ? `<td><b>${r.wa == null ? '—' : r.wa.toFixed(1)}</b></td>` : k === 'sm' ? `<td>${rv(r.sm, 12)}</td>`
+      : k.includes('_') ? `<td>${rv(r[k], 4)}</td>` : `<td>${k === 'min' || k === 'gp' || k === 'sfga' || k === 'rim' || k === 'mid' || k === 'thr' ? f0(r[k]) : f1(r[k])}</td>`;
+    $('#pt tbody').innerHTML = rows.slice(0, st.limit).map(r => `<tr class="click" data-pid="${r.id}">
       <td class="rank">${r.rk}</td>
-      <td class="l"><span class="who">${r.p.hs ? img(headshot(R.l, r.p.id), '', 'hs') : '<img class="hs" alt="">'}<span class="nm">${esc(r.name)}</span>${r.p.low ? '<span class="tag" title="Under 200 minutes: heavily shrunk toward average">low min</span>' : ''}</span></td>
-      <td class="l"><span class="who">${r.p.team_id ? img(logo(r.p.team_id)) : ''}<span>${esc(r.tname)}</span></span></td>
-      <td class="muted">${esc(r.pos)}</td><td>${r.gp}</td><td>${f0(r.min)}</td><td>${f1(r.mpg)}</td><td>${f1(r.ppg)}</td>
-      <td>${rv(r.o, 6)}</td><td>${rv(r.d, 6)}</td><td><b>${rv(r.r)}</b></td></tr>`).join('');
+      <td class="l"><span class="who">${r.hs ? img(headshot(R.l, r.id), '', 'hs') : '<img class="hs" alt="">'}<span><span class="nm">${esc(r.name)}</span>${r.low ? '<span class="tag" title="Under 200 minutes: heavily shrunk toward average">low min</span>' : ''}
+        <div class="sub">${[r.cls, htStr(r.ht), archName(C, r)].filter(Boolean).map(esc).join(' · ')}</div></span></span></td>
+      <td class="l"><span class="who">${r.team_id ? img(logo(r.team_id)) : ''}<span>${esc(r.tname)}</span></span></td>
+      <td class="muted">${esc(r.pos)}</td>${V.cols.map(([k]) => cell(r, k)).join('')}</tr>`).join('');
     $('#pmore').hidden = rows.length <= st.limit;
     $$('#pt tr[data-pid]').forEach(tr => tr.onclick = () => openPlayer(C, +tr.dataset.pid));
   };
-  sortable($('#pt'), st, draw);
-  const bind = (id, k, f = v => v) => { $(id).oninput = e => { st[k] = f(e.target.value); st.limit = 200; draw(); }; };
-  bind('#pq', 'q'); bind('#pconf', 'conf'); bind('#pteam', 'team'); bind('#ppos', 'pos'); bind('#pmin', 'min', v => +v || 0); bind('#pmodel', 'model');
-  $('#pmore').onclick = () => { st.limit += 300; draw(); };
-  $('#pcsv').onclick = () => {
-    const head = ['rank', 'athlete_id', 'name', 'team', 'conference', 'position', 'games', 'minutes', 'mpg', 'ppg', 'rpg', 'apg', 'orapm', 'drapm', 'rapm'];
-    const lines = [head.join(',')].concat(current.map(r => [r.rk, r.p.id, `"${r.name.replace(/"/g, '""')}"`, `"${r.tname}"`, `"${r.p.team ? r.p.team.conf : ''}"`, r.pos, r.gp, r.min, r.mpg, r.ppg, r.p.rpg, r.p.apg, r.o, r.d, r.r].join(',')));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
-    a.download = `floor-time-${R.l === 'w' ? 'womens' : 'mens'}-${R.s}-${st.model}.csv`;
-    a.click();
+  draw0();
+};
+
+/* ------------------------------------------------------------------ page: prospects */
+PAGES.prospects = async (C, main) => {
+  const st = R.state && R.state.page === 'prospects' ? R.state : (R.state = { page: 'prospects', k: 'pro', dir: 'desc', q: '', cls: '', pos: '', conf: '' });
+  const m = C.meta.proj_model;
+  const all = C.P.filter(p => p.pro != null);
+  if (!all.length) { main.innerHTML = '<div class="empty">No prospect scores for this season.</div>'; return; }
+  const confs = [...new Set(C.T.map(conf).filter(Boolean))].sort();
+  const pos = [...new Set(all.map(p => p.pos).filter(Boolean))].sort();
+  main.innerHTML = `<h1>Pro prospect board</h1>
+    <p class="lede">A rough ranking of who looks most like a future pro: on-court impact, box-score production, size for position, and youth. It is a hand-weighted index, not a model trained on draft results, so treat it as a starting list.</p>
+    <div class="bar"><input type="search" id="xq" placeholder="Find a player or team" aria-label="Find a player or team">
+      <label>Class <select id="xcls"><option value="">All</option>${['Fr', 'So', 'Jr', 'Sr'].map(c => `<option>${c}</option>`).join('')}</select></label>
+      <label>Position <select id="xpos"><option value="">All</option>${pos.map(p => `<option>${esc(p)}</option>`).join('')}</select></label>
+      <label>Conference <select id="xconf"><option value="">All</option>${confs.map(c => `<option>${esc(c)}</option>`).join('')}</select></label>
+      <span class="grow"></span><span class="count" id="xcount"></span></div>
+    <div class="tbl-wrap"><table id="xt"><thead><tr><th data-k="prk" data-dir="asc">#</th><th class="l" data-k="name" data-dir="asc">Player</th><th class="l" data-k="tname" data-dir="asc">Team</th>
+      <th data-k="cls" data-dir="asc">Class</th><th data-k="ht">Height</th><th data-k="pos" data-dir="asc">Pos</th><th data-k="mpg">MPG</th><th data-k="ppg">PPG</th>
+      <th data-k="r">RAPM</th><th data-k="boxr">Box-score est.</th><th data-k="wa">Wins added</th><th data-k="pro">Score</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Score is a percentile among players with 100+ rated minutes. Weights: 45% impact (the projection rating, discounted for few minutes), 35% box-score estimate of impact, 20% height relative to position, plus a bonus for freshmen and sophomores and a small penalty for seniors. Ages aren't in the data, so class year stands in for age.</p>`;
+  const draw = () => {
+    const q = st.q.toLowerCase();
+    const rows = all.map(p => ({ ...p, tname: p.team ? p.team.short : '', r: p[`r_${m}`] }))
+      .filter(r => (!st.cls || r.cls === st.cls) && (!st.pos || r.pos === st.pos) && (!st.conf || (r.team && r.team.conf === st.conf)) &&
+        (!q || r.name.toLowerCase().includes(q) || r.tname.toLowerCase().includes(q))).sort(cmp(st.k, st.dir));
+    $('#xcount').textContent = `${rows.length} players`;
+    $('#xt tbody').innerHTML = rows.slice(0, 300).map(r => `<tr class="click" data-pid="${r.id}"><td class="rank">${r.prk}</td>
+      <td class="l"><span class="who">${r.hs ? img(headshot(R.l, r.id), '', 'hs') : '<img class="hs" alt="">'}<span><span class="nm">${esc(r.name)}</span><div class="sub">${esc(archName(C, r))}</div></span></span></td>
+      <td class="l"><span class="who">${r.team_id ? img(logo(r.team_id)) : ''}<span>${esc(r.tname)}</span></span></td>
+      <td>${esc(r.cls || '—')}</td><td>${htStr(r.ht) || '—'}</td><td class="muted">${esc(r.pos)}</td><td>${f1(r.mpg)}</td><td>${f1(r.ppg)}</td>
+      <td>${rv(r.r)}</td><td>${rv(r.boxr)}</td><td>${r.wa == null ? '—' : r.wa.toFixed(1)}</td><td><b>${r.pro.toFixed(1)}</b></td></tr>`).join('');
+    $$('#xt tr[data-pid]').forEach(tr => tr.onclick = () => openPlayer(C, +tr.dataset.pid));
   };
+  sortable($('#xt'), st, draw);
+  $('#xq').oninput = e => { st.q = e.target.value; draw(); };
+  [['#xcls', 'cls'], ['#xpos', 'pos'], ['#xconf', 'conf']].forEach(([id, k]) => { $(id).onchange = e => { st[k] = e.target.value; draw(); }; });
   draw();
 };
+
+/* shot chart: 2.5 ft bins on a half court, hoop at (25, 0); dot size = attempts, color = makes vs expected */
+function shotChart(bins) {
+  const S = 6, NX = 20, CELL = 2.5, W = 50 * S, H = 35 * S, Y = y => (y + 5) * S;
+  const max = Math.max(...bins.map(b => b[1]));
+  const dots = bins.map(([c, a, m, x10]) => {
+    const cx = ((c % NX) + .5) * CELL * S, cy = (Math.floor(c / NX) + .5) * CELL * S;
+    const d = (m - x10 / 10) / a;
+    const col = a < 3 ? '#9aa6b5' : d > .08 ? 'var(--good)' : d < -.08 ? 'var(--bad)' : '#9aa6b5';
+    return `<circle cx="${cx}" cy="${cy}" r="${Math.max(2, 7 * Math.sqrt(a / max))}" fill="${col}" fill-opacity=".8"><title>${m} of ${a} made; ${(x10 / 10).toFixed(1)} expected</title></circle>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block" role="img" aria-label="Shot chart">
+    <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" fill="#fbfcfd" stroke="#c7d0db"/>
+    <rect x="${19 * S}" y="0" width="${12 * S}" height="${Y(13.75)}" fill="none" stroke="#c7d0db"/>
+    <path d="M ${(25 - 21.65) * S} 0 L ${(25 - 21.65) * S} ${Y(4.7)} A ${22.15 * S} ${22.15 * S} 0 0 0 ${(25 + 21.65) * S} ${Y(4.7)} L ${(25 + 21.65) * S} 0" fill="none" stroke="#c7d0db"/>
+    <circle cx="${25 * S}" cy="${Y(0)}" r="${.75 * S}" fill="none" stroke="#e5671b" stroke-width="1.5"/>
+    <line x1="${22 * S}" x2="${28 * S}" y1="${Y(-1.2)}" y2="${Y(-1.2)}" stroke="#667385" stroke-width="1.5"/>${dots}</svg>`;
+}
 
 /* ------------------------------------------------------------------ player modal */
 function bindPlayerLinks(C, el) {
@@ -750,11 +865,23 @@ function bindPlayerLinks(C, el) {
 async function openPlayer(C, id) {
   const p = C.byId.get(id);
   if (!p) return;
-  const [trends, hist] = await Promise.all([load(`${C.key}/trends`), load(`${R.l}/history`)]);
+  const prof = C.meta.profile || {};
+  const [trends, hist, shots] = await Promise.all([load(`${C.key}/trends`), load(`${R.l}/history`),
+    prof.shots && p.team_id && p.sfga ? load(`${C.key}/shots/${p.team_id}`) : null]);
   const dlg = $('#modal');
   const models = C.meta.models;
   const tr = trends && trends.players[String(id)];
   const h = hist && hist[String(id)];
+  const arch = (prof.archetypes || [])[p.arch];
+  const skills = p.o_efg == null ? '' : `<h3>How the impact happens</h3>
+    <table><thead><tr><th class="l">On offense</th><th></th><th class="l">On defense</th><th></th></tr></thead><tbody>
+    ${[0, 1, 2, 3].map(i => `<tr><td class="l muted">${SKILLS[i][1]}</td><td>${rv(p[SKILLS[i][0]], 4)}</td><td class="l muted">${SKILLS[i + 4][1]}</td><td>${rv(p[SKILLS[i + 4][0]], 4)}</td></tr>`).join('')}
+    </tbody></table><p class="note">Change in the team's rate with this player on the floor, in percentage points, adjusted for teammates and opponents. Positive is good in every row.</p>`;
+  const bins = shots && shots[String(id)];
+  const shotSec = p.sfga ? `<h3>Shots</h3>
+    <div class="kv"><div><b>${f0(p.sfga)}</b><span>Shots charted</span></div><div><b>${f1(p.sq)}</b><span>Shot quality (expected eFG%)</span></div>
+      <div><b class="${cls(p.sm)}">${fr(p.sm)}</b><span>Shot-making vs expected</span></div><div><b>${f0(p.rim)} / ${f0(p.mid)} / ${f0(p.thr)}</b><span>% inside 10 ft / mid / three</span></div></div>
+    ${bins ? `${shotChart(bins)}<p class="note">Bigger dots are more attempts. Green spots are makes above what the league converts from there; red is below. League-average shot quality is ${prof.lg_xefg}.</p>` : ''}` : '';
   const brk = p.raw_net == null ? '' : `<h3>Where the rating comes from</h3><table><thead><tr><th class="l"></th><th>Off</th><th>Def</th><th>Total</th></tr></thead><tbody>
     ${[['Raw on-court plus-minus', 'raw'], ['Teammate adjustment', 'tm'], ['Opponent adjustment', 'opp']].map(([n, k]) =>
       `<tr><td class="l muted">${n}</td><td>${rv(p[k + '_off'], 8)}</td><td>${rv(p[k + '_def'], 8)}</td><td>${rv(p[k + '_net'], 8)}</td></tr>`).join('')}
@@ -768,16 +895,19 @@ async function openPlayer(C, id) {
     </tbody></table>` : '';
   dlg.innerHTML = `<div class="md"><button class="x" aria-label="Close">×</button>
     <div class="md-h">${p.hs ? img(headshot(R.l, id), p.name) : ''}<div><div class="nm">${esc(p.name)}</div>
-      <div class="muted">${p.team ? `<a href="${href('team', p.team_id)}">${esc(p.team.short)}</a>` : ''}${p.jersey ? ` · #${esc(p.jersey)}` : ''}${p.pos ? ` · ${esc(p.pos)}` : ''} · ${p.gp} games, ${f0(p.min)} minutes</div></div></div>
-    <div class="kv"><div><b>${f1(p.mpg)}</b><span>Minutes</span></div><div><b>${f1(p.ppg)}</b><span>Points</span></div><div><b>${f1(p.rpg)}</b><span>Rebounds</span></div><div><b>${f1(p.apg)}</b><span>Assists</span></div></div>
+      <div class="muted">${[p.team ? `<a href="${href('team', p.team_id)}">${esc(p.team.short)}</a>` : '', p.jersey ? `#${esc(p.jersey)}` : '', esc(p.pos), esc(p.cls), htStr(p.ht)].filter(Boolean).join(' · ')}</div>
+      ${arch ? `<div class="small"><b>${esc(arch.name)}</b> <span class="muted">${esc(arch.blurb)}</span></div>` : ''}</div></div>
+    <div class="kv"><div><b>${f1(p.mpg)}</b><span>Minutes</span></div><div><b>${f1(p.ppg)}</b><span>Points</span></div><div><b>${f1(p.rpg)}</b><span>Rebounds</span></div><div><b>${f1(p.apg)}</b><span>Assists</span></div>
+      ${p.wa != null ? `<div><b>${p.wa.toFixed(1)}</b><span>Wins added</span></div>` : ''}${p.pro != null ? `<div><b>${p.pro.toFixed(0)}</b><span>Prospect score</span></div>` : ''}</div>
     <h3>Ratings, points per 100 possessions</h3>
     <table><thead><tr><th class="l">Model</th><th>Offense</th><th>Defense</th><th>Total</th></tr></thead><tbody>
       ${models.map(m => `<tr><td class="l">${esc(m.label)}</td><td>${rv(p['o_' + m.key], 8)}</td><td>${rv(p['d_' + m.key], 8)}</td><td><b>${rv(p['r_' + m.key], 8)}</b></td></tr>`).join('')}
     </tbody></table>
-    <p class="note">D1 rank ${p.rank} of ${C.P.length} (ridge).${p.low ? ' Under 200 minutes, so the regression keeps this rating close to average.' : ''}</p>
-    ${trend}${brk}${history}</div>`;
+    <p class="note">${p.gp} games, ${f0(p.min)} rated minutes. D1 rank ${p.rank} of ${C.P.length} (ridge).${p.low ? ' Under 200 minutes, so the regression keeps this rating close to average.' : ''}</p>
+    ${skills}${shotSec}${trend}${brk}${history}</div>`;
   $('.x', dlg).onclick = () => dlg.close();
   dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  bindPlayerLinks(C, dlg);
   if (!dlg.open) dlg.showModal();
 }
 
@@ -904,7 +1034,15 @@ PAGES.homecourt = async (C, main) => {
 
 /* ------------------------------------------------------------------ page: about */
 PAGES.about = async (C, main) => {
-  const v = C.meta.validation, bt = C.meta.backtest;
+  const v = C.meta.validation, bt = C.meta.backtest, prof = C.meta.profile || {};
+  const mk = await load(`${R.l}/market`);
+  const mLabel = m => new Date(m + '-15T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  const market = mk && mk.rows.length ? `<h2>How it compares with the betting line, ${LEAGUE_NAME[R.l].toLowerCase()}</h2>
+    <p>Each week's games were projected with ratings refit on earlier games only, using the players who actually played, and scored against the line and the final margin.</p>
+    <div class="tbl-wrap" style="max-width:760px"><table><thead><tr><th class="l">Month</th><th>Games with a line</th><th>Model avg miss</th><th>Line avg miss</th><th>Model picked winner</th><th>Line picked winner</th></tr></thead><tbody>
+    ${mk.rows.map(r => `<tr><td class="l">${mLabel(r.month)}</td><td>${r.games.toLocaleString()}</td><td>${r.model.toFixed(2)}</td><td><b>${r.line.toFixed(2)}</b></td><td>${pct(r.model_win)}</td><td>${pct(r.line_win)}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="note">2025–26 uses DraftKings closing lines; this season uses the line ESPN lists, through ${mk.through}. The line is more accurate every month. The model starts a season about two points behind and closes most of the gap by February. In testing, betting the model's side against the spread won about half the time under every rule tried, so read the projections as forecasts, not picks.</p>` : '';
   const wantBox = C.meta.box_prior ? 'new' : undefined;
   const chosen = !bt ? null : C.meta.proj_model !== 'prior' ? 'ridge' :
     (Object.keys(bt.variants).find(k => bt.variants[k].decay === C.meta.prior_weight && (bt.variants[k].box || undefined) === wantBox)
@@ -919,6 +1057,12 @@ PAGES.about = async (C, main) => {
     <p>Every game is cut into stints: stretches where the same ten players are on the floor. Each stint is a row in a regression whose inputs are the ten players and whose output is the scoring margin per 100 possessions. Because all ten players are in every row, a player gets no credit for great teammates and no penalty for tough opponents. That's adjusted plus-minus.</p>
     <p>A ridge penalty (the “regularized” in RAPM) pulls everyone toward average, and pulls hardest on players with few minutes, so a hot 40-minute sample can't top the list. The penalty strength is picked by cross-validation, holding out whole games. A second fit splits each rating into offense (points added) and defense (points prevented).</p>
     <p>Each season is fit separately: a player's 2025–26 rating comes only from 2025–26 games. The one exception is the prior option below, which uses the previous season's rating as a starting point. The ratings menu offers four fits of the same data: <b>ridge</b> (this season only), <b>ridge with a prior</b> (shrinks toward the player's previous rating instead of toward zero, which matters early in a season; players with no rating last season start from a box-score estimate instead), <b>lasso</b> (keeps only the impacts the data clearly supports), and <b>elastic net</b> (a blend).</p>
+    <h2>Wins added, skills, shots and roles</h2>
+    <p><b>Wins added</b> turns a rating into season value: (RAPM − replacement level) × possessions played ÷ 100 gives points, and ${prof.ppw || 'about 32'} points of margin buy one win. Replacement level (${prof.repl != null ? fr(prof.repl) : 'about −1'} this season) is the minutes-weighted rating of players outside their team's top seven in minutes.</p>
+    <p><b>Skill ratings</b> rerun the RAPM regression with four different outcomes in place of points: effective field-goal percentage, turnover rate, offensive-rebound rate and free-throw rate. Each player gets an offensive and a defensive number for each, in percentage points, signed so positive is good.</p>
+    <p><b>Shot quality and shot-making</b> come from ESPN's shot locations. Every shot gets a make probability from the league's own results for that kind of shot (at the rim, two-point jumper, three) at that distance. Shot quality is the expected effective FG% of a player's shots; shot-making is the actual minus the expected.</p>
+    <p><b>Roles</b> describe offensive style and size. Players are clustered on shot volume, three-point and free-throw rates, assists, turnovers, offensive rebounds, how much they shoot inside 10 feet and from midrange, height, and listed position at half weight, using 2025–26 players with 150+ minutes. Position only nudges: a guard can land in any role. Ten groups were kept and named by hand; each player gets the nearest one${prof.archetypes ? ': ' + prof.archetypes.map(a => esc(a.name).toLowerCase()).join(', ') : ''}. Styles blend into each other, so players near a boundary could reasonably carry either label.</p>
+    <p><b>Scouting reports</b> on team pages are written from the team's four factors and their D1 ranks, its shot mix, and its players' ratings. <b>Prospect scores</b> are a hand-weighted index, explained on the Prospects page.</p>
     <h2>Game projections</h2>
     <ol>
       <li>Each player is expected to play their season average minutes. The active players' minutes are scaled so the five spots add up to 200, with nobody over 40.</li>
@@ -932,6 +1076,7 @@ PAGES.about = async (C, main) => {
     ${bt ? `<p>Out-of-sample test: ratings refit on the ${bt.train_games} games before ${dayLong(bt.cutoff)}, then used to project every later D1-vs-D1 game with the players who actually dressed. Each row is a different weight on last season's rating as the starting point; the penalty is re-chosen by cross-validation for each. The row marked “used” is the site's setting.</p>
     <div class="tbl-wrap" style="max-width:760px"><table><thead><tr><th class="l">Ratings</th><th>Games</th><th>Avg miss (pts)</th><th>RMSE</th><th>Picked winner</th><th>Calibration slope</th></tr></thead><tbody>${btRows}</tbody></table></div>
     <p class="note">Avg miss is the mean absolute error of the projected margin. A calibration slope near 1 means projected spreads are the right size: 1.2 would mean real margins run 20% wider than projected.</p>` : '<p>No backtest for this season.</p>'}
+    ${market}
     <h2>Pipeline checks, ${label(R.s)}</h2>
     <div class="stats" style="max-width:900px">
       <div><b>${v.corr_margin}</b><span>Team rating vs actual margin (correlation)</span></div>

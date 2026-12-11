@@ -1,37 +1,38 @@
 {
-  "n_games": 1776,
-  "mean_mae_minutes": 0.38999662466557466,
-  "median_mae_minutes": 0.3149999999999996,
-  "p95_mae_minutes": 0.7846296296296297,
+  "n_games": 2024,
+  "mean_mae_minutes": 0.3850929082225357,
+  "median_mae_minutes": 0.3133333333333336,
+  "p95_mae_minutes": 0.7803913043478259,
   "threshold": 1.5,
-  "n_excluded": 15,
+  "n_excluded": 16,
   "excluded_game_ids": [
     401911493,
     401912506,
     401913754,
-    401915962,
     401918446,
     401918685,
     401918771,
     401918842,
+    401920091,
     401921614,
     401923435,
     401923437,
     401923438,
+    401927992,
     401928014,
     401928215,
     401929030
   ],
   "qa_counts": {
-    "toggle_errors": 1145,
-    "forced_on": 2078,
-    "overfull": 2189,
+    "toggle_errors": 1272,
+    "forced_on": 2347,
+    "overfull": 2450,
     "bad_starters": 1,
     "no_subs": 0
   },
-  "included_games": 1761,
+  "included_games": 2008,
   "included_date_range": [
     "2026-11-01",
-    "2026-12-03"
+    "2026-12-09"
   ]
 }

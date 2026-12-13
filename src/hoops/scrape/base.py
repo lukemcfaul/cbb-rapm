@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import time
 import urllib.parse
@@ -35,8 +36,27 @@ import requests
 ROOT = Path(__file__).resolve().parents[3]  # repo root
 RAW = ROOT / "data" / "raw"
 USER_AGENT = "FloorTime/1.0 (github.com/lukemcfaul/cbb-rapm; luke.mcfaul@gmail.com)"
+BROWSER_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+              "AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/131.0.0.0 Safari/537.36")
 AGENT_TOKEN = "floortime"  # token matched against robots.txt User-agent lines
 ROBOTS_TTL = 7 * 24 * 3600  # re-fetch a host's robots.txt after a week
+
+
+def load_env() -> None:
+    """Load KEY=VALUE lines from <repo>/.env into os.environ (no overrides)."""
+    path = ROOT / ".env"
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, val = line.partition("=")
+        os.environ.setdefault(key.strip(), val.strip())
+
+
+load_env()
 
 
 class RobotsDisallowed(Exception):
@@ -120,20 +140,25 @@ class Client:
     min_interval : float
         Minimum seconds between requests to the same host (floor 1.5; raised
         further by the host's robots.txt Crawl-delay).
+    browser : bool
+        Personal-use mode: send a normal browser User-Agent and skip the
+        robots.txt check (the per-host throttle still applies). Default off so
+        existing callers keep identifying themselves and honoring robots.
     """
 
     _last_hit: dict[str, float] = {}      # host -> monotonic time, shared
     _robots_mem: dict[str, _Robots] = {}  # host -> parsed rules, shared
 
     def __init__(self, source: str, min_interval: float = 1.5,
-                 timeout: float = 30.0, check_robots: bool = True):
+                 timeout: float = 30.0, check_robots: bool = True,
+                 browser: bool = False):
         self.source = source
         self.dir = RAW / source
         self.min_interval = max(1.5, min_interval)
         self.timeout = timeout
-        self.check_robots = check_robots
+        self.check_robots = check_robots and not browser
         self.session = requests.Session()
-        self.session.headers["User-Agent"] = USER_AGENT
+        self.session.headers["User-Agent"] = BROWSER_UA if browser else USER_AGENT
         self.requests_made = 0  # live (non-cache) fetches this process
 
     # -- robots ---------------------------------------------------------

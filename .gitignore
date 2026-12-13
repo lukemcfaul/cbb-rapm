@@ -1,7 +1,13 @@
+# API keys — never commit
+.env
 # raw ESPN extracts are re-downloadable (python -m hoops.fetch); processed outputs are kept
 data/*/raw/
 # scraper response cache (hoops.scrape.*) — re-fetchable, politely
 data/raw/
+# experiment outputs are rebuildable; keep only the small inputs CI needs
+data/mbb/exp/*
+!data/mbb/exp/games.parquet
+!data/mbb/exp/absences.parquet
 __pycache__/
 *.pyc
 .pytest_cache/

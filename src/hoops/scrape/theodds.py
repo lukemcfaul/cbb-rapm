@@ -16,8 +16,10 @@ book's current/open number. This returns EVERY major US book's spread+total
 per game, enabling consensus/best-line and real closing-line-value analysis
 for the model-vs-market pages.
 
-Functions return (DataFrame, quota_headers). Responses are cached under
-data/raw/theodds/ keyed by date, so repeated same-day runs spend no credits.
+Functions return a DataFrame; the quota headers from the most recent live call
+are available from `last_quota()` (empty when the response came from cache).
+Responses are cached under data/raw/theodds/ keyed by date, so repeated
+same-day runs spend no credits.
 
     cd src && THEODDS_API_KEY=... python3 -m hoops.scrape.theodds --league mbb smoke
 """
@@ -46,9 +48,32 @@ def _key() -> str:
     return k
 
 
+_QUOTA: dict[str, str] = {}  # last live response's x-requests-* headers
+
+
+def last_quota() -> dict[str, str]:
+    """Quota headers from the most recent *live* call ({} if served from cache).
+
+    Keys: requests_remaining, requests_used, requests_last (credits this call).
+    """
+    return dict(_QUOTA)
+
+
+def _capture(resp, *_a, **_kw):
+    """requests response hook: stash the API's credit accounting headers."""
+    got = {k.lower()[len("x-requests-"):].replace("-", "_"): v
+           for k, v in resp.headers.items() if k.lower().startswith("x-requests-")}
+    if got:
+        _QUOTA.clear()
+        _QUOTA.update(got)
+    return resp
+
+
 def _client() -> Client:
     # keyed API, no robots gating needed (and /robots.txt isn't served)
-    return Client("theodds", check_robots=False)
+    c = Client("theodds", check_robots=False)
+    c.session.hooks["response"].append(_capture)
+    return c
 
 
 def sports(refresh: bool = False) -> pd.DataFrame:
@@ -92,8 +117,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--league", choices=list(SPORT), default="mbb")
     ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--markets", default="spreads,totals",
+                    help="comma list: h2h,spreads,totals (1 credit each)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("smoke", help="list sports (free) + one odds pull (2 credits)")
+    sub.add_parser("smoke", help="list sports (free) + one odds pull (1 credit/market)")
     a = ap.parse_args()
 
     try:
@@ -103,10 +130,11 @@ def main() -> None:
         return
     cbb = s[s["key"].isin(SPORT.values())]
     print(f"sports: {len(s)} total; CBB entries:\n{cbb[['key', 'title', 'active']]}")
-    df = odds(a.league, refresh=a.refresh)
+    df = odds(a.league, markets=a.markets, refresh=a.refresh)
     print(f"odds {a.league}: {len(df)} rows, "
           f"{df['game_id'].nunique() if len(df) else 0} games, "
           f"{df['book'].nunique() if len(df) else 0} books")
+    print(f"quota: {last_quota() or 'n/a (served from cache)'}")
 
 
 if __name__ == "__main__":

@@ -27,13 +27,107 @@
    "side_id": 155,
    "side_label": "North Dakota Fighting Hawks +10.5",
    "book": "Draft Kings",
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 82,
+   "final_away": 72,
+   "recorded": "2026-12-13T02:43:45+00:00",
+   "graded": "2026-12-13T19:46:41+00:00"
+  },
+  {
+   "date": "2026-12-13",
+   "game_id": 401921705,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 248,
+     "name": "Houston Cougars"
+    },
+    "away": {
+     "id": 99,
+     "name": "LSU Tigers"
+    }
+   },
+   "neutral": true,
+   "tip": "2026-12-13T20:30Z",
+   "line_home": 10.5,
+   "model_margin_home": 6.21,
+   "edge": -4.29,
+   "side": "away",
+   "side_id": 99,
+   "side_label": "LSU Tigers +10.5",
+   "book": "Draft Kings",
    "status": "pending",
    "result": null,
    "units": null,
    "final_home": null,
    "final_away": null,
-   "recorded": "2026-12-13T02:43:45+00:00"
+   "recorded": "2026-12-13T19:46:41+00:00"
+  },
+  {
+   "date": "2026-12-13",
+   "game_id": 401917572,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2501,
+     "name": "Portland Pilots"
+    },
+    "away": {
+     "id": 331,
+     "name": "Eastern Washington Eagles"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-13T21:00Z",
+   "line_home": 3.5,
+   "model_margin_home": 7.79,
+   "edge": 4.29,
+   "side": "home",
+   "side_id": 2501,
+   "side_label": "Portland Pilots -3.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-13T19:46:41+00:00"
+  },
+  {
+   "date": "2026-12-13",
+   "game_id": 401920352,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 16,
+     "name": "Sacramento State Hornets"
+    },
+    "away": {
+     "id": 2492,
+     "name": "Pepperdine Waves"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-13T22:00Z",
+   "line_home": -3.5,
+   "model_margin_home": -7.4,
+   "edge": -3.9,
+   "side": "away",
+   "side_id": 2492,
+   "side_label": "Pepperdine Waves -3.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-13T19:46:41+00:00"
   }
  ],
- "updated": "2026-12-13T02:56:06+00:00"
+ "updated": "2026-12-13T19:46:45+00:00"
 }

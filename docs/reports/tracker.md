@@ -30,9 +30,8 @@ and keeps a game when **all** of these hold:
 | `game_id` not already in the ledger | second run of the day adds nothing |
 
 The projection is the same one the site shows: `sim.model_inputs` (roster mode,
-season-average minutes filling 200) through `sim.game_projection`. No edge
-threshold is applied — every qualifying game is recorded, and the edge buckets in
-the payload let the reader cut the record afterwards.
+season-average minutes filling 200) through `sim.game_projection`. A pick exists only when |model − line| > 3.5 (MIN_EDGE, added 2026-12-12 before any
+row was graded); the edge buckets (0/4/6/8) in the payload cut the record further.
 
 One entry:
 

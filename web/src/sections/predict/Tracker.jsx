@@ -45,8 +45,9 @@ export default function Tracker({ C, route }) {
     <>
       <h1>Pick tracker</h1>
       <p className="lede">
-        A forward betting ledger for the {LEAGUE_NAME[route.l].toLowerCase()} model: every pick recorded in the
-        morning, before tip, from that day's ratings — then graded the next day and never touched again.
+        A forward betting ledger for the {LEAGUE_NAME[route.l].toLowerCase()} model: a pick is recorded in the
+        morning, before tip, only when the model and the market disagree by more than 3.5 points (spreads capped
+        at ±12) — then graded the next day and never touched again.
       </p>
 
       {tk.loading ? <Loading /> : !tk.data ? (

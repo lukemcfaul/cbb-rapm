@@ -59,7 +59,7 @@ def test_away_side_label_and_negative_edge():
 
 
 def test_pickem_label():
-    (p,) = one_game(spread=0.0, margin=3.0)
+    (p,) = one_game(spread=0.0, margin=4.0)
     assert p["side"] == "home" and p["side_label"] == "Team 1 pk"
 
 
@@ -173,7 +173,7 @@ def test_summary_record_buckets_months_and_curve():
     buckets = {b["edge"]: b for b in s["by_edge"]}
     assert [b["edge"] for b in s["by_edge"]] == list(T.EDGE_BUCKETS)
     assert buckets[0]["n"] == 4                      # every graded pick
-    assert buckets[2]["n"] == 3                      # |edge| >= 2 drops the 1.0
+    assert buckets[4]["n"] == 2                      # |edge| >= 4 drops the 1.0 and 3.0
     assert buckets[4]["n"] == 2 and buckets[4]["w"] == 2
     assert buckets[8]["n"] == 1                      # the -9.0 counts by magnitude
 
@@ -247,7 +247,7 @@ def test_record_picks_end_to_end_with_injected_inputs(tmp_path, monkeypatch):
     s = sched([(101, "2026-12-13T23:00Z", 1, 2, "STATUS_SCHEDULED"),
                (102, "2026-12-13T23:30Z", 3, 4, "STATUS_SCHEDULED"),
                (103, "2026-12-13T23:30Z", 1, 3, "STATUS_SCHEDULED")])
-    odds = {"101": {"spread": -3.0}, "102": {"spread": -20.0}, "103": {"spread": 2.0}}
+    odds = {"101": {"spread": -3.0}, "102": {"spread": -20.0}, "103": {"spread": 8.0}}
     monkeypatch.setattr(T.S, "game_projection", lambda mi, h, a, n: (2.0, 140.0))
     added = T.record_picks("mbb", 2027, sched=s, odds=odds, mi={"d1": D1}, now=NOW, path=path)
     assert [e["game_id"] for e in added] == [101, 103]      # 102 is outside the cap

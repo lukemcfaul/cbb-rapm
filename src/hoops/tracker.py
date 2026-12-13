@@ -41,11 +41,14 @@ ET = ZoneInfo("America/New_York")
 # model's blowout tail is its weakest region and the market's juice there is the
 # worst. hoops.marketeval imports this for the edge board.
 MAX_ABS_SPREAD = 12.0
+# a pick exists only when the model disagrees with the line by MORE than this
+# (added 2026-12-12, same day the ledger started; no graded row predates it)
+MIN_EDGE = 3.5
 # 1 unit risked at -110 returns 100/110 on a win, loses the unit, refunds a push.
 WIN_UNITS = 0.91
 # Cumulative disagreement thresholds, as everywhere else in the project
 # (vegas.EDGES / marketeval.EDGES): "the model was at least N points off the line".
-EDGE_BUCKETS = (0, 2, 4, 6, 8)
+EDGE_BUCKETS = (0, 4, 6, 8)
 # The ledger starts here; earlier games are deliberately NOT retro-filled.
 START_DATE = "2026-12-13"
 LEDGER_NAME = "picks_ledger.json"
@@ -92,14 +95,15 @@ def side_label(name: str, spread: float) -> str:
 
 def candidates(league: str, season: int, sched: pd.DataFrame, odds: dict, d1: set[int],
                project, now: datetime, day: str | None = None,
-               max_abs_spread: float = MAX_ABS_SPREAD) -> list[dict]:
+               max_abs_spread: float = MAX_ABS_SPREAD,
+               min_edge: float = MIN_EDGE) -> list[dict]:
     """Pending pick rows for today's not-yet-tipped lined games.
 
     `project(home, away, neutral) -> (model home margin, total)`; `odds` is
     hoops.odds.upcoming()'s {game_id: {"spread": home margin implied, ...}}.
     Games are kept only when: Eastern tip day == `day` (default: today in ET),
     status still scheduled, tip strictly in the future, both teams D1, a spread
-    is posted, and |spread| <= max_abs_spread.
+    is posted, |spread| <= max_abs_spread, and |model - line| > min_edge.
     """
     day = day or now.astimezone(ET).strftime("%Y-%m-%d")
     out = []
@@ -124,6 +128,8 @@ def candidates(league: str, season: int, sched: pd.DataFrame, odds: dict, d1: se
         neutral = bool(r.neutral_site) if pd.notna(r.neutral_site) else False
         margin, _ = project(h, a, neutral)
         edge = round(margin - spread, 2)
+        if abs(edge) <= min_edge:           # only record real disagreements
+            continue
         home_side = edge > 0
         tid = h if home_side else a
         nm = _s(getattr(r, "home_display_name" if home_side else "away_display_name", "")) or str(tid)

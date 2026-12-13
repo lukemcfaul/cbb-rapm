@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { LEAGUE_NAME, label } from '../lib/format.js';
 import { store } from '../lib/store.js';
-import { SECTIONS, sectionOf } from '../registry.jsx';
+import { SECTIONS, sectionOf, isGlobal } from '../registry.jsx';
+import { href } from '../router.js';
 
 const KEEPABLE = ['today', 'games', 'teams', 'players', 'lineups', 'stanford', 'prospects', 'homecourt', 'sims', 'market', 'about',
-  'bracket', 'matchup', 'conferences', 'styles', 'compare', 'awards'];
+  'bracket', 'matchup', 'conferences', 'styles', 'compare', 'awards', 'edge'];
 
 /* Light is the default; 'dark' is opt-in. index.html sets data-theme from
  * localStorage before first paint; this keeps attribute + metas in sync. */
@@ -64,7 +65,7 @@ export default function Header({ INDEX, route }) {
         <nav className="nav sections" aria-label="Sections">
           {SECTIONS.map(s => (
             <a key={s.key} className={s.key === section ? 'on' : ''}
-               href={`#/${route.l}/${route.s}/${s.pages[0][0]}`}>{s.name}</a>
+               href={href(route, s.pages[0][0])}>{s.name}</a>
           ))}
         </nav>
         <div className="top-controls">
@@ -90,7 +91,7 @@ export default function Header({ INDEX, route }) {
           <nav className="subnav" aria-label={active?.name}>
             {subPages.map(([p, n]) => (
               <a key={p} className={route.page === p || (p === 'games' && route.page === 'game') || (p === 'teams' && route.page === 'team') ? 'on' : ''}
-                 href={`#/${route.l}/${route.s}/${p}`}>{n}</a>
+                 href={href(route, p)}>{n}</a>
             ))}
           </nav>
         </div>

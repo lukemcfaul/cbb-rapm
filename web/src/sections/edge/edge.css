@@ -1,0 +1,87 @@
+/* Model Edge page + teaser. Prefix: ed-. Tokens only (docs/STYLE.md) — this is
+ * rendered as a Floor Time feature, so none of the sister site's own palette
+ * appears here. Built on the shared primitives: .hero, .tiles/.tile, .card,
+ * .tbl-wrap, .tag, .placeholder. */
+
+/* ------------------------------------------------------------------ hero */
+.ed-hero .lede { max-width: 76ch; }
+.ed-ext {
+  display: inline-block; margin-top: 14px;
+  background: var(--surface); border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
+  color: var(--accent-ink); font-weight: 600;
+}
+.ed-ext:hover { background: var(--surface); border-color: var(--accent); color: var(--accent-ink); }
+.ed-mock { display: block; margin: 0 0 18px; }
+
+/* --------------------------------------------------------------- sections */
+.ed-sec { margin: 0 0 30px; }
+.ed-sec h2 { text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+.ed-sub { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 12px; max-width: 80ch; }
+.ed-tiles { margin-bottom: 10px; }
+.ed .note { margin-top: 10px; }
+.ed-foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--border); }
+.ed-foot a { color: var(--accent-ink); font-weight: 550; }
+.ed-narrow { max-width: 520px; }
+.ed-wide { max-width: 880px; }
+
+/* ----------------------------------------------------------- empty states */
+.ed-zero { max-width: 70ch; }
+.ed-zero-h { margin: 0; font-size: var(--fs-lg); font-weight: 600; color: var(--text); }
+.ed-zero-s { margin: 6px 0 0; color: var(--muted); font-size: var(--fs-sm); }
+
+.ed-ph { text-align: left; padding: 20px 22px; max-width: 70ch; }
+.ed-ph b { color: var(--text); font-size: var(--fs-lg); font-weight: 600; }
+.ed-ph p { margin: 6px 0 14px; font-size: var(--fs-sm); max-width: 66ch; }
+
+/* ------------------------------------------------------------- pick cards */
+.ed-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.ed-pick {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-1);
+  border-top: 3px solid var(--accent);
+  padding: 12px 14px;
+}
+.ed-pick-h { display: flex; align-items: baseline; gap: 10px; }
+.ed-side {
+  flex: 1; min-width: 0;
+  font: 600 20px/1.15 var(--font-display); letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.ed-edge {
+  flex: none; text-align: right; color: var(--accent-ink);
+  font-size: var(--fs-md); font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.ed-edge small { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.ed-mu { margin: 4px 0 9px; color: var(--text-2); font-size: var(--fs-sm); }
+.ed-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ed-chips .tag { font-variant-numeric: tabular-nums; }
+.tag.ed-inj { background: color-mix(in srgb, var(--warn) 14%, var(--surface)); color: var(--warn); font-weight: 600; }
+
+/* --------------------------------------------------------- result badges */
+.tag.ed-win { background: color-mix(in srgb, var(--good) 14%, var(--surface)); color: var(--good); font-weight: 650; }
+.tag.ed-loss { background: color-mix(in srgb, var(--bad) 13%, var(--surface)); color: var(--bad); font-weight: 650; }
+.tag.ed-push { background: var(--surface-2); color: var(--text-2); font-weight: 650; }
+
+/* ---------------------------------------------------------------- teaser */
+.ed-teaser {
+  display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow-1);
+  padding: 9px 14px; margin: 0 0 20px;
+}
+.ed-teaser:hover { border-color: var(--border-strong); border-left-color: var(--accent); color: inherit; background: var(--surface-2); }
+.ed-t-kick {
+  font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent-ink); flex: none;
+}
+.ed-t-main { font-weight: 650; font-variant-numeric: tabular-nums; flex: none; }
+.ed-t-sub { color: var(--muted); font-size: var(--fs-sm); flex: 1; min-width: 0; }
+.ed-t-go { flex: none; font-size: var(--fs-sm); font-weight: 550; color: var(--text-2); }
+.ed-t-go::after { content: " →"; }
+.ed-teaser:hover .ed-t-go { color: var(--accent-ink); }
+
+@media (max-width: 880px) {
+  .ed-picks { grid-template-columns: 1fr; }
+  .ed-t-sub { flex-basis: 100%; }
+}

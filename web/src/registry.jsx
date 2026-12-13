@@ -8,8 +8,15 @@ export const SECTIONS = [
   { key: 'predict', name: 'Predictions', pages: [['games', 'Schedule'], ['sims', 'Season sims'], ['bracket', 'Bracketology'], ['matchup', 'Matchup lab'], ['market', 'Model vs. market']] },
   { key: 'teams', name: 'Teams & Scouting', pages: [['teams', 'Ratings'], ['conferences', 'Conferences'], ['styles', 'Style map'], ['stanford', 'Stanford'], ['homecourt', 'Home court']] },
   { key: 'analytics', name: 'Players', pages: [['players', 'Ratings'], ['compare', 'Compare'], ['awards', 'Awards'], ['lineups', 'Lineups'], ['prospects', 'Prospects'], ['transfers', 'Transfers']] },
+  { key: 'edge', name: 'Model Edge', pages: [['edge', 'Picks & record']] },
   { key: 'about', name: 'About', pages: [['about', 'Methods']] },
 ];
+
+/* Pages that depend on neither league nor season. They also answer at the short
+ * URL #/<page> (the canonical form); #/<l>/<s>/<page> keeps working so the
+ * header's league/season controls never strand the reader. */
+export const GLOBAL_PAGES = ['edge'];
+export const isGlobal = p => GLOBAL_PAGES.includes(p);
 const HIDDEN_SECTION = { game: 'predict', team: 'teams' };
 export function sectionOf(page) {
   for (const s of SECTIONS) if (s.pages.some(p => p[0] === page)) return s.key;
@@ -36,5 +43,6 @@ export const PAGES = {
   lineups: lazy(() => import('./sections/analytics/Lineups.jsx')),
   prospects: lazy(() => import('./sections/analytics/Prospects.jsx')),
   transfers: lazy(() => import('./sections/analytics/Transfers.jsx')),
+  edge: lazy(() => import('./sections/edge/Edge.jsx')),
   about: lazy(() => import('./sections/About.jsx')),
 };

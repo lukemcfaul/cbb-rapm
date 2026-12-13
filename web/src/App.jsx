@@ -2,7 +2,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { load } from './data/loader.js';
 import { context } from './data/context.js';
 import { useRoute } from './router.js';
-import { PAGES } from './registry.jsx';
+import { PAGES, isGlobal } from './registry.jsx';
 import Header from './components/Header.jsx';
 import { Loading, Empty } from './components/ui.jsx';
 import { label, dayShort } from './lib/format.js';
@@ -42,7 +42,7 @@ function Shell({ INDEX }) {
           : !C ? <Loading />
           : (
             <>
-              <CoverageNote C={C} route={route} />
+              {isGlobal(route.page) ? null : <CoverageNote C={C} route={route} />}
               <Suspense fallback={<Loading />}>
                 <Page C={C} route={route} />
               </Suspense>

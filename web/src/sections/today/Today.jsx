@@ -11,6 +11,7 @@ import { href } from '../../router.js';
 import { Logo, WpBar, Empty } from '../../components/ui.jsx';
 import { scoreSlate, buildLede, favLine, lineText, pctW } from './watch.js';
 import LastNight from './LastNight.jsx';
+import EdgeTeaser from '../edge/Teaser.jsx';
 import './today.css';
 
 export default function Today({ C, route }) {
@@ -66,6 +67,8 @@ export default function Today({ C, route }) {
         <h1>{dayLong(today)}</h1>
         {lede ? <p className="td-lede">{lede}</p> : <p className="td-lede muted">Setting the scene…</p>}
       </header>
+
+      <EdgeTeaser />
 
       <section>
         <div className="td-shead">

@@ -20,6 +20,14 @@ dialog.pl-dlg::backdrop { background: rgb(0 0 0 / 0.55); }
 .pl-md h3 { margin: 20px 0 8px; font-size: 15px; font-weight: 600; }
 .pl-md tr.pl-dim td { color: var(--muted); }
 
+/* section heading with a control on the right (percentile mode toggle) */
+.pl-md .pl-h3row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; }
+.pl-md .pl-h3row h3 { margin-bottom: 0; }
+.pl-pctmode { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
+.pl-pctmode .seg button { padding: 3px 10px; font-size: 12px; }
+.pl-pctmode .seg button[disabled] { opacity: 0.45; cursor: not-allowed; }
+.pl-pctmode .seg button[disabled]:hover { color: var(--text-2); }
+
 /* stat strip inside the card */
 .pl-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); border: 1px solid var(--border); border-radius: var(--radius); margin: 10px 0; }
 .pl-kv > div { padding: 8px 12px; border-right: 1px solid var(--border); }

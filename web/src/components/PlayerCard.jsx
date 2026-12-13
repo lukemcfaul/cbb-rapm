@@ -6,6 +6,7 @@ import { load } from '../data/loader.js';
 import { href } from '../router.js';
 import { fr, f0, f1, cls, label, dayShort, headshot } from '../lib/format.js';
 import { Img, Rv } from './ui.jsx';
+import { GROUP_LABEL, posGroup, posPools, pctIn, pctMode, setPctMode } from './percentiles.js';
 import './playercard.css';
 
 /* legacy skill-RAPM columns: same regression as RAPM run on the four factors.
@@ -18,6 +19,25 @@ export const SKILLS = [['o_efg', 'Shooting'], ['o_tov', 'Ball security'], ['o_or
 export const ratesOf = C => {
   const r = (C.meta.profile || {}).rates;
   return r && r.list && r.list.length ? r.list : null;
+};
+
+/* a position group smaller than this gets a muted "n=" note on the card */
+const SMALL_GROUP = 20;
+
+/* "vs all" / "vs guards" segmented control for the card's percentile section.
+ * Disabled, with the reason, when no position is listed for the player. */
+const PctToggle = ({ grp, mode, onMode, n }) => {
+  const why = grp ? undefined : 'No position listed for this player, so only league-wide percentiles are available.';
+  return (
+    <span className="pl-pctmode" title={why}>
+      <span className="seg">
+        <button type="button" aria-pressed={mode === 'all'} onClick={() => onMode('all')}>vs all</button>
+        <button type="button" aria-pressed={mode === 'pos'} disabled={!grp} title={why}
+                onClick={() => onMode('pos')}>vs {grp ? GROUP_LABEL[grp] : 'position'}</button>
+      </span>
+      {grp && mode === 'pos' && n < SMALL_GROUP ? <span className="muted">n={n}</span> : null}
+    </span>
+  );
 };
 
 /* rate value + league-percentile bar: bar length = percentile; green/red above/
@@ -66,7 +86,9 @@ export default function PlayerCard({ C, route, id, onClose }) {
   const prof = C.meta.profile || {};
   const wantShots = !!(p && prof.shots && p.team_id && p.sfga);
   const [data, setData] = useState(null);
+  const [mode, setMode] = useState(pctMode);   /* 'all' | 'pos', kept for the session */
   const ref = useRef(null);
+  const onMode = m => { setPctMode(m); setMode(m); };
 
   useEffect(() => {
     if (!p) return undefined;
@@ -97,6 +119,21 @@ export default function PlayerCard({ C, route, id, onClose }) {
   const seasons = (INDEX && INDEX.seasons[route.l]) || [];
   const rates = ratesOf(C);
 
+  /* percentiles: the payload stores league-wide ones (p_* and the prospect
+   * score); the position-relative set is ranked here over the same qualified
+   * pool, restricted to the player's group. The toggle lives in the rates
+   * section, so position mode only applies when that section is on screen. */
+  const hasRates = !!(rates && rates.some(d => p['r_' + d.key] != null));
+  const grp = posGroup(p);
+  const metrics = (rates || []).map(d => ({ val: 'r_' + d.key, pct: 'p_' + d.key, hib: d.hib }))
+    .concat([{ val: 'pro', pct: 'pro', hib: 1 }]);
+  const usePos = hasRates && !!grp && mode === 'pos';
+  const pools = usePos ? posPools(C, metrics)[grp] : null;
+  const groupN = pools ? pools.n : 0;
+  const scope = usePos ? `among ${GROUP_LABEL[grp]} (n=${groupN})` : 'league-wide';
+  const posPct = (key, v, hib) => (v == null ? null : pctIn(pools.cols[key], v, hib));
+  const proPct = usePos && p.pro != null ? posPct('pro', p.pro, 1) : p.pro;
+
   const bio = [
     p.team ? <a key="t" href={href(route, 'team', p.team_id)}>{p.team.short}</a> : null,
     p.jersey ? `#${p.jersey}` : null,
@@ -122,7 +159,11 @@ export default function PlayerCard({ C, route, id, onClose }) {
           <div><b>{f1(p.rpg)}</b><span>Rebounds</span></div>
           <div><b>{f1(p.apg)}</b><span>Assists</span></div>
           {p.wa != null ? <div><b>{p.wa.toFixed(1)}</b><span>Wins added</span></div> : null}
-          {p.pro != null ? <div><b>{p.pro.toFixed(0)}</b><span>Prospect score</span></div> : null}
+          {p.pro != null ? (
+            <div title={`Prospect score percentile ${scope}`}>
+              <b>{f0(proPct)}</b><span>Prospect score{usePos ? ` (vs ${GROUP_LABEL[grp]})` : ''}</span>
+            </div>
+          ) : null}
         </div>
         <h3>Ratings, points per 100 possessions</h3>
         <table><thead><tr><th className="l">Model</th><th>Offense</th><th>Defense</th><th>Total</th></tr></thead><tbody>
@@ -135,18 +176,25 @@ export default function PlayerCard({ C, route, id, onClose }) {
         <p className="note">{p.gp} games, {f0(p.min)} rated minutes. D1 rank {p.rank} of {C.P.length} (ridge).
           {p.low ? ' Under 200 minutes, so the regression keeps this rating close to average.' : ''}</p>
 
-        {rates && rates.some(d => p['r_' + d.key] != null) ? (
+        {hasRates ? (
           <>
-            <h3>Skills: on-floor rates</h3>
-            <table><thead><tr><th className="l">Skill</th><th>Rate</th><th className="l">League percentile</th></tr></thead><tbody>
+            <div className="pl-h3row">
+              <h3>Skills: on-floor rates</h3>
+              <PctToggle grp={grp} mode={mode} onMode={onMode} n={groupN} />
+            </div>
+            <table><thead><tr><th className="l">Skill</th><th>Rate</th>
+              <th className="l">{usePos ? `Percentile vs ${GROUP_LABEL[grp]}` : 'League percentile'}</th></tr></thead><tbody>
               {rates.map(d => {
-                const v = p['r_' + d.key], pct = p['p_' + d.key];
+                const v = p['r_' + d.key], lg = p['p_' + d.key];
+                /* unqualified players have no stored percentile; keep them out of
+                 * the position ranking too, so both modes use the same pool */
+                const pct = lg == null ? null : usePos ? posPct('r_' + d.key, v, d.hib) : lg;
                 return (
                   <tr key={d.key}>
                     <td className="l muted" title={d.desc}>{d.label}</td>
                     <td><b>{v == null ? '—' : f1(v)}</b>{v != null && d.unit === '%' ? '%' : ''}</td>
                     <td className="l">{pct == null ? <span className="muted">—</span> : (
-                      <span className="rv">
+                      <span className="rv" title={`${Math.round(pct)}th percentile ${scope}`}>
                         <i style={{ width: Math.max((pct / 100) * 56, 2),
                                     background: d.hib === 0 ? 'var(--accent)' : pct >= 50 ? 'var(--good)' : 'var(--bad)' }} />
                         {f0(pct)}
@@ -156,7 +204,8 @@ export default function PlayerCard({ C, route, id, onClose }) {
                 );
               })}
             </tbody></table>
-            <p className="note">Each rate is the player's own counts over the opportunities that occurred while they were on the floor — no regression, so teammates can't blur the credit. Values are stabilized toward the league rate for small samples. Percentiles cover players with {prof.rates.min}+ minutes; 100 is best (usage is a style stat, neither good nor bad). Free-throw rate is FTA per 100 FGA.</p>
+            <p className="note">Each rate is the player's own counts over the opportunities that occurred while they were on the floor — no regression, so teammates can't blur the credit. Values are stabilized toward the league rate for small samples. Percentiles cover players with {prof.rates.min}+ minutes; 100 is best (usage is a style stat, neither good nor bad). Free-throw rate is FTA per 100 FGA.
+              {usePos ? ` Position mode ranks this player only against the ${groupN} qualified ${GROUP_LABEL[grp]} in this league-season${groupN < SMALL_GROUP ? ', a small group — read these as rough' : ''}.` : ''}</p>
           </>
         ) : p.o_efg != null ? (
           <>

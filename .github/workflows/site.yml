@@ -2,8 +2,11 @@ name: Build and deploy site
 
 # Every run (push to main, daily in season, or manual) pulls last night's ESPN data
 # for the current season, refits both leagues, rebuilds that season's data files,
-# and deploys. Nothing is committed back, so a push never redeploys stale scores:
-# the repo's own site/data for the current season is just the fallback snapshot.
+# and deploys. The one thing committed back is the forward pick ledger
+# (data/*/processed/picks_ledger.json, hoops.tracker): picks have to be written
+# down before tip and never rewritten, so they live in git history rather than
+# being regenerated. Everything else in site/data for the current season is just
+# the repo's fallback snapshot, so a push never redeploys stale scores.
 
 on:
   push:
@@ -13,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write      # the pick ledger is committed back to main
   pages: write
   id-token: write
 
@@ -42,9 +45,38 @@ jobs:
           pip install -r requirements.txt
           SEASON=$(python -c "import datetime as d; t=d.date.today(); print(t.year + (1 if t.month >= 8 else 0))")
           echo "Season $SEASON"
+          echo "SEASON=$SEASON" >> "$GITHUB_ENV"
           python run.py --league wbb --season "$SEASON" --refresh
           python run.py --league mbb --season "$SEASON" --refresh
-          python build_site.py --season "$SEASON"
+
+      # Forward pick ledger: grade yesterday's picks off the scores just refreshed,
+      # then record today's from this morning's ratings — before any of today's
+      # games tip, which is the whole point. Idempotent per day (keyed on game_id).
+      - name: Record and grade model picks
+        run: |
+          cd src
+          python -m hoops.tracker --league wbb
+          python -m hoops.tracker --league mbb
+
+      # The ledger is append-only history, so it is committed straight away,
+      # before the (slower) site build. A push with GITHUB_TOKEN does not
+      # re-trigger this workflow, so there is no loop.
+      - name: Commit the pick ledger
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/wbb/processed/picks_ledger.json data/mbb/processed/picks_ledger.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Ledger unchanged"
+          else
+            git commit -m "Tracker: picks + grades [auto]"
+            git push
+          fi
+
+      - name: Build site data
+        run: python build_site.py --season "$SEASON"
 
       - name: Set up Node
         uses: actions/setup-node@v4

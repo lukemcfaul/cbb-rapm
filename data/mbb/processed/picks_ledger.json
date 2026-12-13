@@ -1,0 +1,101 @@
+{
+ "league": "mbb",
+ "start": "2026-12-13",
+ "price": -110,
+ "entries": [
+  {
+   "date": "2026-12-12",
+   "game_id": 401909498,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 156,
+     "name": "Creighton Bluejays"
+    },
+    "away": {
+     "id": 2250,
+     "name": "Gonzaga Bulldogs"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-13T03:00Z",
+   "line_home": 1.5,
+   "model_margin_home": 2.1,
+   "edge": 0.6,
+   "side": "home",
+   "side_id": 156,
+   "side_label": "Creighton Bluejays -1.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-13T02:43:45+00:00"
+  },
+  {
+   "date": "2026-12-12",
+   "game_id": 401920301,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2463,
+     "name": "Cal State Northridge Matadors"
+    },
+    "away": {
+     "id": 155,
+     "name": "North Dakota Fighting Hawks"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-13T03:00Z",
+   "line_home": 10.5,
+   "model_margin_home": 5.76,
+   "edge": -4.74,
+   "side": "away",
+   "side_id": 155,
+   "side_label": "North Dakota Fighting Hawks +10.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-13T02:43:45+00:00"
+  },
+  {
+   "date": "2026-12-12",
+   "game_id": 401929007,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 62,
+     "name": "Hawai'i Rainbow Warriors"
+    },
+    "away": {
+     "id": 2545,
+     "name": "SE Louisiana Lions"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-13T04:59Z",
+   "line_home": 11.5,
+   "model_margin_home": 11.82,
+   "edge": 0.32,
+   "side": "home",
+   "side_id": 62,
+   "side_label": "Hawai'i Rainbow Warriors -11.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-13T02:43:45+00:00"
+  }
+ ],
+ "updated": "2026-12-13T02:43:52+00:00"
+}

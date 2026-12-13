@@ -1,0 +1,52 @@
+/* Pick tracker. Prefix: tk-. Loaded alongside sims-market.css, whose section,
+ * tile and matchup idioms this page reuses deliberately — it is the market
+ * page's sibling and should read as the same family. Design tokens only. */
+
+/* The standing caveat, inverted from the market page's warning box: this one is
+ * the reassurance (recorded before tip), so it wears the accent, not --warn. */
+.tk-rules {
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--surface));
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin: 0 0 22px;
+  font-size: var(--fs-md);
+  color: var(--text-2);
+  max-width: 82ch;
+}
+.tk-rules b { color: var(--text); }
+.tk-rules a { color: var(--accent-ink); }
+
+/* empty state — the ledger starts empty and must still look deliberate */
+.tk-zero { max-width: 72ch; }
+.tk-zero b { color: var(--text); font-size: var(--fs-lg); }
+.tk-zero p { margin: 6px 0 0; color: var(--text-2); font-size: var(--fs-md); }
+
+/* cumulative-units chart */
+.tk-chart {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: 10px 12px 4px;
+  max-width: 760px;
+}
+.tk-chart svg { display: block; width: 100%; height: auto; }
+.tk-pt:hover circle:last-child { stroke-width: 3; }
+
+/* buckets + months side by side; stacks on narrow screens */
+.tk-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 860px) { .tk-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* result chips — color plus the word, never color alone */
+.tag.tk-win { background: color-mix(in srgb, var(--good) 14%, var(--surface)); color: var(--good); }
+.tag.tk-loss { background: color-mix(in srgb, var(--bad) 13%, var(--surface)); color: var(--bad); }
+.tag.tk-push { background: var(--surface-2); color: var(--text-2); }
+.tag.tk-void { background: var(--surface-2); color: var(--muted); }
+
+.tk-foot { margin-top: 22px; }

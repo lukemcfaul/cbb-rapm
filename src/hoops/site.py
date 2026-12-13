@@ -13,6 +13,7 @@ module only writes its data, one folder per league-season:
     site/data/<w|m>/<season>/sim.js        Monte Carlo season simulations (current season; hoops.sim)
     site/data/<w|m>/<season>/marketeval.js model vs. betting market (current season; hoops.marketeval)
     site/data/<w|m>/history.js             each player's rating in every season
+    site/data/<w|m>/tracker.js             forward pick ledger: picks recorded pregame (hoops.tracker)
     site/data/index.js                     which seasons exist
 
 Each file is a script that calls FT.put(key, payload), so the site also works when
@@ -613,6 +614,11 @@ def build_all(skip_lineups: bool = False, only: list[int] | None = None,
         mk = cfg.PROCESSED_DIR / "market.json"
         if mk.exists():
             _write(DATA / code / "market.js", f"{code}/market", json.loads(mk.read_text()))
+        try:  # forward pick ledger (tracker.js) — written by `python -m hoops.tracker`
+            from . import tracker as htracker
+            htracker.export_tracker(league, DATA / code)
+        except Exception as e:  # noqa: BLE001
+            print(f"[site] {league} pick tracker skipped: {e}")
     partial = {}
     for league, code in LEAGUES.items():
         cfg, _ = league_ctx(league)

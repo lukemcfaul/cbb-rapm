@@ -35,6 +35,7 @@ from scipy.stats import norm
 
 from . import project as P
 from . import sim as S
+from .tracker import MAX_ABS_SPREAD
 
 EDGES = (0, 2, 4, 6)   # minimum model-line disagreement, points
 MAX_EDGE_ROWS = 25
@@ -139,7 +140,12 @@ def completed(mi: dict, sched: pd.DataFrame, pbox: pd.DataFrame,
 
 
 def edge_board(mi: dict, sched: pd.DataFrame, odds: dict) -> dict:
-    """Upcoming games where the model and the listed line disagree the most."""
+    """Upcoming games where the model and the listed line disagree the most.
+
+    Games priced outside +-MAX_ABS_SPREAD (hoops.tracker) are left off: the
+    model's blowout tail is its weakest region, so the forward pick ledger skips
+    them and this recommended board matches it. The row cap stays MAX_EDGE_ROWS.
+    """
     cols = ["id", "date", "home", "away", "neutral", "model", "spread", "edge",
             "wp", "mtotal", "total", "book"]
     rows = []
@@ -161,9 +167,11 @@ def edge_board(mi: dict, sched: pd.DataFrame, odds: dict) -> dict:
             h, a = int(r.home_id), int(r.away_id)
         except (TypeError, ValueError):
             continue
+        spread = float(o["spread"])
+        if abs(spread) > MAX_ABS_SPREAD:
+            continue
         neutral = bool(r.neutral_site) if pd.notna(r.neutral_site) else False
         m, t = S.game_projection(mi, h, a, neutral)
-        spread = float(o["spread"])
         rows.append([gid, str(r.date), h, a, 1 if neutral else 0,
                      round(m, 1), spread, round(m - spread, 1),
                      round(float(norm.cdf(m / mi["sd"])), 3), round(t, 1),

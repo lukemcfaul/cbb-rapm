@@ -57,7 +57,8 @@ function MarketBody({ C, route, data, edges }) {
           ratings were trained on, which flatters every number. The honest test is the out-of-sample monthly
           model-vs-line history on the <a href={href(route, 'about')}>About page</a> — and that backtest found
           <b> no betting edge</b> over the closing line. The edge board, by contrast, is a genuine live comparison
-          on games not yet played.
+          on games not yet played — and every pick it implies is written down before tip on the{' '}
+          <a href={href(route, 'tracker')}>pick tracker</a>, which is the record that actually counts.
         </div>
       )}
 

@@ -5,7 +5,7 @@ import { lazy } from 'react';
  * still belong to a section for the active-tab highlight. */
 export const SECTIONS = [
   { key: 'today', name: 'Today', pages: [['today', 'Daily brief']] },
-  { key: 'predict', name: 'Predictions', pages: [['games', 'Schedule'], ['sims', 'Season sims'], ['bracket', 'Bracketology'], ['matchup', 'Matchup lab'], ['market', 'Model vs. market']] },
+  { key: 'predict', name: 'Predictions', pages: [['games', 'Schedule'], ['sims', 'Season sims'], ['bracket', 'Bracketology'], ['matchup', 'Matchup lab'], ['market', 'Model vs. market'], ['tracker', 'Pick tracker']] },
   { key: 'teams', name: 'Teams & Scouting', pages: [['teams', 'Ratings'], ['conferences', 'Conferences'], ['styles', 'Style map'], ['stanford', 'Stanford'], ['homecourt', 'Home court']] },
   { key: 'analytics', name: 'Players', pages: [['players', 'Ratings'], ['compare', 'Compare'], ['awards', 'Awards'], ['lineups', 'Lineups'], ['prospects', 'Prospects'], ['transfers', 'Transfers']] },
   { key: 'edge', name: 'Model Edge', pages: [['edge', 'Picks & record']] },
@@ -31,6 +31,7 @@ export const PAGES = {
   bracket: lazy(() => import('./sections/predict/Bracket.jsx')),
   matchup: lazy(() => import('./sections/predict/Matchup.jsx')),
   market: lazy(() => import('./sections/predict/Market.jsx')),
+  tracker: lazy(() => import('./sections/predict/Tracker.jsx')),
   teams: lazy(() => import('./sections/teams/Teams.jsx')),
   team: lazy(() => import('./sections/teams/Team.jsx')),
   conferences: lazy(() => import('./sections/teams/Conferences.jsx')),

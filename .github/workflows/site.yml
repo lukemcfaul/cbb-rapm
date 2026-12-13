@@ -76,6 +76,8 @@ jobs:
             echo "Ledger unchanged"
           else
             git commit -m "Tracker: picks + grades [auto]"
+            # a human push mid-run makes ours non-fast-forward; rebase and retry
+            git pull --rebase origin main
             git push
           fi
 

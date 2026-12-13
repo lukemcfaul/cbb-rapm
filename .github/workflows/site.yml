@@ -13,6 +13,10 @@ on:
     branches: [main]
   schedule:
     - cron: "17 11 * 11,12,1,2,3,4 *"   # 03:17 Pacific, November through April
+    # GitHub's scheduler sometimes skips a cron entirely (observed 2026-12-13).
+    # Redundant retry ~4h later; the whole pipeline is idempotent per day
+    # (tracker dedupes picks by game_id, grading only touches pending rows).
+    - cron: "17 15 * 11,12,1,2,3,4 *"
   workflow_dispatch:
 
 permissions:

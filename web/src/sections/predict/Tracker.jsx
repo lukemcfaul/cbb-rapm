@@ -326,7 +326,9 @@ function Log({ C, route, rows, done = false }) {
                 <td>{f1(Math.abs(e.edge))}</td>
                 {done ? (
                   <>
-                    <td className="muted">{e.final_away == null ? '—' : `${e.final_away}–${e.final_home}`}</td>
+                    <td className="muted">{e.final_away == null ? '—'
+                      : `${nameOf(C, e.final_away > e.final_home ? a.id : h.id,
+                                  e.final_away > e.final_home ? a.name : h.name)} ${Math.max(e.final_away, e.final_home)}–${Math.min(e.final_away, e.final_home)}`}</td>
                     <td className="l"><span className={`tag ${cn}`}>{word}</span></td>
                     <td className={cls(e.units)}>{units(e.units)}</td>
                   </>

@@ -59,12 +59,13 @@
    "side_id": 99,
    "side_label": "LSU Tigers +10.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-13T19:46:41+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 63,
+   "final_away": 76,
+   "recorded": "2026-12-13T19:46:41+00:00",
+   "graded": "2026-12-16T19:50:06+00:00"
   },
   {
    "date": "2026-12-13",
@@ -90,12 +91,13 @@
    "side_id": 2501,
    "side_label": "Portland Pilots -3.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-13T19:46:41+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 72,
+   "final_away": 89,
+   "recorded": "2026-12-13T19:46:41+00:00",
+   "graded": "2026-12-16T19:50:06+00:00"
   },
   {
    "date": "2026-12-13",
@@ -121,13 +123,231 @@
    "side_id": 2492,
    "side_label": "Pepperdine Waves -3.5",
    "book": "Draft Kings",
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 63,
+   "final_away": 76,
+   "recorded": "2026-12-13T19:46:41+00:00",
+   "graded": "2026-12-16T19:50:06+00:00"
+  },
+  {
+   "date": "2026-12-16",
+   "game_id": 401922256,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2697,
+     "name": "West Florida Argonauts"
+    },
+    "away": {
+     "id": 2011,
+     "name": "Alabama State Hornets"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-16T23:00Z",
+   "line_home": 4.5,
+   "model_margin_home": 21.26,
+   "edge": 16.76,
+   "side": "home",
+   "side_id": 2697,
+   "side_label": "West Florida Argonauts -4.5",
+   "book": "DraftKings",
    "status": "pending",
    "result": null,
    "units": null,
    "final_home": null,
    "final_away": null,
-   "recorded": "2026-12-13T19:46:41+00:00"
+   "recorded": "2026-12-16T19:50:06+00:00"
+  },
+  {
+   "date": "2026-12-16",
+   "game_id": 401920242,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 218,
+     "name": "Temple Owls"
+    },
+    "away": {
+     "id": 159,
+     "name": "Dartmouth Big Green"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-16T23:30Z",
+   "line_home": 10.5,
+   "model_margin_home": 5.64,
+   "edge": -4.86,
+   "side": "away",
+   "side_id": 159,
+   "side_label": "Dartmouth Big Green +10.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-16T19:50:06+00:00"
+  },
+  {
+   "date": "2026-12-16",
+   "game_id": 401906766,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 58,
+     "name": "South Florida Bulls"
+    },
+    "away": {
+     "id": 333,
+     "name": "Alabama Crimson Tide"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-17T00:00Z",
+   "line_home": -8.5,
+   "model_margin_home": -0.62,
+   "edge": 7.88,
+   "side": "home",
+   "side_id": 58,
+   "side_label": "South Florida Bulls +8.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-16T19:50:06+00:00"
+  },
+  {
+   "date": "2026-12-16",
+   "game_id": 401911385,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2454,
+     "name": "North Florida Ospreys"
+    },
+    "away": {
+     "id": 2127,
+     "name": "Charleston Southern Buccaneers"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-17T00:00Z",
+   "line_home": 2.5,
+   "model_margin_home": -3.34,
+   "edge": -5.84,
+   "side": "away",
+   "side_id": 2127,
+   "side_label": "Charleston Southern Buccaneers +2.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-16T19:50:06+00:00"
+  },
+  {
+   "date": "2026-12-16",
+   "game_id": 401911945,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 290,
+     "name": "Georgia Southern Eagles"
+    },
+    "away": {
+     "id": 324,
+     "name": "Coastal Carolina Chanticleers"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-17T00:00Z",
+   "line_home": 2.5,
+   "model_margin_home": 7.15,
+   "edge": 4.65,
+   "side": "home",
+   "side_id": 290,
+   "side_label": "Georgia Southern Eagles -2.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-16T19:50:06+00:00"
+  },
+  {
+   "date": "2026-12-16",
+   "game_id": 401922236,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2511,
+     "name": "Queens University Royals"
+    },
+    "away": {
+     "id": 2427,
+     "name": "UNC Asheville Bulldogs"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-17T00:00Z",
+   "line_home": 9.5,
+   "model_margin_home": 3.73,
+   "edge": -5.77,
+   "side": "away",
+   "side_id": 2427,
+   "side_label": "UNC Asheville Bulldogs +9.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-16T19:50:06+00:00"
+  },
+  {
+   "date": "2026-12-16",
+   "game_id": 401911949,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 309,
+     "name": "Louisiana Ragin' Cajuns"
+    },
+    "away": {
+     "id": 2433,
+     "name": "UL Monroe Warhawks"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-17T01:00Z",
+   "line_home": 9.5,
+   "model_margin_home": 3.04,
+   "edge": -6.46,
+   "side": "away",
+   "side_id": 2433,
+   "side_label": "UL Monroe Warhawks +9.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-16T19:50:06+00:00"
   }
  ],
- "updated": "2026-12-13T19:46:45+00:00"
+ "updated": "2026-12-16T19:50:11+00:00"
 }

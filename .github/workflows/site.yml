@@ -76,8 +76,10 @@ jobs:
             echo "Ledger unchanged"
           else
             git commit -m "Tracker: picks + grades [auto]"
-            # a human push mid-run makes ours non-fast-forward; rebase and retry
-            git pull --rebase origin main
+            # a human push mid-run makes ours non-fast-forward; rebase and retry.
+            # --autostash: the pipeline refresh leaves unstaged edits to tracked
+            # processed parquets, which a plain rebase refuses to run over.
+            git pull --rebase --autostash origin main
             git push
           fi
 

@@ -155,12 +155,13 @@
    "side_id": 2697,
    "side_label": "West Florida Argonauts -4.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-16T19:50:06+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 57,
+   "final_away": 58,
+   "recorded": "2026-12-16T19:50:06+00:00",
+   "graded": "2026-12-17T17:18:03+00:00"
   },
   {
    "date": "2026-12-16",
@@ -186,12 +187,13 @@
    "side_id": 159,
    "side_label": "Dartmouth Big Green +10.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-16T19:50:06+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 81,
+   "final_away": 66,
+   "recorded": "2026-12-16T19:50:06+00:00",
+   "graded": "2026-12-17T17:18:03+00:00"
   },
   {
    "date": "2026-12-16",
@@ -217,12 +219,13 @@
    "side_id": 58,
    "side_label": "South Florida Bulls +8.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-16T19:50:06+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 91,
+   "final_away": 102,
+   "recorded": "2026-12-16T19:50:06+00:00",
+   "graded": "2026-12-17T17:18:03+00:00"
   },
   {
    "date": "2026-12-16",
@@ -248,12 +251,13 @@
    "side_id": 2127,
    "side_label": "Charleston Southern Buccaneers +2.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-16T19:50:06+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 91,
+   "final_away": 86,
+   "recorded": "2026-12-16T19:50:06+00:00",
+   "graded": "2026-12-17T17:18:03+00:00"
   },
   {
    "date": "2026-12-16",
@@ -279,12 +283,13 @@
    "side_id": 290,
    "side_label": "Georgia Southern Eagles -2.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-16T19:50:06+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 77,
+   "final_away": 90,
+   "recorded": "2026-12-16T19:50:06+00:00",
+   "graded": "2026-12-17T17:18:03+00:00"
   },
   {
    "date": "2026-12-16",
@@ -310,12 +315,13 @@
    "side_id": 2427,
    "side_label": "UNC Asheville Bulldogs +9.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-16T19:50:06+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 76,
+   "final_away": 58,
+   "recorded": "2026-12-16T19:50:06+00:00",
+   "graded": "2026-12-17T17:18:03+00:00"
   },
   {
    "date": "2026-12-16",
@@ -341,13 +347,76 @@
    "side_id": 2433,
    "side_label": "UL Monroe Warhawks +9.5",
    "book": "DraftKings",
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 56,
+   "final_away": 58,
+   "recorded": "2026-12-16T19:50:06+00:00",
+   "graded": "2026-12-17T17:18:03+00:00"
+  },
+  {
+   "date": "2026-12-17",
+   "game_id": 401924782,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2681,
+     "name": "Wagner Seahawks"
+    },
+    "away": {
+     "id": 2363,
+     "name": "Manhattan Jaspers"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-18T00:00Z",
+   "line_home": 1.5,
+   "model_margin_home": 7.0,
+   "edge": 5.5,
+   "side": "home",
+   "side_id": 2681,
+   "side_label": "Wagner Seahawks -1.5",
+   "book": "DraftKings",
    "status": "pending",
    "result": null,
    "units": null,
    "final_home": null,
    "final_away": null,
-   "recorded": "2026-12-16T19:50:06+00:00"
+   "recorded": "2026-12-17T17:18:03+00:00"
+  },
+  {
+   "date": "2026-12-17",
+   "game_id": 401924957,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2277,
+     "name": "Houston Christian Huskies"
+    },
+    "away": {
+     "id": 2447,
+     "name": "Nicholls Colonels"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-18T01:30Z",
+   "line_home": 8.5,
+   "model_margin_home": 13.16,
+   "edge": 4.66,
+   "side": "home",
+   "side_id": 2277,
+   "side_label": "Houston Christian Huskies -8.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-17T17:18:03+00:00"
   }
  ],
- "updated": "2026-12-16T19:50:11+00:00"
+ "updated": "2026-12-17T17:18:07+00:00"
 }

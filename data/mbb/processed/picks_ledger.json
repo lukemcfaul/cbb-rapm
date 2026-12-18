@@ -379,12 +379,13 @@
    "side_id": 2681,
    "side_label": "Wagner Seahawks -1.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-17T17:18:03+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 71,
+   "final_away": 81,
+   "recorded": "2026-12-17T17:18:03+00:00",
+   "graded": "2026-12-18T16:52:30+00:00"
   },
   {
    "date": "2026-12-17",
@@ -410,13 +411,138 @@
    "side_id": 2277,
    "side_label": "Houston Christian Huskies -8.5",
    "book": "DraftKings",
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 85,
+   "final_away": 61,
+   "recorded": "2026-12-17T17:18:03+00:00",
+   "graded": "2026-12-18T16:52:30+00:00"
+  },
+  {
+   "date": "2026-12-18",
+   "game_id": 401911246,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 257,
+     "name": "Richmond Spiders"
+    },
+    "away": {
+     "id": 2729,
+     "name": "William & Mary Tribe"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-19T00:00Z",
+   "line_home": 5.5,
+   "model_margin_home": 9.42,
+   "edge": 3.92,
+   "side": "home",
+   "side_id": 257,
+   "side_label": "Richmond Spiders -5.5",
+   "book": "DraftKings",
    "status": "pending",
    "result": null,
    "units": null,
    "final_home": null,
    "final_away": null,
-   "recorded": "2026-12-17T17:18:03+00:00"
+   "recorded": "2026-12-18T16:52:30+00:00"
+  },
+  {
+   "date": "2026-12-18",
+   "game_id": 401920419,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 99,
+     "name": "LSU Tigers"
+    },
+    "away": {
+     "id": 2272,
+     "name": "High Point Panthers"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-19T01:00Z",
+   "line_home": 7.5,
+   "model_margin_home": 12.34,
+   "edge": 4.84,
+   "side": "home",
+   "side_id": 99,
+   "side_label": "LSU Tigers -7.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-18T16:52:30+00:00"
+  },
+  {
+   "date": "2026-12-18",
+   "game_id": 401922515,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 79,
+     "name": "Southern Illinois Salukis"
+    },
+    "away": {
+     "id": 2460,
+     "name": "Northern Iowa Panthers"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-19T01:00Z",
+   "line_home": 7.5,
+   "model_margin_home": 11.97,
+   "edge": 4.47,
+   "side": "home",
+   "side_id": 79,
+   "side_label": "Southern Illinois Salukis -7.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-18T16:52:30+00:00"
+  },
+  {
+   "date": "2026-12-18",
+   "game_id": 401929626,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 300,
+     "name": "UC Irvine Anteaters"
+    },
+    "away": {
+     "id": 167,
+     "name": "New Mexico Lobos"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-19T03:00Z",
+   "line_home": -4.5,
+   "model_margin_home": -9.58,
+   "edge": -5.08,
+   "side": "away",
+   "side_id": 167,
+   "side_label": "New Mexico Lobos -4.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-18T16:52:30+00:00"
   }
  ],
- "updated": "2026-12-17T17:18:07+00:00"
+ "updated": "2026-12-18T16:52:34+00:00"
 }

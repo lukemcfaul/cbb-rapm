@@ -2,6 +2,38 @@
  "league": "wbb",
  "start": "2026-12-13",
  "price": -110,
- "entries": [],
- "updated": "2026-12-13T02:44:34+00:00"
+ "entries": [
+  {
+   "date": "2026-12-18",
+   "game_id": 401912962,
+   "league": "wbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2633,
+     "name": "Tennessee Lady Volunteers"
+    },
+    "away": {
+     "id": 239,
+     "name": "Baylor Bears"
+    }
+   },
+   "neutral": true,
+   "tip": "2026-12-18T23:00Z",
+   "line_home": 1.5,
+   "model_margin_home": -3.25,
+   "edge": -4.75,
+   "side": "away",
+   "side_id": 239,
+   "side_label": "Baylor Bears +1.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-18T16:52:24+00:00"
+  }
+ ],
+ "updated": "2026-12-18T16:52:29+00:00"
 }

@@ -27,13 +27,14 @@
    "side_id": 239,
    "side_label": "Baylor Bears +1.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-18T16:52:24+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 88,
+   "final_away": 86,
+   "recorded": "2026-12-18T16:52:24+00:00",
+   "graded": "2026-12-19T15:59:49+00:00"
   }
  ],
- "updated": "2026-12-18T16:52:29+00:00"
+ "updated": "2026-12-19T15:59:49+00:00"
 }

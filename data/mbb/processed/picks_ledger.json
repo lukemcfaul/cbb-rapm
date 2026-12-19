@@ -980,7 +980,38 @@
    "final_home": null,
    "final_away": null,
    "recorded": "2026-12-19T15:59:51+00:00"
+  },
+  {
+   "date": "2026-12-19",
+   "game_id": 401911954,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2572,
+     "name": "Southern Miss Golden Eagles"
+    },
+    "away": {
+     "id": 256,
+     "name": "James Madison Dukes"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-19T20:00Z",
+   "line_home": -2.5,
+   "model_margin_home": -6.98,
+   "edge": -4.48,
+   "side": "away",
+   "side_id": 256,
+   "side_label": "James Madison Dukes -2.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-19T19:10:44+00:00"
   }
  ],
- "updated": "2026-12-19T15:59:53+00:00"
+ "updated": "2026-12-19T19:10:48+00:00"
 }

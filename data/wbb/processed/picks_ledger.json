@@ -34,7 +34,69 @@
    "final_away": 86,
    "recorded": "2026-12-18T16:52:24+00:00",
    "graded": "2026-12-19T15:59:49+00:00"
+  },
+  {
+   "date": "2026-12-20",
+   "game_id": 401913713,
+   "league": "wbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 84,
+     "name": "Indiana Hoosiers"
+    },
+    "away": {
+     "id": 52,
+     "name": "Florida State Seminoles"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-20T18:00Z",
+   "line_home": 6.5,
+   "model_margin_home": 11.53,
+   "edge": 5.03,
+   "side": "home",
+   "side_id": 84,
+   "side_label": "Indiana Hoosiers -6.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-20T16:15:06+00:00"
+  },
+  {
+   "date": "2026-12-20",
+   "game_id": 401918537,
+   "league": "wbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 142,
+     "name": "Missouri Tigers"
+    },
+    "away": {
+     "id": 2046,
+     "name": "Austin Peay Governors"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-20T23:00Z",
+   "line_home": 11.5,
+   "model_margin_home": 6.63,
+   "edge": -4.87,
+   "side": "away",
+   "side_id": 2046,
+   "side_label": "Austin Peay Governors +11.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-20T16:15:06+00:00"
   }
  ],
- "updated": "2026-12-19T15:59:49+00:00"
+ "updated": "2026-12-20T16:15:08+00:00"
 }

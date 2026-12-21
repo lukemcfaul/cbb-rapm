@@ -1436,7 +1436,38 @@
    "final_home": null,
    "final_away": null,
    "recorded": "2026-12-21T20:21:48+00:00"
+  },
+  {
+   "date": "2026-12-21",
+   "game_id": 401932058,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2437,
+     "name": "Omaha Mavericks"
+    },
+    "away": {
+     "id": 47,
+     "name": "Howard Bison"
+    }
+   },
+   "neutral": true,
+   "tip": "2026-12-22T00:00Z",
+   "line_home": 3.5,
+   "model_margin_home": -5.75,
+   "edge": -9.25,
+   "side": "away",
+   "side_id": 47,
+   "side_label": "Howard Bison +3.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-21T22:41:58+00:00"
   }
  ],
- "updated": "2026-12-21T20:21:52+00:00"
+ "updated": "2026-12-21T22:41:59+00:00"
 }

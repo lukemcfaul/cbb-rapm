@@ -1051,12 +1051,13 @@
    "side_id": 2142,
    "side_label": "Colgate Raiders +4.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-20T16:15:09+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 102,
+   "final_away": 82,
+   "recorded": "2026-12-20T16:15:09+00:00",
+   "graded": "2026-12-21T20:21:48+00:00"
   },
   {
    "date": "2026-12-20",
@@ -1082,12 +1083,13 @@
    "side_id": 160,
    "side_label": "New Hampshire Wildcats -1.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-20T16:15:09+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 55,
+   "final_away": 64,
+   "recorded": "2026-12-20T16:15:09+00:00",
+   "graded": "2026-12-21T20:21:48+00:00"
   },
   {
    "date": "2026-12-20",
@@ -1113,12 +1115,13 @@
    "side_id": 2349,
    "side_label": "UMass Lowell River Hawks +1.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-20T16:15:09+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 61,
+   "final_away": 84,
+   "recorded": "2026-12-20T16:15:09+00:00",
+   "graded": "2026-12-21T20:21:48+00:00"
   },
   {
    "date": "2026-12-20",
@@ -1144,12 +1147,13 @@
    "side_id": 159,
    "side_label": "Dartmouth Big Green -3.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-20T16:15:09+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 89,
+   "final_away": 63,
+   "recorded": "2026-12-20T16:15:09+00:00",
+   "graded": "2026-12-21T20:21:48+00:00"
   },
   {
    "date": "2026-12-20",
@@ -1175,12 +1179,13 @@
    "side_id": 304,
    "side_label": "Idaho State Bengals +7.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-20T16:15:09+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 89,
+   "final_away": 68,
+   "recorded": "2026-12-20T16:15:09+00:00",
+   "graded": "2026-12-21T20:21:48+00:00"
   },
   {
    "date": "2026-12-20",
@@ -1206,12 +1211,13 @@
    "side_id": 2350,
    "side_label": "Loyola Chicago Ramblers +7.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-20T16:15:09+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 86,
+   "final_away": 89,
+   "recorded": "2026-12-20T16:15:09+00:00",
+   "graded": "2026-12-21T20:21:48+00:00"
   },
   {
    "date": "2026-12-20",
@@ -1237,13 +1243,200 @@
    "side_id": 47,
    "side_label": "Howard Bison +7.5",
    "book": "DraftKings",
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 80,
+   "final_away": 67,
+   "recorded": "2026-12-20T16:15:09+00:00",
+   "graded": "2026-12-21T20:21:48+00:00"
+  },
+  {
+   "date": "2026-12-21",
+   "game_id": 401906767,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2294,
+     "name": "Iowa Hawkeyes"
+    },
+    "away": {
+     "id": 333,
+     "name": "Alabama Crimson Tide"
+    }
+   },
+   "neutral": true,
+   "tip": "2026-12-22T00:00Z",
+   "line_home": -1.5,
+   "model_margin_home": 2.77,
+   "edge": 4.27,
+   "side": "home",
+   "side_id": 2294,
+   "side_label": "Iowa Hawkeyes +1.5",
+   "book": "Draft Kings",
    "status": "pending",
    "result": null,
    "units": null,
    "final_home": null,
    "final_away": null,
-   "recorded": "2026-12-20T16:15:09+00:00"
+   "recorded": "2026-12-21T20:21:48+00:00"
+  },
+  {
+   "date": "2026-12-21",
+   "game_id": 401917974,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 526,
+     "name": "Florida Gulf Coast Eagles"
+    },
+    "away": {
+     "id": 2000,
+     "name": "Abilene Christian Wildcats"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-22T00:00Z",
+   "line_home": 4.5,
+   "model_margin_home": 8.7,
+   "edge": 4.2,
+   "side": "home",
+   "side_id": 526,
+   "side_label": "Florida Gulf Coast Eagles -4.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-21T20:21:48+00:00"
+  },
+  {
+   "date": "2026-12-21",
+   "game_id": 401922244,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 56,
+     "name": "Stetson Hatters"
+    },
+    "away": {
+     "id": 2627,
+     "name": "Tarleton State Texans"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-22T00:00Z",
+   "line_home": -1.5,
+   "model_margin_home": 2.28,
+   "edge": 3.78,
+   "side": "home",
+   "side_id": 56,
+   "side_label": "Stetson Hatters +1.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-21T20:21:48+00:00"
+  },
+  {
+   "date": "2026-12-21",
+   "game_id": 401922257,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2453,
+     "name": "North Alabama Lions"
+    },
+    "away": {
+     "id": 2697,
+     "name": "West Florida Argonauts"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-22T00:00Z",
+   "line_home": 3.5,
+   "model_margin_home": -3.39,
+   "edge": -6.89,
+   "side": "away",
+   "side_id": 2697,
+   "side_label": "West Florida Argonauts +3.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-21T20:21:48+00:00"
+  },
+  {
+   "date": "2026-12-21",
+   "game_id": 401924725,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2405,
+     "name": "Monmouth Hawks"
+    },
+    "away": {
+     "id": 172,
+     "name": "Cornell Big Red"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-22T00:00Z",
+   "line_home": 1.5,
+   "model_margin_home": -2.21,
+   "edge": -3.71,
+   "side": "away",
+   "side_id": 172,
+   "side_label": "Cornell Big Red +1.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-21T20:21:48+00:00"
+  },
+  {
+   "date": "2026-12-21",
+   "game_id": 401920987,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2837,
+     "name": "East Texas A&M Lions"
+    },
+    "away": {
+     "id": 2377,
+     "name": "McNeese Cowboys"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-22T00:30Z",
+   "line_home": -10.5,
+   "model_margin_home": -5.73,
+   "edge": 4.77,
+   "side": "home",
+   "side_id": 2837,
+   "side_label": "East Texas A&M Lions +10.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-21T20:21:48+00:00"
   }
  ],
- "updated": "2026-12-20T16:15:10+00:00"
+ "updated": "2026-12-21T20:21:52+00:00"
 }

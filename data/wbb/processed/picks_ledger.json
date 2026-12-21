@@ -59,12 +59,13 @@
    "side_id": 84,
    "side_label": "Indiana Hoosiers -6.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-20T16:15:06+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 80,
+   "final_away": 52,
+   "recorded": "2026-12-20T16:15:06+00:00",
+   "graded": "2026-12-21T20:21:44+00:00"
   },
   {
    "date": "2026-12-20",
@@ -90,13 +91,14 @@
    "side_id": 2046,
    "side_label": "Austin Peay Governors +11.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-20T16:15:06+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 64,
+   "final_away": 43,
+   "recorded": "2026-12-20T16:15:06+00:00",
+   "graded": "2026-12-21T20:21:44+00:00"
   }
  ],
- "updated": "2026-12-20T16:15:08+00:00"
+ "updated": "2026-12-21T20:21:44+00:00"
 }

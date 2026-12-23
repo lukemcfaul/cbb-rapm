@@ -1499,12 +1499,13 @@
    "side_id": 2934,
    "side_label": "Cal State Bakersfield Roadrunners +9.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-22T18:03:39+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 76,
+   "final_away": 72,
+   "recorded": "2026-12-22T18:03:39+00:00",
+   "graded": "2026-12-23T18:00:20+00:00"
   },
   {
    "date": "2026-12-22",
@@ -1530,12 +1531,13 @@
    "side_id": 227,
    "side_label": "Rhode Island Rams -6.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-22T18:03:39+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 67,
+   "final_away": 59,
+   "recorded": "2026-12-22T18:03:39+00:00",
+   "graded": "2026-12-23T18:00:20+00:00"
   },
   {
    "date": "2026-12-22",
@@ -1561,12 +1563,13 @@
    "side_id": 2182,
    "side_label": "Drexel Dragons -6.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-22T18:03:39+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 77,
+   "final_away": 73,
+   "recorded": "2026-12-22T18:03:39+00:00",
+   "graded": "2026-12-23T18:00:20+00:00"
   },
   {
    "date": "2026-12-22",
@@ -1592,12 +1595,13 @@
    "side_id": 236,
    "side_label": "Chattanooga Mocs -3.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-22T18:03:39+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 74,
+   "final_away": 78,
+   "recorded": "2026-12-22T18:03:39+00:00",
+   "graded": "2026-12-23T18:00:20+00:00"
   },
   {
    "date": "2026-12-22",
@@ -1623,12 +1627,13 @@
    "side_id": 213,
    "side_label": "Penn State Nittany Lions +1.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-22T18:03:39+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 55,
+   "final_away": 66,
+   "recorded": "2026-12-22T18:03:39+00:00",
+   "graded": "2026-12-23T18:00:20+00:00"
   },
   {
    "date": "2026-12-22",
@@ -1654,12 +1659,13 @@
    "side_id": 2344,
    "side_label": "Longwood Lancers +10.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-22T18:03:39+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 84,
+   "final_away": 74,
+   "recorded": "2026-12-22T18:03:39+00:00",
+   "graded": "2026-12-23T18:00:20+00:00"
   },
   {
    "date": "2026-12-22",
@@ -1685,12 +1691,13 @@
    "side_id": 2515,
    "side_label": "Radford Highlanders +1.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-22T18:03:39+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 77,
+   "final_away": 73,
+   "recorded": "2026-12-22T18:03:39+00:00",
+   "graded": "2026-12-23T18:00:20+00:00"
   },
   {
    "date": "2026-12-22",
@@ -1716,12 +1723,13 @@
    "side_id": 2540,
    "side_label": "UC Santa Barbara Gauchos -5.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-22T18:03:39+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 68,
+   "final_away": 56,
+   "recorded": "2026-12-22T18:03:39+00:00",
+   "graded": "2026-12-23T18:00:20+00:00"
   },
   {
    "date": "2026-12-22",
@@ -1747,12 +1755,13 @@
    "side_id": 2900,
    "side_label": "St. Thomas Tommies +9.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-22T18:03:39+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 72,
+   "final_away": 59,
+   "recorded": "2026-12-22T18:03:39+00:00",
+   "graded": "2026-12-23T18:00:20+00:00"
   },
   {
    "date": "2026-12-22",
@@ -1778,13 +1787,14 @@
    "side_id": 156,
    "side_label": "Creighton Bluejays +4.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-22T18:03:39+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 71,
+   "final_away": 65,
+   "recorded": "2026-12-22T18:03:39+00:00",
+   "graded": "2026-12-23T18:00:20+00:00"
   }
  ],
- "updated": "2026-12-22T18:03:40+00:00"
+ "updated": "2026-12-23T18:00:20+00:00"
 }

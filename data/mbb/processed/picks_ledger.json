@@ -1794,7 +1794,38 @@
    "final_away": 65,
    "recorded": "2026-12-22T18:03:39+00:00",
    "graded": "2026-12-23T18:00:20+00:00"
+  },
+  {
+   "date": "2026-12-28",
+   "game_id": 401922258,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2627,
+     "name": "Tarleton State Texans"
+    },
+    "away": {
+     "id": 2697,
+     "name": "West Florida Argonauts"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-29T01:00Z",
+   "line_home": 8.5,
+   "model_margin_home": 0.62,
+   "edge": -7.88,
+   "side": "away",
+   "side_id": 2697,
+   "side_label": "West Florida Argonauts +8.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-28T21:37:20+00:00"
   }
  ],
- "updated": "2026-12-23T18:00:20+00:00"
+ "updated": "2026-12-28T21:37:22+00:00"
 }

@@ -129,7 +129,38 @@
    "final_home": null,
    "final_away": null,
    "recorded": "2026-12-29T18:58:55+00:00"
+  },
+  {
+   "date": "2026-12-29",
+   "game_id": 401922061,
+   "league": "wbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 84,
+     "name": "Indiana Hoosiers"
+    },
+    "away": {
+     "id": 164,
+     "name": "Rutgers Scarlet Knights"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-30T00:00Z",
+   "line_home": 8.5,
+   "model_margin_home": 12.18,
+   "edge": 3.68,
+   "side": "home",
+   "side_id": 84,
+   "side_label": "Indiana Hoosiers -8.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-29T21:53:23+00:00"
   }
  ],
- "updated": "2026-12-29T18:58:57+00:00"
+ "updated": "2026-12-29T21:53:26+00:00"
 }

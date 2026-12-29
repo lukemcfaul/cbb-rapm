@@ -98,7 +98,38 @@
    "final_away": 43,
    "recorded": "2026-12-20T16:15:06+00:00",
    "graded": "2026-12-21T20:21:44+00:00"
+  },
+  {
+   "date": "2026-12-29",
+   "game_id": 401921859,
+   "league": "wbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 213,
+     "name": "Penn State Lady Lions"
+    },
+    "away": {
+     "id": 2509,
+     "name": "Purdue Boilermakers"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-29T23:00Z",
+   "line_home": -4.5,
+   "model_margin_home": -0.55,
+   "edge": 3.95,
+   "side": "home",
+   "side_id": 213,
+   "side_label": "Penn State Lady Lions +4.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-29T18:58:55+00:00"
   }
  ],
- "updated": "2026-12-21T20:21:44+00:00"
+ "updated": "2026-12-29T18:58:57+00:00"
 }

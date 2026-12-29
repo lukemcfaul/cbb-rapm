@@ -1819,13 +1819,200 @@
    "side_id": 2697,
    "side_label": "West Florida Argonauts +8.5",
    "book": "DraftKings",
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 77,
+   "final_away": 70,
+   "recorded": "2026-12-28T21:37:20+00:00",
+   "graded": "2026-12-29T18:58:58+00:00"
+  },
+  {
+   "date": "2026-12-29",
+   "game_id": 401919855,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 159,
+     "name": "Dartmouth Big Green"
+    },
+    "away": {
+     "id": 284,
+     "name": "Stonehill Skyhawks"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-29T19:00Z",
+   "line_home": 7.5,
+   "model_margin_home": 11.69,
+   "edge": 4.19,
+   "side": "home",
+   "side_id": 159,
+   "side_label": "Dartmouth Big Green -7.5",
+   "book": "DraftKings",
    "status": "pending",
    "result": null,
    "units": null,
    "final_home": null,
    "final_away": null,
-   "recorded": "2026-12-28T21:37:20+00:00"
+   "recorded": "2026-12-29T18:58:58+00:00"
+  },
+  {
+   "date": "2026-12-29",
+   "game_id": 401921092,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2378,
+     "name": "UMBC Retrievers"
+    },
+    "away": {
+     "id": 2154,
+     "name": "Coppin State Eagles"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-29T23:00Z",
+   "line_home": 5.5,
+   "model_margin_home": -1.19,
+   "edge": -6.69,
+   "side": "away",
+   "side_id": 2154,
+   "side_label": "Coppin State Eagles +5.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-29T18:58:58+00:00"
+  },
+  {
+   "date": "2026-12-29",
+   "game_id": 401920929,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 116,
+     "name": "Mount St. Mary's Mountaineers"
+    },
+    "away": {
+     "id": 2368,
+     "name": "Marist Red Foxes"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-30T00:00Z",
+   "line_home": -2.5,
+   "model_margin_home": 3.4,
+   "edge": 5.9,
+   "side": "home",
+   "side_id": 116,
+   "side_label": "Mount St. Mary's Mountaineers +2.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-29T18:58:58+00:00"
+  },
+  {
+   "date": "2026-12-29",
+   "game_id": 401924864,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2520,
+     "name": "Rider Broncs"
+    },
+    "away": {
+     "id": 2514,
+     "name": "Quinnipiac Bobcats"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-30T00:00Z",
+   "line_home": -6.5,
+   "model_margin_home": -2.75,
+   "edge": 3.75,
+   "side": "home",
+   "side_id": 2520,
+   "side_label": "Rider Broncs +6.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-29T18:58:58+00:00"
+  },
+  {
+   "date": "2026-12-29",
+   "game_id": 401925082,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2617,
+     "name": "Stephen F. Austin Lumberjacks"
+    },
+    "away": {
+     "id": 2466,
+     "name": "Northwestern State Demons"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-30T00:30Z",
+   "line_home": 8.5,
+   "model_margin_home": 4.12,
+   "edge": -4.38,
+   "side": "away",
+   "side_id": 2466,
+   "side_label": "Northwestern State Demons +8.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-29T18:58:58+00:00"
+  },
+  {
+   "date": "2026-12-29",
+   "game_id": 401926140,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 26,
+     "name": "UCLA Bruins"
+    },
+    "away": {
+     "id": 21,
+     "name": "San Diego State Aztecs"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-30T03:00Z",
+   "line_home": 9.5,
+   "model_margin_home": 13.4,
+   "edge": 3.9,
+   "side": "home",
+   "side_id": 26,
+   "side_label": "UCLA Bruins -9.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-29T18:58:58+00:00"
   }
  ],
- "updated": "2026-12-28T21:37:22+00:00"
+ "updated": "2026-12-29T18:58:59+00:00"
 }

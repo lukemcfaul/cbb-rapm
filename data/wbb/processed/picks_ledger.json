@@ -123,12 +123,13 @@
    "side_id": 213,
    "side_label": "Penn State Lady Lions +4.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-29T18:58:55+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 59,
+   "final_away": 70,
+   "recorded": "2026-12-29T18:58:55+00:00",
+   "graded": "2026-12-30T18:35:47+00:00"
   },
   {
    "date": "2026-12-29",
@@ -154,13 +155,45 @@
    "side_id": 84,
    "side_label": "Indiana Hoosiers -8.5",
    "book": "DraftKings",
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 69,
+   "final_away": 53,
+   "recorded": "2026-12-29T21:53:23+00:00",
+   "graded": "2026-12-30T18:35:47+00:00"
+  },
+  {
+   "date": "2026-12-30",
+   "game_id": 401928091,
+   "league": "wbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 167,
+     "name": "New Mexico Lobos"
+    },
+    "away": {
+     "id": 2638,
+     "name": "UTEP Miners"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T02:00Z",
+   "line_home": 10.5,
+   "model_margin_home": 6.85,
+   "edge": -3.65,
+   "side": "away",
+   "side_id": 2638,
+   "side_label": "UTEP Miners +10.5",
+   "book": "DraftKings",
    "status": "pending",
    "result": null,
    "units": null,
    "final_home": null,
    "final_away": null,
-   "recorded": "2026-12-29T21:53:23+00:00"
+   "recorded": "2026-12-30T18:35:47+00:00"
   }
  ],
- "updated": "2026-12-29T21:53:26+00:00"
+ "updated": "2026-12-30T18:35:51+00:00"
 }

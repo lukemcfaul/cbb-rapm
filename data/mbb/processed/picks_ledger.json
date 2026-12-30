@@ -1851,12 +1851,13 @@
    "side_id": 159,
    "side_label": "Dartmouth Big Green -7.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-29T18:58:58+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 47,
+   "final_away": 55,
+   "recorded": "2026-12-29T18:58:58+00:00",
+   "graded": "2026-12-30T18:35:52+00:00"
   },
   {
    "date": "2026-12-29",
@@ -1882,12 +1883,13 @@
    "side_id": 2154,
    "side_label": "Coppin State Eagles +5.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-29T18:58:58+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 63,
+   "final_away": 75,
+   "recorded": "2026-12-29T18:58:58+00:00",
+   "graded": "2026-12-30T18:35:52+00:00"
   },
   {
    "date": "2026-12-29",
@@ -1913,12 +1915,13 @@
    "side_id": 116,
    "side_label": "Mount St. Mary's Mountaineers +2.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-29T18:58:58+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 71,
+   "final_away": 66,
+   "recorded": "2026-12-29T18:58:58+00:00",
+   "graded": "2026-12-30T18:35:52+00:00"
   },
   {
    "date": "2026-12-29",
@@ -1944,12 +1947,13 @@
    "side_id": 2520,
    "side_label": "Rider Broncs +6.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-29T18:58:58+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 61,
+   "final_away": 70,
+   "recorded": "2026-12-29T18:58:58+00:00",
+   "graded": "2026-12-30T18:35:52+00:00"
   },
   {
    "date": "2026-12-29",
@@ -1975,12 +1979,13 @@
    "side_id": 2466,
    "side_label": "Northwestern State Demons +8.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-29T18:58:58+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 73,
+   "final_away": 74,
+   "recorded": "2026-12-29T18:58:58+00:00",
+   "graded": "2026-12-30T18:35:52+00:00"
   },
   {
    "date": "2026-12-29",
@@ -2006,13 +2011,262 @@
    "side_id": 26,
    "side_label": "UCLA Bruins -9.5",
    "book": "DraftKings",
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 85,
+   "final_away": 84,
+   "recorded": "2026-12-29T18:58:58+00:00",
+   "graded": "2026-12-30T18:35:52+00:00"
+  },
+  {
+   "date": "2026-12-30",
+   "game_id": 401918097,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 87,
+     "name": "Notre Dame Fighting Irish"
+    },
+    "away": {
+     "id": 24,
+     "name": "Stanford Cardinal"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-30T19:00Z",
+   "line_home": 6.5,
+   "model_margin_home": 10.47,
+   "edge": 3.97,
+   "side": "home",
+   "side_id": 87,
+   "side_label": "Notre Dame Fighting Irish -6.5",
+   "book": "Draft Kings",
    "status": "pending",
    "result": null,
    "units": null,
    "final_home": null,
    "final_away": null,
-   "recorded": "2026-12-29T18:58:58+00:00"
+   "recorded": "2026-12-30T18:35:52+00:00"
+  },
+  {
+   "date": "2026-12-30",
+   "game_id": 401921891,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 194,
+     "name": "Ohio State Buckeyes"
+    },
+    "away": {
+     "id": 2483,
+     "name": "Oregon Ducks"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-30T21:00Z",
+   "line_home": 9.5,
+   "model_margin_home": 5.54,
+   "edge": -3.96,
+   "side": "away",
+   "side_id": 2483,
+   "side_label": "Oregon Ducks +9.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-30T18:35:52+00:00"
+  },
+  {
+   "date": "2026-12-30",
+   "game_id": 401921892,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2509,
+     "name": "Purdue Boilermakers"
+    },
+    "away": {
+     "id": 30,
+     "name": "USC Trojans"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-30T23:00Z",
+   "line_home": 2.5,
+   "model_margin_home": -2.3,
+   "edge": -4.8,
+   "side": "away",
+   "side_id": 30,
+   "side_label": "USC Trojans +2.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-30T18:35:52+00:00"
+  },
+  {
+   "date": "2026-12-30",
+   "game_id": 401919214,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2473,
+     "name": "Oakland Golden Grizzlies"
+    },
+    "away": {
+     "id": 2739,
+     "name": "Green Bay Phoenix"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T00:00Z",
+   "line_home": 3.5,
+   "model_margin_home": -0.43,
+   "edge": -3.93,
+   "side": "away",
+   "side_id": 2739,
+   "side_label": "Green Bay Phoenix +3.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-30T18:35:52+00:00"
+  },
+  {
+   "date": "2026-12-30",
+   "game_id": 401919215,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2174,
+     "name": "Detroit Mercy Titans"
+    },
+    "away": {
+     "id": 270,
+     "name": "Milwaukee Panthers"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T00:00Z",
+   "line_home": -2.5,
+   "model_margin_home": -7.81,
+   "edge": -5.31,
+   "side": "away",
+   "side_id": 270,
+   "side_label": "Milwaukee Panthers -2.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-30T18:35:52+00:00"
+  },
+  {
+   "date": "2026-12-30",
+   "game_id": 401927338,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2244,
+     "name": "George Mason Patriots"
+    },
+    "away": {
+     "id": 257,
+     "name": "Richmond Spiders"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T00:00Z",
+   "line_home": 8.5,
+   "model_margin_home": 3.58,
+   "edge": -4.92,
+   "side": "away",
+   "side_id": 257,
+   "side_label": "Richmond Spiders +8.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-30T18:35:52+00:00"
+  },
+  {
+   "date": "2026-12-30",
+   "game_id": 401922245,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2031,
+     "name": "Little Rock Trojans"
+    },
+    "away": {
+     "id": 56,
+     "name": "Stetson Hatters"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T01:00Z",
+   "line_home": 8.5,
+   "model_margin_home": 4.59,
+   "edge": -3.91,
+   "side": "away",
+   "side_id": 56,
+   "side_label": "Stetson Hatters +8.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-30T18:35:52+00:00"
+  },
+  {
+   "date": "2026-12-30",
+   "game_id": 401911563,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2565,
+     "name": "SIU Edwardsville Cougars"
+    },
+    "away": {
+     "id": 2815,
+     "name": "Lindenwood Lions"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T02:00Z",
+   "line_home": 5.5,
+   "model_margin_home": 1.86,
+   "edge": -3.64,
+   "side": "away",
+   "side_id": 2815,
+   "side_label": "Lindenwood Lions +5.5",
+   "book": "Draft Kings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-30T18:35:52+00:00"
   }
  ],
- "updated": "2026-12-29T18:58:59+00:00"
+ "updated": "2026-12-30T18:35:56+00:00"
 }

@@ -187,13 +187,45 @@
    "side_id": 2638,
    "side_label": "UTEP Miners +10.5",
    "book": "DraftKings",
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 65,
+   "final_away": 61,
+   "recorded": "2026-12-30T18:35:47+00:00",
+   "graded": "2026-12-31T18:54:55+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401918273,
+   "league": "wbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 152,
+     "name": "NC State Wolfpack"
+    },
+    "away": {
+     "id": 2390,
+     "name": "Miami Hurricanes"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T19:00Z",
+   "line_home": 3.5,
+   "model_margin_home": -2.23,
+   "edge": -5.73,
+   "side": "away",
+   "side_id": 2390,
+   "side_label": "Miami Hurricanes +3.5",
+   "book": "DraftKings",
    "status": "pending",
    "result": null,
    "units": null,
    "final_home": null,
    "final_away": null,
-   "recorded": "2026-12-30T18:35:47+00:00"
+   "recorded": "2026-12-31T18:54:55+00:00"
   }
  ],
- "updated": "2026-12-30T18:35:51+00:00"
+ "updated": "2026-12-31T18:54:55+00:00"
 }

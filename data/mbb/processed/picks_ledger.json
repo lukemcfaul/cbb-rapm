@@ -2043,12 +2043,13 @@
    "side_id": 87,
    "side_label": "Notre Dame Fighting Irish -6.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-30T18:35:52+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 60,
+   "final_away": 49,
+   "recorded": "2026-12-30T18:35:52+00:00",
+   "graded": "2026-12-31T18:54:56+00:00"
   },
   {
    "date": "2026-12-30",
@@ -2074,12 +2075,13 @@
    "side_id": 2483,
    "side_label": "Oregon Ducks +9.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-30T18:35:52+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 94,
+   "final_away": 76,
+   "recorded": "2026-12-30T18:35:52+00:00",
+   "graded": "2026-12-31T18:54:56+00:00"
   },
   {
    "date": "2026-12-30",
@@ -2105,12 +2107,13 @@
    "side_id": 30,
    "side_label": "USC Trojans +2.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-30T18:35:52+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 81,
+   "final_away": 76,
+   "recorded": "2026-12-30T18:35:52+00:00",
+   "graded": "2026-12-31T18:54:56+00:00"
   },
   {
    "date": "2026-12-30",
@@ -2136,12 +2139,13 @@
    "side_id": 2739,
    "side_label": "Green Bay Phoenix +3.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-30T18:35:52+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 72,
+   "final_away": 57,
+   "recorded": "2026-12-30T18:35:52+00:00",
+   "graded": "2026-12-31T18:54:56+00:00"
   },
   {
    "date": "2026-12-30",
@@ -2167,12 +2171,13 @@
    "side_id": 270,
    "side_label": "Milwaukee Panthers -2.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-30T18:35:52+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 80,
+   "final_away": 86,
+   "recorded": "2026-12-30T18:35:52+00:00",
+   "graded": "2026-12-31T18:54:56+00:00"
   },
   {
    "date": "2026-12-30",
@@ -2198,12 +2203,13 @@
    "side_id": 257,
    "side_label": "Richmond Spiders +8.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-30T18:35:52+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 87,
+   "final_away": 74,
+   "recorded": "2026-12-30T18:35:52+00:00",
+   "graded": "2026-12-31T18:54:56+00:00"
   },
   {
    "date": "2026-12-30",
@@ -2229,12 +2235,13 @@
    "side_id": 56,
    "side_label": "Stetson Hatters +8.5",
    "book": "Draft Kings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-30T18:35:52+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 90,
+   "final_away": 88,
+   "recorded": "2026-12-30T18:35:52+00:00",
+   "graded": "2026-12-31T18:54:56+00:00"
   },
   {
    "date": "2026-12-30",
@@ -2260,13 +2267,479 @@
    "side_id": 2815,
    "side_label": "Lindenwood Lions +5.5",
    "book": "Draft Kings",
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 74,
+   "final_away": 62,
+   "recorded": "2026-12-30T18:35:52+00:00",
+   "graded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401917947,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2110,
+     "name": "Central Arkansas Bears"
+    },
+    "away": {
+     "id": 526,
+     "name": "Florida Gulf Coast Eagles"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T19:00Z",
+   "line_home": 7.5,
+   "model_margin_home": 11.45,
+   "edge": 3.95,
+   "side": "home",
+   "side_id": 2110,
+   "side_label": "Central Arkansas Bears -7.5",
+   "book": "DraftKings",
    "status": "pending",
    "result": null,
    "units": null,
    "final_home": null,
    "final_away": null,
-   "recorded": "2026-12-30T18:35:52+00:00"
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401911959,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 290,
+     "name": "Georgia Southern Eagles"
+    },
+    "away": {
+     "id": 309,
+     "name": "Louisiana Ragin' Cajuns"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T20:00Z",
+   "line_home": -1.5,
+   "model_margin_home": 5.41,
+   "edge": 6.91,
+   "side": "home",
+   "side_id": 290,
+   "side_label": "Georgia Southern Eagles +1.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401905603,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 166,
+     "name": "New Mexico State Aggies"
+    },
+    "away": {
+     "id": 2229,
+     "name": "Florida International Panthers"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T21:00Z",
+   "line_home": 2.5,
+   "model_margin_home": -1.35,
+   "edge": -3.85,
+   "side": "away",
+   "side_id": 2229,
+   "side_label": "Florida International Panthers +2.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401913429,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 147,
+     "name": "Montana State Bobcats"
+    },
+    "away": {
+     "id": 2502,
+     "name": "Portland State Vikings"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T21:00Z",
+   "line_home": 7.5,
+   "model_margin_home": 2.61,
+   "edge": -4.89,
+   "side": "away",
+   "side_id": 2502,
+   "side_label": "Portland State Vikings +7.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401913430,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2692,
+     "name": "Weber State Wildcats"
+    },
+    "away": {
+     "id": 2464,
+     "name": "Northern Arizona Lumberjacks"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T21:00Z",
+   "line_home": -4.5,
+   "model_margin_home": 2.57,
+   "edge": 7.07,
+   "side": "home",
+   "side_id": 2692,
+   "side_label": "Weber State Wildcats +4.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401917390,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 3084,
+     "name": "Utah Valley Wolverines"
+    },
+    "away": {
+     "id": 2934,
+     "name": "Cal State Bakersfield Roadrunners"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T21:00Z",
+   "line_home": 6.5,
+   "model_margin_home": 0.85,
+   "edge": -5.65,
+   "side": "away",
+   "side_id": 2934,
+   "side_label": "Cal State Bakersfield Roadrunners +6.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401922259,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2697,
+     "name": "West Florida Argonauts"
+    },
+    "away": {
+     "id": 2198,
+     "name": "Eastern Kentucky Colonels"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T21:00Z",
+   "line_home": 1.5,
+   "model_margin_home": 8.16,
+   "edge": 6.66,
+   "side": "home",
+   "side_id": 2697,
+   "side_label": "West Florida Argonauts -1.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401911547,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2197,
+     "name": "Eastern Illinois Panthers"
+    },
+    "away": {
+     "id": 2546,
+     "name": "Southeast Missouri State Redhawks"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T21:30Z",
+   "line_home": -4.5,
+   "model_margin_home": 2.78,
+   "edge": 7.28,
+   "side": "home",
+   "side_id": 2197,
+   "side_label": "Eastern Illinois Panthers +4.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401913426,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 331,
+     "name": "Eastern Washington Eagles"
+    },
+    "away": {
+     "id": 253,
+     "name": "Southern Utah Thunderbirds"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T22:00Z",
+   "line_home": 5.5,
+   "model_margin_home": -0.77,
+   "edge": -6.27,
+   "side": "away",
+   "side_id": 253,
+   "side_label": "Southern Utah Thunderbirds +5.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401917386,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 27,
+     "name": "UC Riverside Highlanders"
+    },
+    "away": {
+     "id": 13,
+     "name": "Cal Poly Mustangs"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T22:00Z",
+   "line_home": 1.5,
+   "model_margin_home": 6.75,
+   "edge": 5.25,
+   "side": "home",
+   "side_id": 27,
+   "side_label": "UC Riverside Highlanders -1.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401917387,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 2239,
+     "name": "Cal State Fullerton Titans"
+    },
+    "away": {
+     "id": 28,
+     "name": "UC San Diego Tritons"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T22:00Z",
+   "line_home": 6.5,
+   "model_margin_home": 11.12,
+   "edge": 4.62,
+   "side": "home",
+   "side_id": 2239,
+   "side_label": "Cal State Fullerton Titans -6.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401920582,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 156,
+     "name": "Creighton Bluejays"
+    },
+    "away": {
+     "id": 269,
+     "name": "Marquette Golden Eagles"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T22:00Z",
+   "line_home": 2.5,
+   "model_margin_home": -1.59,
+   "edge": -4.09,
+   "side": "away",
+   "side_id": 269,
+   "side_label": "Marquette Golden Eagles +2.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401905605,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 338,
+     "name": "Kennesaw State Owls"
+    },
+    "away": {
+     "id": 98,
+     "name": "Western Kentucky Hilltoppers"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T23:00Z",
+   "line_home": -2.5,
+   "model_margin_home": 3.98,
+   "edge": 6.48,
+   "side": "home",
+   "side_id": 338,
+   "side_label": "Kennesaw State Owls +2.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401917388,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 299,
+     "name": "Long Beach State Beach"
+    },
+    "away": {
+     "id": 300,
+     "name": "UC Irvine Anteaters"
+    }
+   },
+   "neutral": false,
+   "tip": "2026-12-31T23:00Z",
+   "line_home": -10.5,
+   "model_margin_home": -5.69,
+   "edge": 4.81,
+   "side": "home",
+   "side_id": 299,
+   "side_label": "Long Beach State Beach +10.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "game_id": 401911711,
+   "league": "mbb",
+   "season": 2027,
+   "teams": {
+    "home": {
+     "id": 88,
+     "name": "Southern Indiana Screaming Eagles"
+    },
+    "away": {
+     "id": 2634,
+     "name": "Tennessee State Tigers"
+    }
+   },
+   "neutral": false,
+   "tip": "2027-01-01T01:30Z",
+   "line_home": -8.5,
+   "model_margin_home": -3.7,
+   "edge": 4.8,
+   "side": "home",
+   "side_id": 88,
+   "side_label": "Southern Indiana Screaming Eagles +8.5",
+   "book": "DraftKings",
+   "status": "pending",
+   "result": null,
+   "units": null,
+   "final_home": null,
+   "final_away": null,
+   "recorded": "2026-12-31T18:54:56+00:00"
   }
  ],
- "updated": "2026-12-30T18:35:56+00:00"
+ "updated": "2026-12-31T18:54:57+00:00"
 }

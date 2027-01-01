@@ -219,13 +219,14 @@
    "side_id": 2390,
    "side_label": "Miami Hurricanes +3.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:55+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 69,
+   "final_away": 68,
+   "recorded": "2026-12-31T18:54:55+00:00",
+   "graded": "2027-01-01T18:57:12+00:00"
   }
  ],
- "updated": "2026-12-31T18:54:55+00:00"
+ "updated": "2027-01-01T18:57:12+00:00"
 }

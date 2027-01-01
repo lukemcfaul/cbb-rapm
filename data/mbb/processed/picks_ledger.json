@@ -2299,12 +2299,13 @@
    "side_id": 2110,
    "side_label": "Central Arkansas Bears -7.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 64,
+   "final_away": 67,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2330,12 +2331,13 @@
    "side_id": 290,
    "side_label": "Georgia Southern Eagles +1.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 77,
+   "final_away": 74,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2361,12 +2363,13 @@
    "side_id": 2229,
    "side_label": "Florida International Panthers +2.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 71,
+   "final_away": 82,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2392,12 +2395,13 @@
    "side_id": 2502,
    "side_label": "Portland State Vikings +7.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 79,
+   "final_away": 74,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2423,12 +2427,13 @@
    "side_id": 2692,
    "side_label": "Weber State Wildcats +4.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 67,
+   "final_away": 81,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2454,12 +2459,13 @@
    "side_id": 2934,
    "side_label": "Cal State Bakersfield Roadrunners +6.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 77,
+   "final_away": 64,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2485,12 +2491,13 @@
    "side_id": 2697,
    "side_label": "West Florida Argonauts -1.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 69,
+   "final_away": 70,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2516,12 +2523,13 @@
    "side_id": 2197,
    "side_label": "Eastern Illinois Panthers +4.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 64,
+   "final_away": 88,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2547,12 +2555,13 @@
    "side_id": 253,
    "side_label": "Southern Utah Thunderbirds +5.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 93,
+   "final_away": 84,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2578,12 +2587,13 @@
    "side_id": 27,
    "side_label": "UC Riverside Highlanders -1.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 70,
+   "final_away": 73,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2609,12 +2619,13 @@
    "side_id": 2239,
    "side_label": "Cal State Fullerton Titans -6.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 92,
+   "final_away": 101,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2640,12 +2651,13 @@
    "side_id": 269,
    "side_label": "Marquette Golden Eagles +2.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 91,
+   "final_away": 81,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2671,12 +2683,13 @@
    "side_id": 338,
    "side_label": "Kennesaw State Owls +2.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 61,
+   "final_away": 65,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2702,12 +2715,13 @@
    "side_id": 299,
    "side_label": "Long Beach State Beach +10.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "win",
+   "units": 0.91,
+   "final_home": 51,
+   "final_away": 59,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   },
   {
    "date": "2026-12-31",
@@ -2733,13 +2747,14 @@
    "side_id": 88,
    "side_label": "Southern Indiana Screaming Eagles +8.5",
    "book": "DraftKings",
-   "status": "pending",
-   "result": null,
-   "units": null,
-   "final_home": null,
-   "final_away": null,
-   "recorded": "2026-12-31T18:54:56+00:00"
+   "status": "graded",
+   "result": "loss",
+   "units": -1.0,
+   "final_home": 67,
+   "final_away": 80,
+   "recorded": "2026-12-31T18:54:56+00:00",
+   "graded": "2027-01-01T18:57:14+00:00"
   }
  ],
- "updated": "2026-12-31T18:54:57+00:00"
+ "updated": "2027-01-01T18:57:14+00:00"
 }
